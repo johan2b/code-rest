@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sustituir example.com por el dominio real de Bitácora antes de publicar. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/es</loc></url>
+  <url><loc>https://example.com/es/carta</loc></url>
+  <url><loc>https://example.com/es/menu-del-dia</loc></url>
+  <url><loc>https://example.com/es/historia-y-eventos</loc></url>
+  <url><loc>https://example.com/es/contacto</loc></url>
+  <url><loc>https://example.com/eu</loc></url>
+  <url><loc>https://example.com/eu/karta</loc></url>
+  <url><loc>https://example.com/eu/eguneko-menua</loc></url>
+  <url><loc>https://example.com/eu/historia-eta-ekitaldiak</loc></url>
+  <url><loc>https://example.com/eu/harremanetarako</loc></url>
+</urlset>

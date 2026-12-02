@@ -1,0 +1,482 @@
+@use "config" as c;
+
+// Carta del restaurante.
+// Móvil y tableta: lista vertical con índice fijo deslizable (también es la
+// versión sin JavaScript). Escritorio (≥ $desktop): libro de dos páginas que
+// se pasan; _artCarta01.js lo construye copiando las secciones de la lista.
+
+// Los anclajes (#pescados) quedan por debajo del nav y del índice fijo.
+html:has(.artCarta01) {
+    scroll-padding-top: 8.5rem;
+}
+
+.artCarta01 {
+    width: 100%;
+
+    // Las secciones de la carta no usan el espaciado general de section.
+    section {
+        display: block;
+        padding: 0;
+    }
+
+    /* ---------- Lista (móvil y tableta) ---------- */
+    &__portada {
+        padding: 56px var(--margen) 24px;
+        text-align: center;
+    }
+
+    &__logo {
+        width: min(100%, 320px);
+        margin-inline: auto;
+    }
+
+    &__logoLetra {
+        display: block;
+        width: 100%;
+    }
+
+    &__logoSub {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+        padding-inline: 4px;
+        font-size: 22px;
+        line-height: 28px;
+        font-weight: 300;
+    }
+
+    &__indice {
+        position: sticky;
+        top: 4.5rem; // alto de nav01
+        z-index: 10;
+        background-color: c.$color00;
+        border-bottom: 1px solid c.$color01bis;
+
+        ul {
+            display: flex;
+            gap: 0.5rem;
+            padding: 10px var(--margen);
+            list-style: none;
+            overflow-x: auto;
+            scrollbar-width: none;
+            scroll-snap-type: x proximity;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+
+            @media only screen and (min-width: c.$tablet) {
+                justify-content: safe center;
+            }
+        }
+
+        a {
+            display: block;
+            padding: 6px 12px;
+            border-radius: c.$radioControl;
+            color: c.$color01;
+            font-weight: 600;
+            font-size: 15px;
+            line-height: 20px;
+            white-space: nowrap;
+            scroll-snap-align: start;
+
+            &.is-active {
+                background-color: c.$color02;
+                color: c.$color00;
+            }
+        }
+    }
+
+    &__lista {
+        width: min(100% - var(--margen) * 2, 760px);
+        margin-inline: auto;
+        padding-bottom: 56px;
+    }
+
+    &__seccion {
+        padding-top: 24px !important;
+
+        .moduloPlatos01__fila {
+            padding-inline: 12px;
+            font-size: 16px;
+            line-height: 22px;
+        }
+    }
+
+    &__seccionTitulo {
+        padding: 4px 12px;
+        background-color: c.$color02;
+        color: c.$color00;
+        font: 600 14px/20px c.$fuenteTextos;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    &__nota {
+        padding: 10px 12px 0;
+    }
+
+    &__alergenos {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem 1rem;
+        list-style: none;
+        padding: 12px;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 15px;
+        }
+    }
+
+    &__sigla {
+        display: inline-grid;
+        place-items: center;
+        flex: none;
+        width: 30px;
+        height: 30px;
+        border: 1.5px solid c.$color02;
+        border-radius: 50%;
+        color: c.$color02;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    &__contra {
+        margin-top: 56px;
+        padding: 24px;
+        background-color: c.$color02;
+        color: c.$color00;
+
+        a {
+            color: inherit;
+        }
+    }
+
+    &__contraTitulo {
+        font: 600 26px/28px c.$fuenteTitulos;
+    }
+
+    /* ---------- Libro (escritorio) ---------- */
+    &__libroZona {
+        display: none;
+    }
+
+    @media only screen and (min-width: c.$desktop) {
+        &:has(.artCarta01__libroZona:not([hidden])) .artCarta01__movil {
+            display: none;
+        }
+
+        &__libroZona:not([hidden]) {
+            width: min(100% - var(--margen) * 2, #{c.$anchoMax});
+            margin-inline: auto;
+            display: grid;
+            grid-template-columns: 1fr 260px;
+            gap: 48px;
+            align-items: start;
+            padding-block: 48px 72px;
+        }
+
+        &__libroIntro {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: baseline;
+            gap: 24px;
+
+            p {
+                color: c.$tintaSuave;
+            }
+
+            .rotulo {
+                color: c.$color02;
+            }
+        }
+
+        &__libroIntroTitulo {
+            font: 600 30px/32px c.$fuenteTitulos;
+            color: c.$color01 !important;
+        }
+
+        &__escena {
+            perspective: 2400px;
+        }
+
+        &__libro {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            max-width: 900px;
+            aspect-ratio: 900 / 680;
+            margin-inline: auto;
+            transform-style: preserve-3d;
+
+            // Lomo
+            &::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 50%;
+                z-index: 3;
+                width: 30px;
+                transform: translateX(-50%);
+                background: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(20, 26, 34, 0.1) 45%,
+                    rgba(20, 26, 34, 0.16) 50%,
+                    rgba(20, 26, 34, 0.1) 55%,
+                    transparent
+                );
+                pointer-events: none;
+            }
+
+            &.sin-lomo::after {
+                display: none;
+            }
+        }
+
+        &__pagina {
+            position: relative;
+            overflow: hidden;
+            padding: 40px 44px 48px;
+            background-color: c.$color00;
+            box-shadow:
+                0 1px 0 c.$color01bis,
+                0 12px 30px rgba(18, 58, 125, 0.12);
+            font-size: 15px;
+            line-height: 20px;
+
+            .artCarta01__seccion {
+                padding-top: 0 !important;
+
+                & + .artCarta01__seccion {
+                    margin-top: 20px;
+                }
+            }
+
+            .artCarta01__seccionTitulo {
+                margin: 0 0 10px;
+                padding: 4px 10px;
+                font-size: 13px;
+                line-height: 18px;
+                letter-spacing: 0.12em;
+            }
+
+            .moduloPlatos01__fila {
+                padding: 0.4em 10px;
+                font-size: 1em;
+                line-height: 1.27em;
+            }
+
+            .artCarta01__alergenos {
+                gap: 10px 16px;
+                padding: 10px;
+            }
+
+            &--vacia {
+                background: transparent;
+                box-shadow: none;
+            }
+
+            &--portada {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 36px;
+                background-color: c.$color02;
+                color: c.$color00;
+
+                .artCarta01__logo {
+                    width: 300px;
+                }
+
+                .rotulo {
+                    color: c.$cielo;
+                    letter-spacing: 0.4em;
+                }
+            }
+
+            &--contra {
+                display: grid;
+                grid-template-columns: 1fr 44%;
+                padding: 0;
+            }
+
+            &--guarda {
+                display: grid;
+                place-items: center;
+
+                img {
+                    width: 90px;
+                    opacity: 0.14;
+                }
+            }
+        }
+
+        &__portadaSimbolo {
+            width: 120px;
+        }
+
+        &__franja {
+            grid-column: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 6px;
+            padding: 40px 28px;
+            background-color: c.$color02;
+            color: c.$color00;
+            font-size: 15px;
+            line-height: 20px;
+
+            strong {
+                font: 600 26px/28px c.$fuenteTitulos;
+            }
+
+            a {
+                color: inherit;
+            }
+        }
+
+        &__numero {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 18px;
+            text-align: center;
+            color: c.$tintaSuave;
+            font-size: 13px;
+        }
+
+        // Hoja que gira
+        &__hoja {
+            position: absolute;
+            top: 0;
+            z-index: 5;
+            width: 50%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.45, 0.05, 0.3, 1);
+
+            &--adelante {
+                left: 50%;
+                transform-origin: left center;
+
+                &.gira {
+                    transform: rotateY(-180deg);
+                }
+            }
+
+            &--atras {
+                left: 0;
+                transform-origin: right center;
+
+                &.gira {
+                    transform: rotateY(180deg);
+                }
+            }
+
+            > .artCarta01__pagina {
+                position: absolute;
+                inset: 0;
+                backface-visibility: hidden;
+
+                &.dorso {
+                    transform: rotateY(180deg);
+                }
+            }
+        }
+
+        &__controles {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 28px;
+
+            .rotulo {
+                min-width: 190px;
+                text-align: center;
+                color: c.$tintaSuave;
+            }
+        }
+
+        &__botonRedondo {
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            border: 1.5px solid c.$color02;
+            border-radius: 50%;
+            background-color: c.$color00;
+            color: c.$color02;
+            cursor: pointer;
+
+            &:hover {
+                background-color: c.$azulejoTenue;
+            }
+
+            &:disabled {
+                opacity: 0.35;
+                cursor: default;
+            }
+
+            svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        &__libroIndice {
+            h2 {
+                margin-bottom: 0.75rem;
+                font-size: 30px;
+                line-height: 32px;
+            }
+
+            ol {
+                list-style: none;
+                border-top: 1px solid c.$color01bis;
+            }
+
+            button {
+                display: grid;
+                grid-template-columns: 104px 1fr;
+                gap: 10px;
+                width: 100%;
+                padding: 10px 8px;
+                border: 0;
+                border-bottom: 1px solid c.$color01bis;
+                background: none;
+                text-align: left;
+                font: 400 15px/20px c.$fuenteTextos;
+                color: c.$color01;
+                cursor: pointer;
+
+                &:hover {
+                    background-color: c.$color00bis;
+                }
+
+                &[aria-current="true"] {
+                    background-color: c.$azulejoTenue;
+                }
+            }
+
+            .num {
+                color: c.$color02;
+                font-weight: 600;
+                font-size: 13px;
+            }
+
+            .nota {
+                margin-top: 24px;
+            }
+        }
+    }
+}

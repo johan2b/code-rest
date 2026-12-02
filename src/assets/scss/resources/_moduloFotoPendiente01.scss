@@ -1,0 +1,19 @@
+@use "config" as c;
+
+// Hueco gris-azulado para una foto que todavía no existe.
+// Lleva role="img", aria-label y data-texto con la etiqueta visible del idioma.
+.moduloFotoPendiente01 {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(135deg, c.$azulejoTenue, #cbdaf0);
+    color: c.$tintaSuave;
+
+    &::after {
+        content: attr(data-texto);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+    }
+}

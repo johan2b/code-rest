@@ -1,0 +1,62 @@
+@use "config" as c;
+
+// Tabla de horario con el día de hoy resaltado y el estado «Abierto ahora».
+// El JS (_moduloHorario01.js) marca la fila de hoy y escribe el estado.
+.moduloHorario01 {
+    width: 100%;
+
+    &__tabla {
+        width: 100%;
+        border-collapse: collapse;
+
+        th,
+        td {
+            padding: 10px;
+            border-bottom: 1px solid c.$color01bis;
+            text-align: left;
+            font-weight: 400;
+        }
+
+        td {
+            text-align: right;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+    }
+
+    &__fila--hoy {
+        background-color: c.$azulejoTenue;
+    }
+
+    &__hoy {
+        display: inline-block;
+        margin-left: 0.75rem;
+        padding: 0 6px;
+        border: 1px solid c.$color02;
+        border-radius: c.$radioControl;
+        color: c.$color02;
+        font-size: 11px;
+        line-height: 16px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        vertical-align: 2px;
+    }
+
+    &__estado {
+        margin-top: 0.75rem;
+        font-weight: 600;
+
+        &:empty {
+            display: none;
+        }
+
+        &[data-abierto="true"] {
+            color: c.$color02;
+        }
+
+        &[data-abierto="false"] {
+            color: c.$tintaSuave;
+        }
+    }
+}

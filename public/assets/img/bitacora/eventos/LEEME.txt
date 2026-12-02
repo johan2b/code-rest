@@ -1,0 +1,5 @@
+Fotos de la historia y los eventos.
+Nómbralas con la fecha del evento (por ejemplo 2026-10-08.jpg), en horizontal,
+mínimo 1000 px de ancho. Después, en historia.html, sustituye el
+<div class="foto-pendiente" …> de ese evento por:
+<img src="img/eventos/2026-10-08.jpg" alt="Descripción de la foto" width="1000" height="522" loading="lazy">

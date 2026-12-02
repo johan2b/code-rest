@@ -1,0 +1,47 @@
+@use "config" as c;
+
+// Sección de valores numerados (01 · 02 · 03): número, título H3 y texto.
+.sect04 {
+    padding-block: 56px;
+    row-gap: 0;
+
+    @media only screen and (min-width: c.$laptop) {
+        padding-block: 84px;
+    }
+
+    &__grid {
+        width: min(100% - var(--margen) * 2, #{c.$anchoMax});
+        display: grid;
+        gap: 24px;
+
+        @media only screen and (min-width: c.$tablet) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 34px;
+        }
+    }
+
+    &__valor {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    &__numero {
+        color: c.$color02;
+    }
+
+    &__titulo {
+        font-size: 40px;
+        line-height: 44px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 64px;
+            line-height: 68px;
+        }
+    }
+
+    &__texto {
+        max-width: 22em;
+        color: c.$tintaSuave;
+    }
+}

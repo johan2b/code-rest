@@ -1,0 +1,364 @@
+// Este archivo servirá como archivo de configuración de aquellos estilos clave que afectan a toda la web
+
+// reseteo de estilso para el navegador
+// configuración de fuentes
+// encabezados h1, h2, etc
+// body, header, main, footer (sus estilos globales de forma)
+// section (estilos genéricos para todas las secciones)
+
+// aquí reseteo el css
+* {
+    margin: 0;
+    padding: 0;
+    outline: 0;
+    box-sizing: border-box;
+    //   border: 1px solid black;
+}
+
+// El reseteo quita el outline: se recupera un foco visible para teclado.
+:focus-visible {
+    outline: 2px solid #1a4fa3;
+    outline-offset: 3px;
+}
+
+// Configuración de fuentes (Bitácora). Archivos woff2 alojados en local,
+// subconjunto latino de Google Fonts (licencia SIL Open Font License).
+@font-face {
+    font-family: "Saira Extra Condensed";
+    font-weight: 500;
+    font-display: swap;
+    src: url("../../fonts/saira-extra-condensed-500.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Saira Extra Condensed";
+    font-weight: 600;
+    font-display: swap;
+    src: url("../../fonts/saira-extra-condensed-600.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Source Sans 3";
+    font-weight: 300;
+    font-display: swap;
+    src: url("../../fonts/source-sans-3-300.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Source Sans 3";
+    font-weight: 400;
+    font-display: swap;
+    src: url("../../fonts/source-sans-3-400.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Source Sans 3";
+    font-weight: 600;
+    font-display: swap;
+    src: url("../../fonts/source-sans-3-600.woff2") format("woff2");
+}
+
+// Variables del proyecto
+$fuenteTitulos: "Saira Extra Condensed", "Arial Narrow", sans-serif;
+$fuenteTextos: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+
+// Paleta Bitácora sobre los nombres de color que ya usan los recursos del stack.
+$color00: #ffffff; // superficie
+$color00svg: invert(100%) sepia(100%) saturate(0%) hue-rotate(159deg) brightness(104%) contrast(104%);
+$color00bis: #f3f7fc; // superficie elevada
+$color01: #141a22; // tinta
+$color01bis: #cdd8e6; // línea
+$color01bis2: rgba(20, 26, 34, 0.5);
+$color02: #1a4fa3; // azulejo
+$color02bis: #123a7d; // azulejo hondo
+$color02svg: invert(22%) sepia(72%) saturate(2140%) hue-rotate(208deg) brightness(90%) contrast(90%);
+$color03: #123a7d; // acento: azulejo hondo
+$color03svg: invert(17%) sepia(53%) saturate(2700%) hue-rotate(209deg) brightness(92%) contrast(95%);
+
+// Tokens propios de Bitácora
+$superficieHundida: #e4ecf7;
+$tintaSuave: #465163;
+$lineaControl: #6f7f97;
+$azulejoTenue: #dde8f7;
+$cielo: #a9c9f0;
+$noche: #0c1f3d;
+$error: #b3261e;
+$cuerda: #c8b28a;
+$cuerdaSombra: #8a7356;
+$radioControl: 2px;
+$anchoMax: 1200px;
+
+$tablet: 800px;
+$laptop: 1024px;
+$desktop: 1200px;
+
+$padMin: 1.5rem;
+$padMax: 3rem;
+
+// Margen lateral de los contenidos, compartido por los recursos de Bitácora.
+:root {
+    --margen: 20px;
+    @media only screen and (min-width: $tablet) {
+        --margen: 40px;
+    }
+    @media only screen and (min-width: $laptop) {
+        --margen: 90px;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    @media only screen and (min-width: $desktop) {
+        &::-webkit-scrollbar {
+            display: initial;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        scroll-behavior: auto;
+    }
+}
+
+.error {
+    color: $error;
+    font-style: italic;
+}
+
+// Aquí estilos de los encabezados h1, h2, h3, etc y de los textos
+h1,
+h2,
+h3 {
+    font-family: $fuenteTitulos;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    line-height: 1;
+    color: $color01;
+}
+h2 {
+    color: $color01;
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    line-height: 1.1;
+}
+h3 {
+    color: $color01;
+    font-size: clamp(1.6rem, 2.5vw, 1.9rem);
+    line-height: 1.1;
+}
+h4 {
+    font-family: $fuenteTextos;
+    color: $color01;
+    font-size: 1rem;
+    font-weight: 600;
+}
+p,
+span,
+label {
+    font-family: $fuenteTextos;
+}
+a {
+    font-family: $fuenteTextos;
+    text-decoration: none;
+    color: $color02;
+}
+
+// Textos auxiliares de Bitácora
+.rotulo {
+    font-family: $fuenteTextos;
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+.nota {
+    font-size: 14px;
+    line-height: 20px;
+    color: $tintaSuave;
+}
+
+// Oculto a la vista, disponible para lectores de pantalla.
+.solo-lectores {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+// Enlace «Saltar al contenido», visible solo al recibir el foco.
+.saltar {
+    position: absolute;
+    left: 1rem;
+    top: -60px;
+    z-index: 2000;
+    padding: 0.5rem 1rem;
+    background: $color02;
+    color: $color00;
+    font-weight: 600;
+
+    &:focus {
+        top: 0.5rem;
+    }
+}
+
+.h2Especial {
+    // los estilos de la caja donde dentro estarán tanto el span (ralla) como el h2
+    width: 100%;
+    padding: 0 $padMin;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    column-gap: 1rem;
+    @media only screen and (min-width: $desktop) {
+        & {
+            width: 80%;
+            padding: initial;
+        }
+    }
+    > span {
+        width: 60px;
+        height: 2px;
+        background-color: $color02;
+    }
+    h2 {
+        color: $color02;
+        font-family: $fuenteTextos;
+        font-size: 1.3rem;
+        text-align: left;
+    }
+}
+
+// Botón del stack con el aspecto de Bitácora y sus variantes.
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 10px 20px;
+    color: $color00;
+    background-color: $color02;
+    border: 1.5px solid $color02;
+    border-radius: $radioControl;
+    font: 600 17px/24px $fuenteTextos;
+    cursor: pointer;
+    transition:
+        background-color 0.15s,
+        color 0.15s,
+        border-color 0.15s,
+        transform 0.15s;
+
+    svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+    }
+    &:hover {
+        background-color: $color02bis;
+        border-color: $color02bis;
+        color: $color00;
+    }
+    &:active {
+        transform: scale(0.97);
+    }
+    &[disabled] {
+        opacity: 0.45;
+        cursor: default;
+        pointer-events: none;
+    }
+
+    &--secundario {
+        background-color: transparent;
+        color: $color02;
+        &:hover {
+            background-color: $azulejoTenue;
+            color: $color02bis;
+        }
+    }
+    &--claro {
+        background-color: $color00;
+        border-color: $color00;
+        color: $color02;
+        &:hover {
+            background-color: $azulejoTenue;
+            border-color: $azulejoTenue;
+            color: $color02bis;
+        }
+    }
+    &--contornoClaro {
+        background-color: transparent;
+        border-color: $color00;
+        color: $color00;
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-color: $color00;
+        }
+    }
+}
+
+// Estilos básicos de etiquetas principales
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    color: $color01;
+    background-color: $color00;
+    font-family: $fuenteTextos;
+    font-size: 17px;
+    line-height: 28px;
+    text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+img {
+    height: auto;
+}
+
+header,
+nav,
+main,
+footer,
+section {
+    width: 100%;
+    max-width: 2560px;
+}
+
+section {
+    padding: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 2rem;
+    @media only screen and (min-width: $tablet) {
+        & {
+            padding: 4rem 0;
+            row-gap: 3rem;
+        }
+    }
+    @media only screen and (min-width: $desktop) {
+        & {
+            padding: 6rem 0;
+            row-gap: 4rem;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        transition-duration: 0.01ms !important;
+    }
+}

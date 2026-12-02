@@ -1,0 +1,72 @@
+@use "./resources/config" as c;
+@use "./resources/global";
+
+@use "./resources/header03";
+@use "./resources/sect07";
+@use "./resources/artReserva01";
+@use "./resources/moduloHorario01";
+@use "./resources/moduloAviso01";
+@use "./resources/artForm02";
+@use "./resources/moduloLoader01";
+
+// Reserva y horario, lado a lado en escritorio sobre fondo elevado.
+.contacto-reservas {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: c.$color00bis;
+
+    &__content {
+        width: min(100% - var(--margen) * 2, #{c.$anchoMax});
+        display: grid;
+        gap: 56px;
+        padding-block: 56px;
+
+        @media only screen and (min-width: c.$laptop) {
+            grid-template-columns: 1.2fr 1fr;
+            align-items: start;
+            gap: 70px;
+            padding-block: 84px;
+        }
+    }
+
+    &__horario {
+        display: block;
+        padding: 0;
+
+        h2 {
+            margin-bottom: 24px;
+            font-size: 32px;
+            line-height: 36px;
+
+            @media only screen and (min-width: c.$laptop) {
+                font-size: 40px;
+                line-height: 44px;
+            }
+        }
+
+        .nota {
+            margin-top: 1rem;
+        }
+    }
+}
+
+// «Escríbenos» con el formulario artForm02 del stack.
+.contacto-escribenos {
+    padding-block: 56px;
+
+    @media only screen and (min-width: c.$laptop) {
+        padding-block: 84px;
+    }
+
+    .artForm02 > h2 {
+        color: c.$color01;
+        font-size: 32px;
+        line-height: 36px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 40px;
+            line-height: 44px;
+        }
+    }
+}

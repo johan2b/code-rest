@@ -1,0 +1,29 @@
+@use "config" as c;
+
+// Enlace de texto con flecha SVG en línea (hereda el color con currentColor).
+.moduloBoton03 {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: max-content;
+    max-width: 100%;
+    color: c.$color02;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        transition: transform 0.15s;
+    }
+
+    &:hover {
+        color: c.$color02bis;
+
+        svg {
+            transform: translateX(3px);
+        }
+    }
+}

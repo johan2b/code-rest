@@ -1,0 +1,55 @@
+@use "config" as c;
+
+// Sección de tarjetas de destino: foto, título H3, texto breve y enlace.
+// Una columna en móvil y tres a partir de tableta.
+.sect03 {
+    padding-block: 56px;
+    row-gap: 0;
+
+    @media only screen and (min-width: c.$laptop) {
+        padding-block: 84px;
+    }
+
+    &__grid {
+        width: min(100% - var(--margen) * 2, #{c.$anchoMax});
+        display: grid;
+        gap: 56px;
+
+        @media only screen and (min-width: c.$tablet) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 34px;
+        }
+    }
+
+    &__tarjeta {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        > img,
+        > .moduloFotoPendiente01 {
+            width: 100%;
+            aspect-ratio: 360 / 253;
+            object-fit: cover;
+            margin-bottom: 0.5rem;
+        }
+
+        .moduloBoton03 {
+            margin-top: 0.5rem;
+        }
+    }
+
+    &__titulo {
+        font-size: 32px;
+        line-height: 36px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 40px;
+            line-height: 44px;
+        }
+    }
+
+    &__texto {
+        color: c.$tintaSuave;
+    }
+}

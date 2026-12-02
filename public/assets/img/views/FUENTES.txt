@@ -1,0 +1,15 @@
+Fotogramas de The Matrix (1999), material de ejemplo para formación.
+Fuente: https://framethrower.ai/film/the-matrix-1999
+Derechos: sus respectivos titulares.
+
+matrix-1.webp: https://frames.shotspot.pro/pub/t0gsekDtkyZB0E0PJromFF.webp
+matrix-2.webp: https://frames.shotspot.pro/pub/OM0vPp_x1vj8xcAGe1HdfZ.webp
+matrix-3.webp: https://frames.shotspot.pro/pub/UzMHgce_ZivcS1vFiycdFL.webp
+matrix-4.webp: https://frames.shotspot.pro/pub/i-M4h2dZnQFtszBw4RKKHq.webp
+matrix-5.webp: https://frames.shotspot.pro/pub/961vHr0822p67BLbF4S4YS.webp
+matrix-6.webp: https://frames.shotspot.pro/pub/uET2xqRt3X7OM2RdTCp091.webp
+
+Bitácora (public/assets/img/bitacora/): logotipos, patrón y foto de portada
+copiados del sitio estático original de Bitácora (bitacora-web/img).
+Fuentes (src/assets/fonts/*.woff2): Saira Extra Condensed y Source Sans 3,
+subconjunto latino descargado de Google Fonts, licencia SIL Open Font License 1.1.

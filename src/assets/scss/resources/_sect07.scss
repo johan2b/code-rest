@@ -1,0 +1,99 @@
+@use "config" as c;
+
+// Sección «Dónde estamos»: datos de contacto con iconos, botones y un enlace
+// grande al mapa. Dos columnas en escritorio.
+.sect07 {
+    padding-block: 56px;
+    row-gap: 0;
+
+    @media only screen and (min-width: c.$laptop) {
+        padding-block: 84px;
+    }
+
+    &__content {
+        width: min(100% - var(--margen) * 2, #{c.$anchoMax});
+        display: grid;
+        gap: 56px;
+
+        @media only screen and (min-width: c.$laptop) {
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+        }
+    }
+
+    &__titulo {
+        margin-bottom: 24px;
+        font-size: 32px;
+        line-height: 36px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 40px;
+            line-height: 44px;
+        }
+    }
+
+    &__datos {
+        list-style: none;
+        display: grid;
+        gap: 1rem;
+        margin-bottom: 24px;
+
+        li {
+            display: grid;
+            grid-template-columns: 20px 1fr;
+            gap: 0.75rem;
+        }
+
+        svg {
+            width: 20px;
+            height: 20px;
+            margin-top: 4px;
+            color: c.$color02;
+        }
+
+        strong {
+            display: block;
+        }
+
+        span {
+            color: c.$tintaSuave;
+            font-size: 15px;
+            line-height: 20px;
+        }
+    }
+
+    &__acciones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    &__mapa {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 4 / 3;
+        background:
+            linear-gradient(90deg, rgba(255, 255, 255, 0.5) 1px, transparent 1px) 0 0 / 40px 40px,
+            linear-gradient(0deg, rgba(255, 255, 255, 0.5) 1px, transparent 1px) 0 0 / 40px 40px,
+            linear-gradient(135deg, c.$azulejoTenue, #cbdaf0);
+        color: c.$color01;
+        text-align: center;
+
+        svg {
+            display: block;
+            width: 40px;
+            height: 40px;
+            margin-inline: auto;
+            color: c.$color02;
+        }
+
+        p {
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        &:hover p:first-of-type {
+            text-decoration: underline;
+        }
+    }
+}

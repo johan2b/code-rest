@@ -1,0 +1,33 @@
+<?php
+
+return [
+    "langs" => ["es", "eu"],
+    "lang_default" => env("LANG_DEFAULT", "es"),
+    "global_routes" => [
+        "/showroom" => ["view" => "showroom.php", "resources" => "src/assets/js/showroom.js"],
+    ],
+    "post_routes" => [
+        "/app/artForm02" => "app/artForm02.php",
+        "/app/reserva" => "app/reserva.php",
+    ],
+    // Las rutas equivalentes es/eu ocupan la misma posición: el selector de idioma
+    // (ruta_homologa) busca la equivalencia por posición, no por nombre.
+    "routes" => [
+        "es" => [
+            "/es" => ["view" => "inicio.php", "resources" => "src/assets/js/inicio.js"],
+            "/es/carta" => ["view" => "carta.php", "resources" => "src/assets/js/carta.js"],
+            "/es/menu-del-dia" => ["view" => "menu-del-dia.php", "resources" => "src/assets/js/menu-del-dia.js"],
+            "/es/historia-y-eventos" => ["view" => "historia.php", "resources" => "src/assets/js/historia.js"],
+            "/es/contacto" => ["view" => "contacto.php", "resources" => "src/assets/js/contacto.js"],
+            "/es/404" => ["view" => "404.php", "resources" => "src/assets/js/404.js"],
+        ],
+        "eu" => [
+            "/eu" => ["view" => "inicio.php", "resources" => "src/assets/js/inicio.js"],
+            "/eu/karta" => ["view" => "carta.php", "resources" => "src/assets/js/carta.js"],
+            "/eu/eguneko-menua" => ["view" => "menu-del-dia.php", "resources" => "src/assets/js/menu-del-dia.js"],
+            "/eu/historia-eta-ekitaldiak" => ["view" => "historia.php", "resources" => "src/assets/js/historia.js"],
+            "/eu/harremanetarako" => ["view" => "contacto.php", "resources" => "src/assets/js/contacto.js"],
+            "/eu/404" => ["view" => "404.php", "resources" => "src/assets/js/404.js"],
+        ],
+    ],
+];

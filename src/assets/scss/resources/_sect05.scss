@@ -1,0 +1,59 @@
+@use "config" as c;
+
+// Banda de llamada a la acción sobre azulejo: título H2, entradilla y botones.
+.sect05 {
+    padding: 0;
+    row-gap: 0;
+    color: c.$color00;
+    background-color: c.$color02;
+
+    &__content {
+        width: min(100% - var(--margen) * 2, #{c.$anchoMax});
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding-block: 56px;
+
+        @media only screen and (min-width: c.$laptop) {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding-block: 90px;
+        }
+    }
+
+    &__titulo {
+        color: c.$color00;
+        font-size: 40px;
+        line-height: 44px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 64px;
+            line-height: 68px;
+        }
+    }
+
+    &__texto {
+        font-size: 19px;
+        line-height: 28px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 21px;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+
+        .boton {
+            flex: 1 1 200px;
+
+            @media only screen and (min-width: c.$laptop) {
+                flex: none;
+                min-width: 170px;
+            }
+        }
+    }
+}

@@ -1,0 +1,147 @@
+@use "config" as c;
+
+// Formulario de reserva: personas, día, hora (botones de opción), nombre y
+// teléfono. _artReserva01.js valida, desactiva días y horas cerrados y lo envía.
+.artReserva01 {
+    display: block;
+    padding: 0;
+
+    &__titulo {
+        margin-bottom: 24px;
+        font-size: 32px;
+        line-height: 36px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 40px;
+            line-height: 44px;
+        }
+    }
+
+    &__form {
+        display: grid;
+        gap: 1rem;
+
+        @media only screen and (min-width: c.$tablet) {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    &__campo {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+        margin: 0;
+        border: 0;
+
+        &--entero {
+            @media only screen and (min-width: c.$tablet) {
+                grid-column: 1 / -1;
+            }
+        }
+
+        > label,
+        > legend {
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 20px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid c.$lineaControl;
+            border-radius: c.$radioControl;
+            background-color: c.$color00;
+            color: c.$color01;
+            font: 400 17px/24px c.$fuenteTextos;
+
+            &::placeholder {
+                color: #8994a6;
+            }
+
+            &:focus {
+                outline: 2px solid c.$color02;
+                outline-offset: 0;
+                border-color: c.$color02;
+            }
+
+            &[aria-invalid="true"] {
+                border-color: c.$error;
+            }
+        }
+
+        .nota {
+            margin-top: 2px;
+        }
+    }
+
+    &__error {
+        color: c.$error;
+        font-size: 14px;
+        line-height: 20px;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    &__horas {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.5rem;
+        margin-top: 4px;
+
+        @media only screen and (min-width: c.$tablet) {
+            grid-template-columns: repeat(8, 1fr);
+        }
+
+        input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        label {
+            display: grid;
+            place-items: center;
+            min-height: 40px;
+            border: 1px solid c.$lineaControl;
+            border-radius: c.$radioControl;
+            font-variant-numeric: tabular-nums;
+            cursor: pointer;
+        }
+
+        input:checked + label {
+            background-color: c.$color02;
+            border-color: c.$color02;
+            color: c.$color00;
+            font-weight: 600;
+        }
+
+        input:focus-visible + label {
+            outline: 2px solid c.$color02;
+            outline-offset: 2px;
+        }
+
+        input:disabled + label {
+            border-style: dashed;
+            color: c.$lineaControl;
+            text-decoration: line-through;
+            cursor: not-allowed;
+        }
+    }
+
+    .moduloAviso01 {
+        @media only screen and (min-width: c.$tablet) {
+            grid-column: 1 / -1;
+        }
+    }
+}

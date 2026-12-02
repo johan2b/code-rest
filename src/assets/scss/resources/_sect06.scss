@@ -1,0 +1,78 @@
+@use "config" as c;
+
+// Tarjeta de menú (del día o de fin de semana): cabecera con fecha, título H2
+// y precio; grupos de platos con H3. _sect06.js muestra solo el que toca hoy.
+.sect06 {
+    display: block;
+    padding: 24px 16px;
+    border: 1px solid c.$color01bis;
+    background-color: c.$color00;
+
+    @media only screen and (min-width: c.$tablet) {
+        padding: 40px;
+    }
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__cabeza {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid c.$color01;
+    }
+
+    &__fecha {
+        color: c.$color02;
+    }
+
+    &__titulo {
+        font-size: 32px;
+        line-height: 36px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 40px;
+            line-height: 44px;
+        }
+    }
+
+    &__precio {
+        font: 600 26px/28px c.$fuenteTitulos;
+    }
+
+    &__grupos {
+        display: grid;
+        gap: 24px;
+
+        @media only screen and (min-width: c.$tablet) {
+            grid-template-columns: 1fr 1fr;
+            gap: 24px 40px;
+        }
+    }
+
+    &__grupoTitulo {
+        margin-bottom: 0.5rem;
+        padding: 4px 12px;
+        background-color: c.$color02;
+        color: c.$color00;
+        font-family: c.$fuenteTextos;
+    }
+
+    &__platos {
+        list-style: none;
+
+        li {
+            padding: 10px 12px;
+            border-bottom: 1px solid c.$color01bis;
+        }
+    }
+
+    &__nota {
+        margin-top: 24px;
+    }
+}

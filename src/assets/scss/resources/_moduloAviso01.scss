@@ -1,0 +1,16 @@
+@use "config" as c;
+
+// Aviso destacado con filete lateral. Se oculta con el atributo hidden.
+.moduloAviso01 {
+    padding: 1rem;
+    border-left: 4px solid c.$color02;
+    background-color: c.$azulejoTenue;
+
+    &[hidden] {
+        display: none;
+    }
+
+    a {
+        font-weight: 600;
+    }
+}

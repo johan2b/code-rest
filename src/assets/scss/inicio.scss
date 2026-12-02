@@ -1,0 +1,56 @@
+@use "./resources/config" as c;
+@use "./resources/global";
+
+@use "./resources/header03";
+@use "./resources/sect03";
+@use "./resources/sect04";
+@use "./resources/sect05";
+@use "./resources/moduloPlatos01";
+@use "./resources/moduloHorario01";
+@use "./resources/moduloFotoPendiente01";
+@use "./resources/moduloBoton03";
+
+// Pintxos calientes y horario, lado a lado en escritorio sobre fondo elevado.
+.inicio-destacado {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: c.$color00bis;
+
+    &__content {
+        width: min(100% - var(--margen) * 2, #{c.$anchoMax});
+        display: grid;
+        gap: 56px;
+        padding-block: 56px;
+
+        @media only screen and (min-width: c.$laptop) {
+            grid-template-columns: 1.5fr 1fr;
+            align-items: start;
+            gap: 70px;
+            padding-block: 84px;
+        }
+    }
+
+    section {
+        display: block;
+        padding: 0;
+    }
+
+    &__cabeza {
+        margin-bottom: 24px;
+    }
+
+    #{&}__pintxos h2 {
+        font-size: 40px;
+        line-height: 44px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 64px;
+            line-height: 68px;
+        }
+    }
+
+    .moduloBoton03 {
+        margin-top: 24px;
+    }
+}
