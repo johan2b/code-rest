@@ -14,24 +14,16 @@
     <body>
         <?php require app_path("includes/eu/nav.php"); ?>
 
-        <header class="header03">
-            <img
-                class="header03__media"
-                src="<?= asset("assets/img/bitacora/portada-pintxos-640.jpg") ?>"
-                width="640"
-                height="362"
-                alt=""
-                decoding="async"
-            />
-            <div class="header03__content">
-                <p class="rotulo header03__eyebrow">404 errorea</p>
-                <h1 class="header03__title">Mahai hau ez dago.</h1>
-                <p class="header03__text">
-                    Baliteke esteka aldatu izana edo helbidea ondo idatzita ez egotea.
-                </p>
-                <div class="header03__actions">
-                    <a class="boton boton--claro" href="<?= url("/eu") ?>" title="Itzuli Bitácorako hasierara">Itzuli hasierara</a>
-                    <a class="boton boton--contornoClaro" href="<?= url("/eu/karta") ?>" title="Ikusi Bitácorako karta">Ikusi karta</a>
+        <header class="header04">
+            <div class="header04__inner">
+                <div class="header04__content">
+                    <p class="etiquetaCarta">404 errorea</p>
+                    <h1 class="header04__title">Mahai hau ez dago.</h1>
+                    <p class="entradilla header04__entradilla">Baliteke esteka aldatu izana edo helbidea ondo idatzita ez egotea.</p>
+                    <div class="header04__acciones botonera">
+                        <a class="boton" href="<?= url("/eu") ?>" title="Itzuli Bitácorako hasierara">Itzuli hasierara</a>
+                        <a class="boton boton--secundario" href="<?= url("/eu/karta") ?>" title="Ikusi Bitácorako karta">Ikusi karta</a>
+                    </div>
                 </div>
             </div>
         </header>

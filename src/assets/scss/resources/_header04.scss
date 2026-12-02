@@ -1,0 +1,203 @@
+@use "config" as c;
+
+// Cabecera de página sobre papel con cuadrícula de carta náutica:
+// etiqueta de coordenadas, H1 en Saira y entradilla en Fraunces.
+// --portada: H1 mayor, botones y foto en marco doble con rosa de los vientos.
+// --compacta: H1 menor y entradilla a la derecha (carta).
+.header04 {
+    display: block;
+    width: 100%;
+    @include c.cuadriculaCarta;
+
+    &__inner {
+        width: min(100% - var(--margen) * 2, #{c.$anchoMax});
+        margin-inline: auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 28px 40px;
+        padding-block: 28px 36px;
+
+        @media only screen and (min-width: c.$laptop) {
+            padding-block: 56px 64px;
+        }
+    }
+
+    &__content {
+        flex: 1 1 560px;
+        min-width: 0;
+    }
+
+    &__title {
+        margin-top: 18px;
+        color: c.$noche;
+        font-family: c.$fuenteTitulos;
+        font-weight: 600;
+        font-size: 64px;
+        line-height: 56px;
+        overflow-wrap: break-word;
+
+        @media only screen and (min-width: c.$tablet) {
+            font-size: 88px;
+            line-height: 80px;
+        }
+
+        @media only screen and (min-width: c.$laptop) {
+            margin-top: 24px;
+            font-size: 120px;
+            line-height: 104px;
+        }
+    }
+
+    &__entradilla {
+        margin-top: 14px;
+
+        @media only screen and (min-width: c.$laptop) {
+            margin-top: 20px;
+            font-size: 28px;
+            line-height: 36px;
+        }
+    }
+
+    &__acciones {
+        margin-top: 24px;
+
+        @media only screen and (min-width: c.$laptop) {
+            margin-top: 32px;
+        }
+    }
+
+    /* ---------- Portada ---------- */
+    &__figura {
+        position: relative;
+        margin: 0;
+        padding: 10px;
+        background-color: c.$papel;
+        @include c.marcoDoble;
+
+        @media only screen and (min-width: c.$laptop) {
+            padding: 14px;
+        }
+    }
+
+    &__foto {
+        display: block;
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        object-position: 62% center;
+
+        @media only screen and (min-width: c.$laptop) {
+            height: 440px;
+        }
+    }
+
+    &__rosa {
+        position: absolute;
+        right: -14px;
+        top: -26px;
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background-color: c.$papel;
+
+        @media only screen and (min-width: c.$laptop) {
+            right: -48px;
+            top: -48px;
+            width: 132px;
+            height: 132px;
+        }
+    }
+
+    &__pie {
+        margin-top: 10px;
+        font-family: c.$fuenteNotas;
+        font-style: italic;
+        font-size: 17px;
+        line-height: 24px;
+        color: c.$cuerdaTexto;
+    }
+
+    // Portada: texto, foto y botones. En móvil los botones van debajo de la
+    // foto; en escritorio, bajo el texto con la foto a la derecha.
+    &--portada {
+        .header04__inner {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas: "texto" "figura" "acciones";
+            align-items: center;
+            gap: 24px;
+
+            @media only screen and (min-width: c.$laptop) {
+                grid-template-columns: minmax(0, 1fr) minmax(280px, 460px);
+                grid-template-areas: "texto figura" "acciones figura";
+                grid-template-rows: auto 1fr;
+                column-gap: 56px;
+                row-gap: 32px;
+                padding-block: 64px 80px;
+            }
+        }
+
+        .header04__content {
+            grid-area: texto;
+            align-self: end;
+        }
+
+        .header04__figura {
+            grid-area: figura;
+            min-width: 0;
+        }
+
+        .header04__acciones {
+            grid-area: acciones;
+            align-self: start;
+            margin-top: 0;
+        }
+
+        .header04__title {
+            font-size: 80px;
+            line-height: 68px;
+
+            @media only screen and (min-width: c.$tablet) {
+                font-size: 112px;
+                line-height: 96px;
+            }
+
+            @media only screen and (min-width: c.$laptop) {
+                margin-top: 28px;
+                font-size: 150px;
+                line-height: 124px;
+            }
+        }
+    }
+
+    &--compacta {
+        .header04__inner {
+            @media only screen and (min-width: c.$laptop) {
+                padding-block: 40px 44px;
+            }
+        }
+
+        .header04__content {
+            flex: 0 1 auto;
+        }
+
+        .header04__title {
+            @media only screen and (min-width: c.$laptop) {
+                margin-top: 16px;
+                font-size: 96px;
+                line-height: 88px;
+            }
+        }
+
+        .header04__entradilla {
+            margin-top: 0;
+
+            @media only screen and (min-width: c.$laptop) {
+                font-size: 24px;
+                line-height: 32px;
+            }
+        }
+    }
+}

@@ -1,8 +1,8 @@
 import "../scss/menu-del-dia.scss";
 import "./resources/_global.js";
 
-import { sect06 } from "./resources/_sect06.js";
+import { sect08 } from "./resources/_sect08.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-    sect06();
+    sect08();
 });

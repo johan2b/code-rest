@@ -1,4 +1,10 @@
-<?php $lang = "es"; ?>
+<?php
+require_once app_path("includes/fechas.php");
+$historia = require app_path("includes/datos/historia.php");
+// Próximos eventos: los momentos con fecha posterior a hoy.
+$proximos = array_values(array_filter($historia, static fn($momento) => historia_es_futuro($momento)));
+$lang = "es";
+?>
 <!doctype html>
 <html lang="es">
     <head>
@@ -15,7 +21,7 @@
             content="Desde 2008 en Donostia: recorre la historia de Bitácora sobre una cuerda con nudos, los momentos que nos han traído hasta aquí y los próximos eventos."
         />
         <meta name="robots" content="index, follow" />
-        <meta name="theme-color" content="#1a4fa3" />
+        <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />
         <meta property="og:site_name" content="Bitácora" />
@@ -30,27 +36,47 @@
     <body>
         <?php require app_path("includes/es/nav.php"); ?>
 
-        <header class="header03">
-            <img
-                class="header03__media"
-                src="<?= asset("assets/img/bitacora/portada-pintxos.jpg") ?>"
-                srcset="<?= asset("assets/img/bitacora/portada-pintxos-640.jpg") ?> 640w, <?= asset("assets/img/bitacora/portada-pintxos.jpg") ?> 1000w"
-                sizes="100vw"
-                width="1000"
-                height="566"
-                alt=""
-                fetchpriority="high"
-                decoding="async"
-            />
-            <div class="header03__content">
-                <p class="rotulo header03__eyebrow">Historia y eventos</p>
-                <h1 class="header03__title">Cada mesa tiene una historia.</h1>
-                <p class="header03__text">Un recorrido por los momentos que nos han traído hasta aquí.</p>
+        <header class="header04">
+            <div class="header04__inner">
+                <div class="header04__content">
+                    <p class="etiquetaCarta">Historia y eventos · desde 2008</p>
+                    <h1 class="header04__title">Cada mesa tiene una historia.</h1>
+                    <p class="entradilla header04__entradilla">Un recorrido por los momentos que nos han traído hasta aquí.</p>
+                </div>
             </div>
         </header>
 
         <main id="contenido">
-            <?php require app_path("includes/modulos/artLineaTiempo01.php"); ?>
+            <section class="banda fondoEscama" aria-labelledby="historia-proximos-es">
+                <div class="banda__inner moduloPizarra01">
+                    <div class="moduloPizarra01__cabeza">
+                        <h2 class="moduloPizarra01__titulo" id="historia-proximos-es">Próximos<br />eventos</h2>
+                        <p class="moduloPizarra01__nota">Rumbo fijo.</p>
+                    </div>
+                    <?php if ($proximos === []): ?>
+                        <p class="moduloPizarra01__vacio">Por ahora no hay eventos anunciados.</p>
+                    <?php else: ?>
+                        <div class="moduloPizarra01__lista">
+                            <?php foreach ($proximos as $i => $evento): ?>
+                                <article class="moduloPizarra01__evento" aria-labelledby="evento-es-<?= $i ?>">
+                                    <p class="moduloPizarra01__fecha">
+                                        <time datetime="<?= e($evento["fecha"]) ?>"><?= e(historia_fecha_visible($evento["fecha"], "es")) ?></time>
+                                    </p>
+                                    <h3 class="moduloPizarra01__eventoTitulo" id="evento-es-<?= $i ?>">
+                                        <?= e($evento["es"]["titulo"]) ?>
+                                        <?php if (!empty($evento["pendiente"])): ?>
+                                            <span class="moduloPizarra01__etiqueta">Por completar</span>
+                                        <?php endif; ?>
+                                    </h3>
+                                    <p class="moduloPizarra01__texto"><?= e($evento["es"]["texto"]) ?></p>
+                                </article>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </section>
+
+            <?php require app_path("includes/modulos/artLineaTiempo02.php"); ?>
         </main>
 
         <?php require app_path("includes/es/footer.php"); ?>

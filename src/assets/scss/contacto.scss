@@ -1,57 +1,218 @@
 @use "./resources/config" as c;
 @use "./resources/global";
 
-@use "./resources/header03";
-@use "./resources/sect07";
+@use "./resources/header04";
+@use "./resources/moduloPizarra01";
 @use "./resources/artReserva01";
-@use "./resources/moduloHorario01";
+@use "./resources/moduloMareas01";
 @use "./resources/moduloAviso01";
 @use "./resources/artForm02";
 @use "./resources/moduloLoader01";
 
-// Reserva y horario, lado a lado en escritorio sobre fondo elevado.
-.contacto-reservas {
-    width: 100%;
+// «Dónde estamos»: datos con iconos de trazo y enlace al mapa dibujado como carta.
+.contacto-donde {
+    margin-inline: auto;
+    width: min(100% - var(--margen) * 2, #{c.$anchoMax});
     display: flex;
-    justify-content: center;
-    background-color: c.$color00bis;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 40px 56px;
+    padding-block: 56px;
 
-    &__content {
-        width: min(100% - var(--margen) * 2, #{c.$anchoMax});
-        display: grid;
-        gap: 56px;
-        padding-block: 56px;
+    @media only screen and (min-width: c.$laptop) {
+        padding-block: 84px;
+    }
+
+    &__datos {
+        flex: 1 1 420px;
+        min-width: 0;
+    }
+
+    &__titulo {
+        color: c.$noche;
+        font-size: 44px;
+        line-height: 44px;
 
         @media only screen and (min-width: c.$laptop) {
-            grid-template-columns: 1.2fr 1fr;
-            align-items: start;
-            gap: 70px;
-            padding-block: 84px;
+            font-size: 64px;
+            line-height: 64px;
         }
     }
 
-    &__horario {
-        display: block;
-        padding: 0;
+    &__lista {
+        list-style: none;
+        margin-top: 20px;
+        border-top: 3px double c.$noche;
 
-        h2 {
-            margin-bottom: 24px;
-            font-size: 32px;
-            line-height: 36px;
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid c.$cuerda;
+        }
+
+        svg {
+            flex: none;
+            width: 22px;
+            height: 22px;
+            margin-top: 4px;
+            color: c.$noche;
+        }
+
+        strong {
+            display: block;
+            color: c.$noche;
+            font: 600 26px/30px c.$fuenteTitulos;
 
             @media only screen and (min-width: c.$laptop) {
-                font-size: 40px;
-                line-height: 44px;
+                font-size: 30px;
+                line-height: 32px;
             }
         }
 
-        .nota {
-            margin-top: 1rem;
+        span {
+            color: c.$tintaPapel;
         }
+    }
+
+    &__acciones {
+        margin-top: 28px;
+    }
+
+    // Enlace al mapa con aspecto de carta náutica (sin mapa embebido).
+    &__mapa {
+        position: relative;
+        flex: 1 1 440px;
+        min-height: 320px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background-color: #e8dcc4;
+        @include c.cuadriculaCarta;
+        @include c.marcoDoble;
+
+        @media only screen and (min-width: c.$laptop) {
+            min-height: 420px;
+        }
+
+        &:hover .contacto-donde__tarjeta {
+            border-color: c.$color02;
+            color: c.$color02;
+        }
+    }
+
+    &__rosa {
+        position: absolute;
+        left: 20px;
+        bottom: 20px;
+        width: 88px;
+        height: 88px;
+
+        @media only screen and (min-width: c.$laptop) {
+            left: 24px;
+            bottom: 24px;
+            width: 120px;
+            height: 120px;
+        }
+    }
+
+    &__coordenadas {
+        position: absolute;
+        top: 16px;
+        right: 20px;
+        color: c.$cuerdaTexto;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__tarjeta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 20px 28px;
+        border: 1.5px solid c.$noche;
+        background-color: c.$papelClaro;
+        color: c.$noche;
+        text-align: center;
+        transition:
+            color 180ms ease,
+            border-color 180ms ease;
+
+        svg {
+            width: 22px;
+            height: 22px;
+        }
+    }
+
+    &__tarjetaTitulo {
+        font: 600 30px/32px c.$fuenteTitulos;
+    }
+
+    &__tarjetaTexto {
+        color: c.$tintaPapel;
+        font-size: 15px;
+        line-height: 22px;
     }
 }
 
-// «Escríbenos» con el formulario artForm02 del stack.
+// Banda de escama: reserva en la pizarra y tabla de mareas en una hoja.
+.contacto-reservas {
+    &__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 48px;
+    }
+
+    .artReserva01 {
+        flex: 1 1 460px;
+        min-width: 0;
+    }
+
+    &__mareas {
+        flex: 1 1 380px;
+        min-width: 0;
+        display: block;
+        padding: 28px 22px;
+        background-color: c.$papelClaro;
+        @include c.marcoDoble;
+
+        @media only screen and (min-width: c.$tablet) {
+            padding: 36px 40px;
+        }
+
+        h2 {
+            color: c.$noche;
+            font-size: 44px;
+            line-height: 44px;
+
+            @media only screen and (min-width: c.$laptop) {
+                font-size: 56px;
+                line-height: 56px;
+            }
+        }
+
+        .entradilla {
+            margin: 6px 0 20px;
+            font-size: 21px;
+            line-height: 28px;
+        }
+
+        .moduloMareas01 {
+            --colDia: 104px;
+        }
+    }
+
+    &__nota {
+        margin-top: 20px;
+        color: c.$tintaPapel;
+    }
+}
+
+// «Escríbenos» con artForm02 (variante sobre papel).
 .contacto-escribenos {
     padding-block: 56px;
 
@@ -60,13 +221,12 @@
     }
 
     .artForm02 > h2 {
-        color: c.$color01;
-        font-size: 32px;
-        line-height: 36px;
+        font-size: 44px;
+        line-height: 44px;
 
         @media only screen and (min-width: c.$laptop) {
-            font-size: 40px;
-            line-height: 44px;
+            font-size: 72px;
+            line-height: 72px;
         }
     }
 }

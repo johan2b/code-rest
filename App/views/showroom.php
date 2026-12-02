@@ -53,6 +53,51 @@
             </div>
         </header>
 
+        <!-- Recurso Bitácora: header04 (portada, interior y compacta). En el catálogo el título es un p para no crear otro H1. -->
+        <header class="header04 header04--portada">
+            <div class="header04__inner">
+                <div class="header04__content">
+                    <p class="etiquetaCarta">Header 04 · portada</p>
+                    <p class="header04__title">Sin prisa.<br />Sin espera.</p>
+                    <p class="entradilla header04__entradilla">Entradilla corta en Fraunces cursiva.</p>
+                </div>
+                <figure class="header04__figura">
+                    <img class="header04__foto" src="<?= asset("assets/img/bitacora/portada-pintxos.jpg") ?>" width="1000" height="566" alt="Barra de pintxos" />
+                    <svg class="header04__rosa" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="46" fill="none" stroke="#0c1f3d" stroke-width="1.5" />
+                    <circle cx="50" cy="50" r="36" fill="none" stroke="#8a7356" stroke-width="1" />
+                    <path d="M50 6 56 50 50 94 44 50Z" fill="#0c1f3d" />
+                    <path d="M6 50 50 44 94 50 50 56Z" fill="none" stroke="#0c1f3d" stroke-width="1.2" />
+                </svg>
+                    <figcaption class="header04__pie">Pie de foto en Fraunces.</figcaption>
+                </figure>
+                <div class="header04__acciones botonera">
+                    <a class="boton" href="#showroom-cb">Botón primario</a>
+                    <a class="boton boton--secundario" href="#showroom-cb">Botón secundario</a>
+                </div>
+            </div>
+        </header>
+
+        <header class="header04">
+            <div class="header04__inner">
+                <div class="header04__content">
+                    <p class="etiquetaCarta">Header 04 · interior</p>
+                    <p class="header04__title">Cada mesa tiene una historia.</p>
+                    <p class="entradilla header04__entradilla">Cabecera de página interior sobre la cuadrícula.</p>
+                </div>
+            </div>
+        </header>
+
+        <header class="header04 header04--compacta">
+            <div class="header04__inner">
+                <div class="header04__content">
+                    <p class="etiquetaCarta">Header 04 · compacta</p>
+                    <p class="header04__title">La carta.</p>
+                </div>
+                <p class="entradilla header04__entradilla">Entradilla a la derecha en escritorio.</p>
+            </div>
+        </header>
+
         <main id="contenido">
             <section aria-labelledby="headers-title">
                 <h2 id="headers-title">Recursos Header</h2>
@@ -1155,6 +1200,14 @@
                 <p class="moduloAviso01" data-sect06-aviso role="status" hidden></p>
             </div>
 
+            <!-- Recurso Bitácora: sect08, menú del día y fin de semana en dos hojas moduloHoja01. -->
+            <div class="banda fondoEscama" data-sect08-menus>
+                <div class="banda__inner">
+                    <p class="moduloAviso01" data-sect08-aviso role="status" hidden></p>
+                    <?php require app_path("includes/modulos/sect08.php"); ?>
+                </div>
+            </div>
+
             <section class="sect07" aria-labelledby="showroom-sect07-title">
                 <div class="sect07__content">
                     <div>
@@ -1175,11 +1228,256 @@
                 </div>
             </section>
 
-            <div class="showroom-bitacora__reserva">
-                <?php require app_path("includes/modulos/artReserva01.php"); ?>
+            <div class="banda fondoEscama">
+                <div class="banda__inner">
+                    <?php require app_path("includes/modulos/artReserva01.php"); ?>
+                </div>
             </div>
 
+
+            <!-- ===================== Recursos Bitácora · carta náutica con pizarra ===================== -->
+            <section id="showroom-cb" aria-labelledby="showroom-cb-title">
+                <h2 id="showroom-cb-title">Recursos Bitácora · carta náutica con pizarra</h2>
+
+                <article aria-labelledby="showroom-nav-title" class="showroom-bitacora__ejemplo">
+                    <h3 id="showroom-nav-title">nav02 y footer02 · cabecera y pie de esta página</h3>
+                    <p>La navegación y el pie de esta página son los recursos nav02 y footer02 (includes de idioma).</p>
+                </article>
+
+                <article aria-labelledby="showroom-nav01-title" class="showroom-bitacora__ejemplo showroom-bitacora__original">
+                    <h3 id="showroom-nav01-title">nav01 y footer01 · versión original</h3>
+                    <nav class="nav01" aria-label="Ejemplo de nav01" data-nav01>
+                        <div class="nav01__inner">
+                            <a class="nav01__brand" href="<?= url("/es") ?>" aria-label="Bitácora, ir al inicio" title="Bitácora, ir al inicio">
+                                <img class="nav01__brandSimbolo" src="<?= asset("assets/img/bitacora/bitacora-simbolo-tinta.svg") ?>" alt="" width="48" height="40" />
+                                <img class="nav01__brandLetra" src="<?= asset("assets/img/bitacora/bitacora-letra-tinta.svg") ?>" alt="" width="171" height="26" />
+                            </a>
+
+                            <button
+                                class="nav01__toggle"
+                                type="button"
+                                aria-controls="nav01-menu-showroom"
+                                aria-expanded="false"
+                                aria-label="Abrir menú"
+                                data-nav01-toggle
+                                data-nav01-label-open="Abrir menú"
+                                data-nav01-label-close="Cerrar menú"
+                            >
+                                <span class="nav01__toggleLine"></span>
+                                <span class="nav01__toggleLine"></span>
+                                <span class="nav01__toggleLine"></span>
+                            </button>
+
+                            <div class="nav01__panel" id="nav01-menu-showroom" data-nav01-menu>
+                                <div class="nav01__panelInner">
+                                    <?php require app_path("includes/es/enlaces.php"); ?>
+
+                                    <div class="nav01__langs" aria-label="Idiomas">
+                                        <a
+                                            class="nav01__lang is-active"
+                                            href="<?= url(ruta_homologa($url ?? null, "es")) ?>"
+                                            lang="es"
+                                            hreflang="es"
+                                            aria-current="true"
+                                            title="Castellano"
+                                            >ES</a
+                                        >
+                                        <a
+                                            class="nav01__lang"
+                                            href="<?= url(ruta_homologa($url ?? null, "eu")) ?>"
+                                            lang="eu"
+                                            hreflang="eu"
+                                            title="Euskara"
+                                            >EU</a
+                                        >
+                                    </div>
+
+                                    <a class="boton nav01__cta" href="<?= url("/es/contacto") ?>#reservar" title="Reservar mesa en Bitácora">Reservar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+                    <?php $bitacora = require app_path("includes/datos/bitacora.php"); ?>
+                    <footer class="footer01">
+                        <div class="footer01__inner">
+                            <section class="footer01__column" aria-labelledby="showroom-footer01-marca">
+                                <h4 class="footer01__title" id="showroom-footer01-marca">
+                                    <img
+                                        class="footer01__marca"
+                                        src="<?= asset("assets/img/bitacora/bitacora-letra-blanco.svg") ?>"
+                                        alt="Bitácora"
+                                        width="171"
+                                        height="26"
+                                        loading="lazy"
+                                    />
+                                </h4>
+                                <address class="footer01__address">
+                                    <a class="footer01__link" href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Ver Bitácora en el mapa">
+                                        <span><?= e($bitacora["calle"]) ?>, <?= e($bitacora["cp_ciudad"]) ?></span>
+                                    </a>
+                                    <a class="footer01__link" href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a Bitácora">
+                                        <span><?= e($bitacora["telefono"]) ?></span>
+                                    </a>
+                                </address>
+                            </section>
+                            <section class="footer01__column" aria-labelledby="showroom-footer01-nav">
+                                <h4 class="footer01__title" id="showroom-footer01-nav">Navegación</h4>
+                                <?php require app_path("includes/es/enlaces.php"); ?>
+                            </section>
+                            <section class="footer01__column" aria-labelledby="showroom-footer01-visita">
+                                <h4 class="footer01__title" id="showroom-footer01-visita">Visítanos</h4>
+                                <p class="footer01__text">Martes a domingo. Lunes cerrado.</p>
+                                <p class="footer01__text">Pregúntanos por cualquier alérgeno.</p>
+                                <a class="footer01__link" href="<?= url("/es/contacto") ?>" title="Horario completo y cómo llegar">Horario y cómo llegar</a>
+                            </section>
+                        </div>
+                        <div class="footer01__bottom">
+                            <p>Bitácora · Restaurante · Bar &copy; <?= date("Y") ?></p>
+                        </div>
+                    </footer>
+                </article>
+
+                <article aria-labelledby="showroom-motivos-title" class="showroom-bitacora__ejemplo">
+                    <h3 id="showroom-motivos-title">Motivos · .fondoCarta · .fondoEscama · .cuerda · .marcoDoble · .etiquetaCarta</h3>
+                    <div class="showroom-bitacora__fila">
+                        <div class="fondoCarta showroom-bitacora__muestra"><span class="rotulo">.fondoCarta</span></div>
+                        <div class="fondoEscama showroom-bitacora__muestra"><span class="rotulo">.fondoEscama</span></div>
+                        <div class="marcoDoble showroom-bitacora__muestra"><span class="rotulo">.marcoDoble</span></div>
+                    </div>
+                    <span class="cuerda" aria-hidden="true"></span>
+                    <p><span class="etiquetaCarta">43°19′ N · 1°59′ O · Donostia</span></p>
+                    <p class="entradilla">.entradilla: nota corta en Fraunces cursiva.</p>
+                    <div class="botonera">
+                        <a class="boton" href="#showroom-cb">.boton</a>
+                        <a class="boton boton--secundario" href="#showroom-cb">.boton--secundario</a>
+                        <a class="enlaceFlecha" href="#showroom-cb">
+                            .enlaceFlecha
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                        </a>
+                    </div>
+                    <div class="botonera fondoNoche showroom-bitacora__noche">
+                        <a class="boton boton--cuerda" href="#showroom-cb">.boton--cuerda</a>
+                        <a class="boton boton--claro" href="#showroom-cb">.boton--claro</a>
+                        <a class="boton boton--contornoClaro" href="#showroom-cb">.boton--contornoClaro</a>
+                    </div>
+                </article>
+
+                <article aria-labelledby="showroom-hoja-title" class="showroom-bitacora__ejemplo">
+                    <h3 id="showroom-hoja-title">moduloHoja01 · dos instancias (normal y --derecha)</h3>
+                    <div class="sect06">
+                        <div class="moduloHoja01">
+                            <div class="moduloHoja01__cabeza">
+                                <p class="rotulo moduloHoja01__dias">Martes a viernes</p>
+                                <span class="moduloHoja01__hoy">Hoy</span>
+                            </div>
+                            <div class="moduloHoja01__titular">
+                                <h4 class="moduloHoja01__titulo">Hoja con título</h4>
+                                <p class="moduloHoja01__precio">00 €</p>
+                            </div>
+                            <p class="rotulo moduloHoja01__grupoTitulo">Primeros</p>
+                            <ul class="moduloHoja01__platos" role="list">
+                                <li>Plato de ejemplo</li>
+                                <li>Otro plato de ejemplo</li>
+                            </ul>
+                            <p class="moduloHoja01__nota">Nota al pie de la hoja.</p>
+                        </div>
+                        <div class="moduloHoja01 moduloHoja01--derecha">
+                            <div class="moduloHoja01__titular">
+                                <p class="rotulo moduloHoja01__dias">Hoy · cabecera con fecha</p>
+                            </div>
+                            <p class="rotulo moduloHoja01__grupoTitulo">Platos en línea</p>
+                            <ul class="moduloHoja01__platos moduloHoja01__platos--enLinea" role="list">
+                                <li>Plato uno</li>
+                                <li>Plato dos</li>
+                                <li>Plato tres</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <article aria-labelledby="showroom-mareas-title" class="showroom-bitacora__ejemplo">
+                    <h3 id="showroom-mareas-title">moduloMareas01 · dos instancias</h3>
+                    <div class="showroom-bitacora__fila">
+                        <div class="showroom-bitacora__mareas">
+                            <?php require app_path("includes/modulos/moduloMareas01.php"); ?>
+                            <p class="moduloMareas01__estado" aria-live="polite"></p>
+                        </div>
+                        <div class="showroom-bitacora__mareas" data-mareas-zona>
+                            <p class="moduloMareas01__estado" aria-live="polite"></p>
+                            <?php require app_path("includes/modulos/moduloMareas01.php"); ?>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="banda fondoEscama" aria-labelledby="showroom-pizarra-precios">
+                <div class="banda__inner moduloPizarra01">
+                    <div class="moduloPizarra01__cabeza">
+                        <h2 class="moduloPizarra01__titulo" id="showroom-pizarra-precios">moduloPizarra01<br />precios</h2>
+                        <div class="moduloPizarra01__notas">
+                            <p class="moduloPizarra01__nota">Nota en Fraunces sobre la pizarra.</p>
+                            <p class="rotulo moduloPizarra01__rotulo">Rótulo secundario</p>
+                        </div>
+                    </div>
+                    <ol class="moduloPizarra01__lista" role="list">
+                        <li class="moduloPizarra01__fila"><span class="moduloPizarra01__num" aria-hidden="true">01</span><span class="moduloPizarra01__nombre">Plato de ejemplo</span><span class="moduloPizarra01__precio">0,00<span> €</span></span></li>
+                        <li class="moduloPizarra01__fila"><span class="moduloPizarra01__num" aria-hidden="true">02</span><span class="moduloPizarra01__nombre">Otro plato con un nombre más largo</span><span class="moduloPizarra01__precio">0,00<span> €</span></span></li>
+                    </ol>
+                    <div class="moduloPizarra01__pie">
+                        <a class="enlaceFlecha" href="#showroom-cb">Enlace en cuerda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+                        <p class="moduloPizarra01__pieNota">Nota del pie.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="banda fondoEscama" aria-labelledby="showroom-pizarra-eventos">
+                <div class="banda__inner moduloPizarra01">
+                    <div class="moduloPizarra01__cabeza">
+                        <h2 class="moduloPizarra01__titulo" id="showroom-pizarra-eventos">moduloPizarra01<br />eventos</h2>
+                        <p class="moduloPizarra01__nota">Variante de artículos.</p>
+                    </div>
+                    <div class="moduloPizarra01__lista">
+                        <article class="moduloPizarra01__evento" aria-labelledby="showroom-evento-a">
+                            <p class="moduloPizarra01__fecha">1 ene 2000</p>
+                            <h3 class="moduloPizarra01__eventoTitulo" id="showroom-evento-a">Evento de ejemplo <span class="moduloPizarra01__etiqueta">Por completar</span></h3>
+                            <p class="moduloPizarra01__texto">Texto del evento.</p>
+                        </article>
+                        <article class="moduloPizarra01__evento" aria-labelledby="showroom-evento-b">
+                            <p class="moduloPizarra01__fecha">2000</p>
+                            <h3 class="moduloPizarra01__eventoTitulo" id="showroom-evento-b">Otro evento</h3>
+                            <p class="moduloPizarra01__texto">Texto del evento.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="showroom-bitacora__form" aria-labelledby="showroom-form-papel">
+                <div class="artForm02 artForm02--papel">
+                    <h2 id="showroom-form-papel">artForm02 · variante --papel (solo aspecto)</h2>
+                    <div>
+                        <div class="contenedor-form">
+                            <form aria-label="Formulario de ejemplo">
+                                <label for="showroom-papel-nombre">Nombre *</label>
+                                <input type="text" id="showroom-papel-nombre" placeholder="Tu nombre" />
+                                <div class="horizontal">
+                                    <label for="showroom-papel-ok">Acepto las condiciones de ejemplo *</label>
+                                    <input type="checkbox" id="showroom-papel-ok" />
+                                </div>
+                                <button class="boton" type="button">Enviar</button>
+                            </form>
+                        </div>
+                        <div class="contenedor-info">
+                            <h3>Texto lateral</h3>
+                            <p>Párrafo de ejemplo del lateral del formulario.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <?php require app_path("includes/modulos/artLineaTiempo01.php"); ?>
+
+            <!-- Recurso Bitácora: artLineaTiempo02, cuerda arrastrable con GSAP en escritorio. -->
+            <?php require app_path("includes/modulos/artLineaTiempo02.php"); ?>
 
             <?php require app_path("includes/modulos/artCarta01.php"); ?>
 

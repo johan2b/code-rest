@@ -1,0 +1,221 @@
+@use "config" as c;
+
+// Pizarra: panel azul noche con filete superior de cuerda y contorno exterior.
+// La etiqueta raíz la decide el contexto (section, div, form…); el título
+// conserva el rango que le corresponda en la página.
+// Partes: __cabeza (__titulo + __notas), __lista (precios o eventos), __pie.
+// __lista--precios: número cuerda · nombre · precio grande en cuerda.
+// __lista--eventos: artículos con fecha, H3 y texto, a dos columnas.
+.moduloPizarra01 {
+    display: block;
+    width: 100%;
+    padding: 32px 20px 28px;
+    background-color: c.$noche;
+    color: c.$papel;
+    border-top: 8px solid c.$cuerda;
+    outline: 1.5px solid c.$noche;
+    outline-offset: 6px;
+
+    @media only screen and (min-width: c.$tablet) {
+        padding: 48px 48px 40px;
+        outline-offset: 8px;
+    }
+
+    @media only screen and (min-width: c.$laptop) {
+        padding: 56px 64px 48px;
+    }
+
+    :focus-visible {
+        outline-color: c.$cuerda;
+    }
+
+    a:not(.boton) {
+        color: c.$cuerda;
+
+        &:hover {
+            color: c.$papel;
+        }
+    }
+
+    &__cabeza {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px 24px;
+        padding-bottom: 20px;
+        border-bottom: 3px double c.$cuerda;
+    }
+
+    &__titulo {
+        margin: 0;
+        color: c.$papel;
+        font-family: c.$fuenteTitulos;
+        font-weight: 700;
+        font-size: 56px;
+        line-height: 50px;
+        text-transform: uppercase;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 96px;
+            line-height: 88px;
+        }
+    }
+
+    &__notas {
+        @media only screen and (min-width: c.$tablet) {
+            text-align: right;
+        }
+    }
+
+    &__nota {
+        font-family: c.$fuenteNotas;
+        font-style: italic;
+        font-size: 20px;
+        line-height: 28px;
+        color: c.$cuerda;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 24px;
+            line-height: 32px;
+        }
+    }
+
+    &__rotulo {
+        margin-top: 4px;
+        color: c.$pizarraTexto;
+    }
+
+    &__lista {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        column-gap: 56px;
+    }
+
+    // Lista de precios
+    &__fila {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        padding: 16px 0;
+        border-bottom: 1px dashed c.$pizarraLinea;
+
+        @media only screen and (min-width: c.$laptop) {
+            gap: 16px;
+            padding: 20px 0;
+        }
+    }
+
+    &__num {
+        flex: none;
+        color: c.$cuerda;
+        font: 600 18px/24px c.$fuenteTitulos;
+        font-variant-numeric: tabular-nums;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 20px;
+        }
+    }
+
+    &__nombre {
+        flex: 1 1 auto;
+        min-width: 0;
+        font: 500 24px/28px c.$fuenteTitulos;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 30px;
+            line-height: 32px;
+        }
+    }
+
+    &__precio {
+        flex: none;
+        color: c.$cuerda;
+        font: 700 30px/32px c.$fuenteTitulos;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 40px;
+            line-height: 40px;
+        }
+
+        span {
+            font: inherit;
+            font-size: 0.6em;
+        }
+    }
+
+    // Lista de eventos (artículos)
+    &__evento {
+        padding: 24px 0;
+        border-bottom: 1px dashed c.$pizarraLinea;
+    }
+
+    &__fecha {
+        color: c.$cuerda;
+        font: 700 32px/36px c.$fuenteTitulos;
+        font-variant-numeric: tabular-nums;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 40px;
+            line-height: 40px;
+        }
+    }
+
+    &__eventoTitulo {
+        margin-top: 8px;
+        color: c.$papel;
+        font-family: c.$fuenteTitulos;
+        font-weight: 500;
+        font-size: 28px;
+        line-height: 32px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 32px;
+            line-height: 34px;
+        }
+    }
+
+    &__texto {
+        margin-top: 6px;
+        color: c.$pizarraTexto;
+    }
+
+    &__etiqueta {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 0 8px;
+        border: 1.5px dashed c.$cuerda;
+        color: c.$cuerda;
+        font: 600 11px/18px c.$fuenteTextos;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        vertical-align: 4px;
+    }
+
+    &__vacio {
+        padding-top: 24px;
+        color: c.$pizarraTexto;
+    }
+
+    &__pie {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+        margin-top: 24px;
+    }
+
+    &__pieNota {
+        font-family: c.$fuenteNotas;
+        font-style: italic;
+        font-size: 17px;
+        line-height: 24px;
+        color: c.$pizarraTexto;
+    }
+}

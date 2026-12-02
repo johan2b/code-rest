@@ -195,3 +195,183 @@ $bordeRadio: 10px;
         }
     }
 }
+
+// Variante Bitácora sobre papel: título y texto a la izquierda, formulario a la
+// derecha con filete doble; campos sobre papel claro con borde de 1,5 px.
+// Solo cambia el aspecto: IDs, campos y _artForm02.js siguen igual.
+.artForm02--papel {
+    width: min(100% - var(--margen) * 2, #{c.$anchoMax});
+    margin-inline: auto;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "titulo" "info" "form";
+    align-items: start;
+    gap: 16px 56px;
+
+    @media only screen and (min-width: c.$tablet) {
+        width: min(100% - var(--margen) * 2, #{c.$anchoMax});
+    }
+
+    @media only screen and (min-width: c.$laptop) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        grid-template-areas: "titulo form" "info form";
+        grid-template-rows: auto 1fr;
+    }
+
+    > :nth-child(1) {
+        grid-area: titulo;
+        color: c.$noche;
+    }
+
+    > div {
+        display: contents;
+
+        .contenedor-form {
+            grid-area: form;
+            width: 100%;
+            padding: 24px 0 0;
+            border-top: 3px double c.$noche;
+            border-radius: 0;
+            background-color: transparent;
+
+            form {
+                row-gap: 6px;
+                padding: 0;
+
+                label {
+                    margin-top: 10px;
+                    font-weight: 600;
+                    font-size: 15px;
+                    line-height: 20px;
+                }
+
+                input,
+                textarea {
+                    min-height: 44px;
+                    padding: 10px 12px;
+                    border: 1.5px solid c.$lineaCampo;
+                    border-radius: c.$radioControl;
+                    background-color: c.$papelClaro;
+                    color: c.$color01;
+                    font: 400 17px/24px c.$fuenteTextos;
+
+                    &::placeholder {
+                        color: #7a6f5e;
+                        font-size: 17px;
+                    }
+                }
+
+                input[type="checkbox"] {
+                    flex: none;
+                    width: 22px;
+                    height: 22px;
+                    min-height: 0;
+                    accent-color: c.$noche;
+                }
+
+                .horizontal {
+                    flex-wrap: wrap;
+                    margin: 6px 0 0;
+                    row-gap: 6px;
+
+                    label {
+                        font-weight: 400;
+                    }
+
+                    span {
+                        font: 600 20px/24px c.$fuenteTitulos;
+                        color: c.$noche;
+                    }
+
+                    input:not(input[type="checkbox"]) {
+                        width: 140px;
+                    }
+                }
+
+                .boton,
+                input.boton {
+                    left: auto;
+                    transform: none;
+                    width: auto;
+                    min-width: 200px;
+                    margin-top: 16px;
+                    background-color: c.$noche;
+                    border: 1.5px solid c.$noche;
+                    color: c.$papel;
+                    font: 600 17px/24px c.$fuenteTextos;
+                    cursor: pointer;
+
+                    &:hover {
+                        background-color: c.$color02bis;
+                    }
+                }
+            }
+
+            #modal_envio {
+                padding: 32px 24px;
+                border-radius: 0;
+                background-color: c.$papelClaro;
+                @include c.marcoDoble;
+
+                .boton {
+                    align-self: flex-start;
+                    font-size: 17px;
+                    border-radius: c.$radioControl;
+                }
+            }
+        }
+
+        .contenedor-info {
+            grid-area: info;
+            width: 100%;
+            padding: 0;
+            row-gap: 16px;
+
+            > h3 {
+                font-family: c.$fuenteNotas;
+                font-style: italic;
+                font-weight: 400;
+                font-size: 22px;
+                line-height: 30px;
+                color: c.$cuerdaTexto;
+
+                @media only screen and (min-width: c.$laptop) {
+                    font-size: 24px;
+                    line-height: 32px;
+                }
+            }
+
+            > p {
+                max-width: 26em;
+                color: c.$tintaPapel;
+            }
+
+            ul {
+                row-gap: 4px;
+
+                li a {
+                    min-height: 44px;
+                    align-items: center;
+                    column-gap: 14px;
+
+                    > img {
+                        width: 22px;
+                        height: 22px;
+                        filter: none;
+                    }
+
+                    > span {
+                        color: c.$noche;
+                        font-size: 16px;
+                        font-weight: 600;
+                    }
+
+                    &:hover > span {
+                        color: c.$color02;
+                    }
+                }
+            }
+        }
+    }
+}

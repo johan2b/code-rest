@@ -14,27 +14,29 @@ return [
 
     // Tramos de apertura por día de la semana (0 = domingo … 6 = sábado).
     // Las horas que pasan de medianoche se escriben como 24:00.
-    // Lo usan la tabla de horario, «Abierto ahora» y las horas de reserva.
+    // Lo usan la tabla de mareas, «Abierto ahora» y las horas de reserva.
+    // PENDIENTE (cliente): confirmar que el lunes sigue cerrado.
     "tramos" => [
-        0 => [["12:30", "17:00"]],
+        0 => [["12:30", "23:45"]],
         1 => [],
-        2 => [["12:30", "23:00"]],
-        3 => [["12:30", "23:00"]],
-        4 => [["12:30", "23:00"]],
-        5 => [["12:30", "24:00"]],
-        6 => [["12:30", "24:00"]],
+        2 => [["12:30", "23:45"]],
+        3 => [["12:30", "23:45"]],
+        4 => [["12:30", "23:45"]],
+        5 => [["12:30", "23:45"]],
+        6 => [["12:30", "23:45"]],
     ],
 
-    // Filas visibles de la tabla de horario.
+    // Filas resumidas del horario (pie y «Dónde estamos»).
+    // La tabla de mareas pinta una fila por día a partir de "tramos".
     "filas_horario" => [
         ["dias" => [1], "es" => "Lunes", "eu" => "Astelehena", "horas" => null],
-        ["dias" => [2, 3, 4], "es" => "Martes a jueves", "eu" => "Asteartetik ostegunera", "horas" => "12:30 – 23:00"],
-        ["dias" => [5, 6], "es" => "Viernes y sábado", "eu" => "Ostirala eta larunbata", "horas" => "12:30 – 00:00"],
-        ["dias" => [0], "es" => "Domingo", "eu" => "Igandea", "horas" => "12:30 – 17:00"],
+        ["dias" => [2, 3, 4, 5, 6, 0], "es" => "Martes a domingo", "eu" => "Asteartetik igandera", "horas" => "12:30 – 23:45"],
     ],
 
     // Horas que se ofrecen en el formulario de reserva. La última mesa se da
     // una hora antes del cierre; el JS y el controlador descartan las demás.
+    // PENDIENTE (cliente): con el cierre a las 23:45, decidir si se amplía la
+    // última mesa de la cena (hoy 21:30).
     "horas_reserva" => ["13:00", "13:30", "14:00", "14:30", "15:00", "20:30", "21:00", "21:30"],
     "personas_max" => 8,
 ];

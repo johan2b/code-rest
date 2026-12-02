@@ -19,6 +19,8 @@ return [
             "/es/menu-del-dia" => ["view" => "menu-del-dia.php", "resources" => "src/assets/js/menu-del-dia.js"],
             "/es/historia-y-eventos" => ["view" => "historia.php", "resources" => "src/assets/js/historia.js"],
             "/es/contacto" => ["view" => "contacto.php", "resources" => "src/assets/js/contacto.js"],
+            "/es/aviso-legal" => ["view" => "aviso-legal.php", "resources" => "src/assets/js/legal.js"],
+            "/es/politica-privacidad" => ["view" => "politica-privacidad.php", "resources" => "src/assets/js/legal.js"],
             "/es/404" => ["view" => "404.php", "resources" => "src/assets/js/404.js"],
         ],
         "eu" => [
@@ -27,6 +29,8 @@ return [
             "/eu/eguneko-menua" => ["view" => "menu-del-dia.php", "resources" => "src/assets/js/menu-del-dia.js"],
             "/eu/historia-eta-ekitaldiak" => ["view" => "historia.php", "resources" => "src/assets/js/historia.js"],
             "/eu/harremanetarako" => ["view" => "contacto.php", "resources" => "src/assets/js/contacto.js"],
+            "/eu/lege-oharra" => ["view" => "aviso-legal.php", "resources" => "src/assets/js/legal.js"],
+            "/eu/pribatutasun-politika" => ["view" => "politica-privacidad.php", "resources" => "src/assets/js/legal.js"],
             "/eu/404" => ["view" => "404.php", "resources" => "src/assets/js/404.js"],
         ],
     ],

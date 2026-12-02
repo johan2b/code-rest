@@ -1,4 +1,9 @@
-<?php $lang = "es"; ?>
+<?php
+require_once app_path("includes/fechas.php");
+$bitacora = require app_path("includes/datos/bitacora.php");
+[$comidaDesde, $comidaHasta] = bitacora_horas_comida($bitacora["horas_reserva"]);
+$lang = "es";
+?>
 <!doctype html>
 <html lang="es">
     <head>
@@ -15,7 +20,7 @@
             content="Menú del día de Bitácora en Donostia, de martes a viernes, y menú de fin de semana los sábados y domingos: primero, segundo y postre, cambian cada día."
         />
         <meta name="robots" content="index, follow" />
-        <meta name="theme-color" content="#1a4fa3" />
+        <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />
         <meta property="og:site_name" content="Bitácora" />
@@ -30,34 +35,50 @@
     <body>
         <?php require app_path("includes/es/nav.php"); ?>
 
-        <header class="header03">
-            <img
-                class="header03__media"
-                src="<?= asset("assets/img/bitacora/portada-pintxos.jpg") ?>"
-                srcset="<?= asset("assets/img/bitacora/portada-pintxos-640.jpg") ?> 640w, <?= asset("assets/img/bitacora/portada-pintxos.jpg") ?> 1000w"
-                sizes="100vw"
-                width="1000"
-                height="566"
-                alt=""
-                fetchpriority="high"
-                decoding="async"
-            />
-            <div class="header03__content">
-                <p class="rotulo header03__eyebrow">Menú del día</p>
-                <h1 class="header03__title">Hoy en la mesa.</h1>
-                <p class="header03__text">Primero, segundo y postre. Cambia cada día.</p>
+        <header class="header04">
+            <div class="header04__inner">
+                <div class="header04__content">
+                    <p class="etiquetaCarta">Menú del día</p>
+                    <h1 class="header04__title">Hoy en la mesa.</h1>
+                    <p class="entradilla header04__entradilla">Primero, segundo y postre. Cambia cada día.</p>
+                </div>
             </div>
         </header>
 
         <main id="contenido">
-            <div class="menu-pagina" data-sect06-menus>
-                <?php require app_path("includes/modulos/sect06.php"); ?>
-                <p class="moduloAviso01" data-sect06-aviso role="status" hidden></p>
-                <div class="menu-pagina__acciones">
-                    <a class="boton" href="<?= url("/es/contacto") ?>#reservar" data-sect06-reservar title="Reservar mesa en Bitácora">Reservar para hoy</a>
-                    <a class="boton boton--secundario" href="<?= url("/es/carta") ?>" title="Carta completa de Bitácora">Ver la carta completa</a>
+            <div data-sect08-menus>
+                <div class="banda fondoEscama menu-hojas">
+                    <div class="banda__inner">
+                        <p class="moduloAviso01" data-sect08-aviso role="status" hidden></p>
+                        <?php require app_path("includes/modulos/sect08.php"); ?>
+                    </div>
                 </div>
+
+                <section class="menu-reserva" aria-labelledby="menu-reserva-es">
+                    <div class="menu-reserva__texto">
+                        <h2 class="menu-reserva__titulo" id="menu-reserva-es">¿Comes hoy con nosotros?</h2>
+                        <p class="entradilla"><?php if ($comidaDesde !== null): ?>Mesas de <?= e($comidaDesde) ?> a <?= e($comidaHasta) ?>. <?php endif; ?>También puedes pasar sin avisar.</p>
+                        <p class="menu-reserva__nota">Pregúntanos por cualquier alérgeno.</p>
+                    </div>
+                    <div class="botonera">
+                        <a class="boton" href="<?= url("/es/contacto") ?>#reservar" data-sect08-reservar title="Reservar mesa en Bitácora">Reservar para hoy</a>
+                        <a class="boton boton--secundario" href="<?= url("/es/carta") ?>" title="Carta completa de Bitácora">Ver la carta completa</a>
+                    </div>
+                </section>
             </div>
+
+            <section class="menu-picar fondoNoche" aria-labelledby="menu-picar-es">
+                <div class="menu-picar__inner">
+                    <div>
+                        <h2 class="menu-picar__titulo" id="menu-picar-es">¿Prefieres picar?</h2>
+                        <p class="menu-picar__nota">Pintxos calientes, recién hechos en la cocina.</p>
+                    </div>
+                    <a class="enlaceFlecha" href="<?= url("/es/carta") ?>#pintxos" title="Pintxos calientes de la carta">
+                        Ver los pintxos
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    </a>
+                </div>
+            </section>
         </main>
 
         <?php require app_path("includes/es/footer.php"); ?>

@@ -2,19 +2,27 @@
 
 // Formulario de reserva: personas, día, hora (botones de opción), nombre y
 // teléfono. _artReserva01.js valida, desactiva días y horas cerrados y lo envía.
+// Va dentro de una pizarra (moduloPizarra01): etiquetas en papel y campos
+// sobre papel claro.
+$errorClaro: #ffb4a8; // error legible sobre azul noche
+
 .artReserva01 {
-    display: block;
-    padding: 0;
-
     &__titulo {
-        margin-bottom: 24px;
-        font-size: 32px;
-        line-height: 36px;
-
         @media only screen and (min-width: c.$laptop) {
-            font-size: 40px;
-            line-height: 44px;
+            font-size: 72px;
+            line-height: 68px;
         }
+    }
+
+    &__entradilla {
+        margin: 8px 0 24px;
+    }
+
+    &__nota {
+        margin-top: 6px;
+        color: c.$pizarraTexto;
+        font-size: 15px;
+        line-height: 22px;
     }
 
     &__form {
@@ -42,8 +50,9 @@
 
         > label,
         > legend {
+            color: c.$papel;
             font-weight: 600;
-            font-size: 16px;
+            font-size: 15px;
             line-height: 20px;
         }
 
@@ -52,24 +61,24 @@
             width: 100%;
             min-height: 44px;
             padding: 10px 12px;
-            border: 1px solid c.$lineaControl;
+            border: 1.5px solid c.$lineaCampo;
             border-radius: c.$radioControl;
-            background-color: c.$color00;
+            background-color: c.$papelClaro;
             color: c.$color01;
             font: 400 17px/24px c.$fuenteTextos;
 
             &::placeholder {
-                color: #8994a6;
+                color: #7a6f5e;
             }
 
-            &:focus {
-                outline: 2px solid c.$color02;
-                outline-offset: 0;
-                border-color: c.$color02;
+            &:focus-visible {
+                outline: 2px solid c.$cuerda;
+                outline-offset: 2px;
             }
 
             &[aria-invalid="true"] {
-                border-color: c.$error;
+                border-color: $errorClaro;
+                box-shadow: 0 0 0 1px $errorClaro;
             }
         }
 
@@ -79,7 +88,7 @@
     }
 
     &__error {
-        color: c.$error;
+        color: $errorClaro;
         font-size: 14px;
         line-height: 20px;
 
@@ -112,36 +121,49 @@
         label {
             display: grid;
             place-items: center;
-            min-height: 40px;
-            border: 1px solid c.$lineaControl;
+            min-height: 44px;
+            border: 1.5px solid c.$lineaCampo;
             border-radius: c.$radioControl;
+            background-color: c.$papelClaro;
+            color: c.$noche;
             font-variant-numeric: tabular-nums;
             cursor: pointer;
         }
 
         input:checked + label {
-            background-color: c.$color02;
-            border-color: c.$color02;
-            color: c.$color00;
+            background-color: c.$cuerda;
+            border-color: c.$cuerda;
+            color: c.$noche;
             font-weight: 600;
         }
 
         input:focus-visible + label {
-            outline: 2px solid c.$color02;
+            outline: 2px solid c.$cuerda;
             outline-offset: 2px;
         }
 
         input:disabled + label {
             border-style: dashed;
-            color: c.$lineaControl;
+            border-color: c.$pizarraLinea;
+            background-color: transparent;
+            color: c.$pizarraTexto;
             text-decoration: line-through;
             cursor: not-allowed;
         }
     }
 
     .moduloAviso01 {
+        background-color: c.$papelClaro;
+        border-left-color: c.$cuerda;
+        color: c.$noche;
+
         @media only screen and (min-width: c.$tablet) {
             grid-column: 1 / -1;
+        }
+
+        a:not(.boton) {
+            color: c.$noche;
+            text-decoration: underline;
         }
     }
 }

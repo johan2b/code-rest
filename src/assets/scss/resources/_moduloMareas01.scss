@@ -1,0 +1,136 @@
+@use "config" as c;
+
+// Tabla de mareas: horario con barras sobre un eje 12:00 → 00:00.
+// Posición de cada barra en custom properties calculadas en PHP:
+// --inicio = (apertura − 12) / 12 · 100 %, --ancho = (cierre − apertura) / 12 · 100 %.
+// _moduloMareas01.js resalta la fila de hoy y escribe el estado «Abierto ahora».
+.moduloMareas01 {
+    --colDia: 104px;
+    width: 100%;
+    min-width: 0;
+
+    @media only screen and (min-width: c.$tablet) {
+        --colDia: 140px;
+    }
+
+    &__eje {
+        display: grid;
+        grid-template-columns: var(--colDia) 1fr;
+        color: c.$cuerdaTexto;
+        font-size: 13px;
+        line-height: 20px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__ejeHoras {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid c.$cuerdaSombra;
+        padding-bottom: 4px;
+
+        span {
+            font-size: inherit;
+        }
+    }
+
+    &__tabla {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    &__fila {
+        border-bottom: 1px solid c.$cuerda;
+
+        &--hoy {
+            background-color: rgba(c.$color02, 0.08);
+            box-shadow: inset 3px 0 0 c.$color02;
+        }
+    }
+
+    &__dia {
+        width: var(--colDia);
+        padding: 10px 8px 10px 10px;
+        text-align: left;
+        font: 600 16px/22px c.$fuenteTextos;
+        color: c.$color01;
+    }
+
+    &__hoy {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 0 5px;
+        background-color: c.$color02;
+        color: c.$color00;
+        font-size: 11px;
+        line-height: 16px;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        vertical-align: 2px;
+    }
+
+    &__celda {
+        padding: 10px 0;
+    }
+
+    &__pista {
+        position: relative;
+        display: block;
+        height: 28px;
+        background-color: c.$papelHundido;
+    }
+
+    &__barra {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--inicio);
+        width: var(--ancho);
+        background-color: c.$noche;
+    }
+
+    &__horas {
+        position: absolute;
+        top: 0;
+        right: calc(100% - var(--fin, 100%) + 8px);
+        color: c.$papel;
+        font: 600 14px/28px c.$fuenteTextos;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+
+        &--cerrado {
+            right: auto;
+            left: 8px;
+            color: c.$cuerdaTexto;
+        }
+    }
+
+    // Estado «Abierto ahora» con el punto azulejo. Lo escribe el JS.
+    &__estado {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+
+        &:empty {
+            display: none;
+        }
+
+        &::before {
+            content: "";
+            flex: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: currentColor;
+        }
+
+        &[data-abierto="true"] {
+            color: c.$color02;
+        }
+
+        &[data-abierto="false"] {
+            color: c.$cuerdaTexto;
+        }
+    }
+}

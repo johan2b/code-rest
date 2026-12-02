@@ -1,5 +1,6 @@
 // Carta
-// - Móvil/tableta: índice fijo que resalta la sección visible.
+// - Móvil/tableta: índice fijo que resalta la sección visible y que también se
+//   arrastra con el ratón (con el dedo ya se desplaza de forma nativa).
 // - Escritorio (≥ 1200 px, $desktop): libro de dos páginas que se pasan con
 //   animación. Las páginas se montan copiando las secciones de la lista, así
 //   que platos y precios solo se editan en App/includes/datos/carta.php.
@@ -39,7 +40,76 @@ const TEXTOS = {
     },
 };
 
+// Arrastre con ratón de la barra de secciones (móvil y tableta), con inercia al
+// soltar. El táctil usa el desplazamiento nativo. Un arrastre no activa el
+// enlace sobre el que se suelta; un clic sin mover sí.
+function arrastrarIndice(lista) {
+    const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let gesto = null;
+    let arrastrado = false;
+    let inercia = 0;
+
+    const parar = () => cancelAnimationFrame(inercia);
+
+    lista.addEventListener("pointerdown", (evento) => {
+        if (evento.pointerType !== "mouse" || evento.button !== 0) return;
+        parar();
+        gesto = { x: evento.clientX, scroll: lista.scrollLeft, muestras: [{ x: evento.clientX, t: performance.now() }] };
+        arrastrado = false;
+    });
+
+    window.addEventListener("pointermove", (evento) => {
+        if (!gesto) return;
+        const dx = evento.clientX - gesto.x;
+        if (!arrastrado && Math.abs(dx) < 5) return;
+        if (!arrastrado) {
+            arrastrado = true;
+            lista.classList.add("is-arrastrando");
+        }
+        lista.scrollLeft = gesto.scroll - dx;
+        const t = performance.now();
+        gesto.muestras.push({ x: evento.clientX, t });
+        while (gesto.muestras.length > 2 && t - gesto.muestras[0].t > 100) gesto.muestras.shift();
+    });
+
+    window.addEventListener("pointerup", () => {
+        if (!gesto) return;
+        const { muestras } = gesto;
+        gesto = null;
+        if (!arrastrado) return;
+
+        const primera = muestras[0];
+        const ultima = muestras[muestras.length - 1];
+        let velocidad = sinMovimiento.matches ? 0 : ((ultima.x - primera.x) / Math.max(16, ultima.t - primera.t)) * 16;
+        const frenar = () => {
+            velocidad *= 0.92;
+            lista.scrollLeft -= velocidad;
+            if (Math.abs(velocidad) > 0.5) inercia = requestAnimationFrame(frenar);
+            else lista.classList.remove("is-arrastrando");
+        };
+        frenar();
+    });
+
+    // Tras un arrastre, el clic que lo cierra no navega.
+    lista.addEventListener(
+        "click",
+        (evento) => {
+            if (!arrastrado) return;
+            evento.preventDefault();
+            evento.stopPropagation();
+            arrastrado = false;
+        },
+        true,
+    );
+
+    // Evita el arrastre nativo de enlaces del navegador.
+    lista.addEventListener("dragstart", (evento) => evento.preventDefault());
+}
+
 function iniciarIndiceMovil(carta) {
+    const lista = carta.querySelector(".artCarta01__indice ul");
+    if (lista) arrastrarIndice(lista);
+
     const enlaces = [...carta.querySelectorAll(".artCarta01__indice a")];
     if (!enlaces.length || !("IntersectionObserver" in window)) return;
     const porId = new Map(enlaces.map((a) => [a.hash.slice(1), a]));
@@ -52,7 +122,10 @@ function iniciarIndiceMovil(carta) {
                 const activo = porId.get(entrada.target.id);
                 if (activo) {
                     activo.classList.add("is-active");
-                    activo.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+                    // No se recoloca la barra mientras el visitante la está arrastrando.
+                    if (!activo.closest(".is-arrastrando")) {
+                        activo.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+                    }
                 }
             });
         },
@@ -140,7 +213,10 @@ function iniciarLibro(carta) {
         estado.textContent = textoEstado(actual);
         anterior.disabled = actual === 0;
         siguiente.disabled = actual === PLIEGOS.length - 1;
-        indice.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-current", String(i === actual)));
+        indice.querySelectorAll("button").forEach((b, i) => {
+            if (i === actual) b.setAttribute("aria-current", "page");
+            else b.removeAttribute("aria-current");
+        });
     }
 
     function mostrar(i) {
@@ -149,7 +225,9 @@ function iniciarLibro(carta) {
         actualizarControles();
     }
 
-    function pasar(direccion) {
+    // Gira una hoja hacia el pliego contiguo. «duracion» (ms) acelera el giro
+    // cuando el índice salta varias páginas seguidas.
+    function pasar(direccion, duracion = null) {
         const destino = actual + direccion;
         if (girando || destino < 0 || destino >= PLIEGOS.length) return;
         if (sinMovimiento.matches) {
@@ -165,6 +243,7 @@ function iniciarLibro(carta) {
 
         const hoja = document.createElement("div");
         hoja.className = `artCarta01__hoja ${adelante ? "artCarta01__hoja--adelante" : "artCarta01__hoja--atras"}`;
+        if (duracion) hoja.style.transitionDuration = `${duracion}ms`;
         const frente = adelante ? derecha(actual) : izquierda(actual);
         const dorso = adelante ? izquierda(destino) : derecha(destino);
         dorso.classList.add("dorso");
@@ -178,9 +257,40 @@ function iniciarLibro(carta) {
             () => {
                 girando = false;
                 mostrar(destino);
+                seguirHaciaObjetivo();
             },
             { once: true },
         );
+    }
+
+    // Índice: pasa las hojas una a una hasta el pliego elegido, más deprisa si
+    // son varias. Si se elige otro pliego a mitad del recorrido, cambia de rumbo.
+    // Con «reducir movimiento» salta directamente.
+    const DURACION_RAFAGA = 317; // ms por hoja en los saltos del índice
+    let objetivo = null;
+    let rafaga = false;
+
+    function seguirHaciaObjetivo() {
+        if (objetivo === null || objetivo === actual) {
+            objetivo = null;
+            rafaga = false;
+            libro.removeAttribute("aria-busy");
+            return;
+        }
+        pasar(Math.sign(objetivo - actual), rafaga ? DURACION_RAFAGA : null);
+    }
+
+    function irA(i) {
+        if (sinMovimiento.matches) {
+            if (i !== actual) mostrar(i);
+            return;
+        }
+        if (i === actual && !girando) return;
+        objetivo = i;
+        rafaga = rafaga || Math.abs(i - actual) > 1;
+        // Las páginas intermedias no se anuncian una a una.
+        if (rafaga) libro.setAttribute("aria-busy", "true");
+        if (!girando) seguirHaciaObjetivo();
     }
 
     zona.dataset.listo = "true";
@@ -211,9 +321,7 @@ function iniciarLibro(carta) {
     indice.addEventListener("click", (evento) => {
         const boton = evento.target.closest("[data-ir]");
         if (!boton) return;
-        const i = Number(boton.dataset.ir);
-        if (Math.abs(i - actual) === 1) pasar(i - actual);
-        else if (i !== actual) mostrar(i);
+        irA(Number(boton.dataset.ir));
     });
 
     anterior.addEventListener("click", () => pasar(-1));

@@ -1,56 +1,228 @@
 @use "./resources/config" as c;
 @use "./resources/global";
 
-@use "./resources/header03";
-@use "./resources/sect03";
-@use "./resources/sect04";
-@use "./resources/sect05";
-@use "./resources/moduloPlatos01";
-@use "./resources/moduloHorario01";
-@use "./resources/moduloFotoPendiente01";
-@use "./resources/moduloBoton03";
+@use "./resources/header04";
+@use "./resources/moduloHoja01";
+@use "./resources/moduloPizarra01";
+@use "./resources/moduloMareas01";
 
-// Pintxos calientes y horario, lado a lado en escritorio sobre fondo elevado.
-.inicio-destacado {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    background-color: c.$color00bis;
+// Menú del día sobre cuadrícula: texto a la izquierda y hoja de hoy a la derecha.
+.inicio-menu {
+    display: block;
+    padding: 0;
 
-    &__content {
+    &__inner {
         width: min(100% - var(--margen) * 2, #{c.$anchoMax});
-        display: grid;
-        gap: 56px;
+        margin-inline: auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 40px 56px;
         padding-block: 56px;
 
         @media only screen and (min-width: c.$laptop) {
-            grid-template-columns: 1.5fr 1fr;
-            align-items: start;
-            gap: 70px;
             padding-block: 84px;
         }
     }
 
-    section {
-        display: block;
-        padding: 0;
+    &__texto {
+        flex: 1 1 420px;
+        min-width: 0;
     }
 
-    &__cabeza {
-        margin-bottom: 24px;
-    }
-
-    #{&}__pintxos h2 {
-        font-size: 40px;
-        line-height: 44px;
+    &__titulo {
+        margin-top: 20px;
+        color: c.$noche;
+        font-weight: 700;
+        font-size: 72px;
+        line-height: 64px;
+        text-transform: uppercase;
 
         @media only screen and (min-width: c.$laptop) {
-            font-size: 64px;
-            line-height: 68px;
+            font-size: 120px;
+            line-height: 100px;
         }
     }
 
-    .moduloBoton03 {
+    &__entradilla {
+        margin-top: 20px;
+    }
+
+    &__acciones {
+        margin-top: 28px;
+    }
+
+    &__hoja {
+        flex: 1 1 440px;
+    }
+}
+
+// Cuaderno de bitácora: resumen estático sobre una cuerda con nudos
+// (horizontal en escritorio, vertical en móvil). Sin arrastre.
+.inicio-cuaderno {
+    margin-inline: auto;
+    display: block;
+    width: min(100% - var(--margen) * 2, #{c.$anchoMax});
+    padding-block: 56px;
+
+    @media only screen and (min-width: c.$laptop) {
+        padding-block: 84px;
+    }
+
+    &__cabeza {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 8px 24px;
+    }
+
+    &__titulo {
+        color: c.$noche;
+        font-size: 44px;
+        line-height: 44px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 72px;
+            line-height: 72px;
+        }
+    }
+
+    &__lista {
+        position: relative;
+        list-style: none;
+        display: grid;
+        gap: 28px;
+        margin-top: 40px;
+        padding-left: 36px;
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 7px;
+            top: 4px;
+            bottom: 0;
+            width: 3px;
+            @include c.cuerda(180deg);
+        }
+
+        @media only screen and (min-width: c.$laptop) {
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            margin-top: 48px;
+            padding-left: 0;
+
+            &::before {
+                left: 0;
+                right: 0;
+                top: 8px;
+                bottom: auto;
+                width: auto;
+                height: 3px;
+                @include c.cuerda(90deg);
+            }
+        }
+    }
+
+    &__momento {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__nudo {
+        position: absolute;
+        left: -36px;
+        top: 0;
+        width: 18px;
+        height: 18px;
+        border: 4px solid c.$cuerdaSombra;
+        border-radius: 50%;
+        background-color: c.$papel;
+
+        @media only screen and (min-width: c.$laptop) {
+            position: relative;
+            left: auto;
+        }
+    }
+
+    &__fecha {
+        color: c.$cuerdaTexto;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__momentoTitulo {
+        color: c.$noche;
+        font-size: 28px;
+        line-height: 30px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 30px;
+            line-height: 32px;
+        }
+    }
+
+    &__etiqueta {
+        display: inline-block;
+        margin-left: 4px;
+        padding: 0 8px;
+        border: 1.5px dashed c.$cuerdaSombra;
+        color: c.$cuerdaTexto;
+        font: 600 11px/18px c.$fuenteTextos;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        vertical-align: 4px;
+    }
+
+    &__texto {
+        color: c.$tintaPapel;
+    }
+}
+
+// Tabla de mareas: título, nota, estado y datos a la izquierda; barras a la derecha.
+.inicio-mareas {
+    margin-inline: auto;
+    width: min(100% - var(--margen) * 2, #{c.$anchoMax});
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px 64px;
+    padding-block: 0 56px;
+
+    @media only screen and (min-width: c.$laptop) {
+        padding-block: 0 84px;
+    }
+
+    &__texto {
+        flex: 1 1 300px;
+    }
+
+    > .moduloMareas01 {
+        flex: 2 1 560px;
+    }
+
+    &__titulo {
+        color: c.$noche;
+        font-size: 44px;
+        line-height: 44px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 72px;
+            line-height: 72px;
+        }
+    }
+
+    .entradilla {
+        margin-top: 12px;
+    }
+
+    &__estado {
         margin-top: 24px;
+    }
+
+    &__datos {
+        margin-top: 8px;
+        color: c.$tintaPapel;
     }
 }

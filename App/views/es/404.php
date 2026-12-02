@@ -14,24 +14,16 @@
     <body>
         <?php require app_path("includes/es/nav.php"); ?>
 
-        <header class="header03">
-            <img
-                class="header03__media"
-                src="<?= asset("assets/img/bitacora/portada-pintxos-640.jpg") ?>"
-                width="640"
-                height="362"
-                alt=""
-                decoding="async"
-            />
-            <div class="header03__content">
-                <p class="rotulo header03__eyebrow">Error 404</p>
-                <h1 class="header03__title">Esta mesa no existe.</h1>
-                <p class="header03__text">
-                    Puede que el enlace haya cambiado o que la dirección no esté bien escrita.
-                </p>
-                <div class="header03__actions">
-                    <a class="boton boton--claro" href="<?= url("/es") ?>" title="Volver al inicio de Bitácora">Volver al inicio</a>
-                    <a class="boton boton--contornoClaro" href="<?= url("/es/carta") ?>" title="Ver la carta de Bitácora">Ver la carta</a>
+        <header class="header04">
+            <div class="header04__inner">
+                <div class="header04__content">
+                    <p class="etiquetaCarta">Error 404</p>
+                    <h1 class="header04__title">Esta mesa no existe.</h1>
+                    <p class="entradilla header04__entradilla">Puede que el enlace haya cambiado o que la dirección no esté bien escrita.</p>
+                    <div class="header04__acciones botonera">
+                        <a class="boton" href="<?= url("/es") ?>" title="Volver al inicio de Bitácora">Volver al inicio</a>
+                        <a class="boton boton--secundario" href="<?= url("/es/carta") ?>" title="Ver la carta de Bitácora">Ver la carta</a>
+                    </div>
                 </div>
             </div>
         </header>

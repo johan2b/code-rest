@@ -2,40 +2,45 @@
 // artReserva01: formulario de reserva. POST a /app/reserva (App/app/reserva.php).
 // Requiere $lang ("es" | "eu"). Horas, máximo de personas y tramos de apertura
 // salen de App/includes/datos/bitacora.php, igual que en el controlador.
+// Se presenta dentro de una pizarra (moduloPizarra01): campos sobre papel claro
+// y botón cuerda. La validación y el envío no cambian (_artReserva01.js).
 $bitacora = require app_path("includes/datos/bitacora.php");
 $reservaTextos = [
     "es" => [
-        "titulo" => "Reserva una mesa",
+        "titulo" => "Reservar mesa",
+        "entradilla" => "Para comer o cenar. Para más de %d, llámanos.",
         "personas" => "Personas",
         "persona" => "%d persona",
         "personas_n" => "%d personas",
-        "mas" => "Para más de %d, llámanos.",
         "dia" => "Día",
         "hora" => "Hora",
         "nombre" => "Nombre",
         "nombre_ph" => "Tu nombre",
         "telefono" => "Teléfono",
-        "enviar" => "Reservar mesa",
+        "enviar" => "Pedir mesa",
         "nota" => "Te llamaremos para confirmar la reserva.",
+        "hoy" => "Para hoy mismo, mejor llámanos al",
     ],
     "eu" => [
-        "titulo" => "Erreserbatu mahai bat",
+        "titulo" => "Erreserbatu mahaia",
+        "entradilla" => "Bazkaltzeko edo afaltzeko. %d baino gehiago bazarete, deitu iezaguzu.",
         "personas" => "Pertsonak",
         "persona" => "Pertsona %d",
         "personas_n" => "%d pertsona",
-        "mas" => "%d baino gehiago bazarete, deitu iezaguzu.",
         "dia" => "Eguna",
         "hora" => "Ordua",
         "nombre" => "Izena",
         "nombre_ph" => "Zure izena",
         "telefono" => "Telefonoa",
-        "enviar" => "Erreserbatu mahaia",
+        "enviar" => "Eskatu mahaia",
         "nota" => "Deituko dizugu erreserba berresteko.",
+        "hoy" => "Gaur bertarako, hobe deitu iezaguzu zenbaki honetara:",
     ],
 ][$lang];
 ?>
-<section class="artReserva01" id="reservar" aria-labelledby="reserva-titulo-<?= e($lang) ?>">
-    <h2 class="artReserva01__titulo" id="reserva-titulo-<?= e($lang) ?>"><?= e($reservaTextos["titulo"]) ?></h2>
+<section class="artReserva01 moduloPizarra01" id="reservar" aria-labelledby="reserva-titulo-<?= e($lang) ?>">
+    <h2 class="moduloPizarra01__titulo artReserva01__titulo" id="reserva-titulo-<?= e($lang) ?>"><?= e($reservaTextos["titulo"]) ?></h2>
+    <p class="moduloPizarra01__nota artReserva01__entradilla"><?= e(sprintf($reservaTextos["entradilla"], $bitacora["personas_max"])) ?></p>
     <form
         class="artReserva01__form"
         action="<?= e(app_url("/app/reserva")) ?>"
@@ -55,7 +60,6 @@ $reservaTextos = [
                     </option>
                 <?php endfor; ?>
             </select>
-            <p class="nota"><?= e(sprintf($reservaTextos["mas"], $bitacora["personas_max"])) ?></p>
         </div>
         <div class="artReserva01__campo">
             <label for="reserva-dia-<?= e($lang) ?>"><?= e($reservaTextos["dia"]) ?></label>
@@ -110,8 +114,12 @@ $reservaTextos = [
         </div>
         <input type="hidden" name="lang" value="<?= e($lang) ?>" />
         <div class="artReserva01__campo artReserva01__campo--entero">
-            <button class="boton" type="submit"><?= e($reservaTextos["enviar"]) ?></button>
-            <p class="nota"><?= e($reservaTextos["nota"]) ?></p>
+            <button class="boton boton--cuerda" type="submit"><?= e($reservaTextos["enviar"]) ?></button>
+            <p class="artReserva01__nota">
+                <?= e($reservaTextos["nota"]) ?>
+                <?= e($reservaTextos["hoy"]) ?>
+                <a href="<?= e($bitacora["telefono_href"]) ?>"><?= e($bitacora["telefono"]) ?></a>.
+            </p>
         </div>
         <p class="moduloAviso01" role="status" tabindex="-1" hidden></p>
     </form>

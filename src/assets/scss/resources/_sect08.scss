@@ -1,0 +1,13 @@
+@use "config" as c;
+
+// Menú que toca hoy: una sola hoja moduloHoja01 centrada (menú del día de
+// martes a viernes y el lunes; de fin de semana el sábado y el domingo).
+// _sect08.js elige la hoja y escribe la fecha.
+.sect08 {
+    display: flex;
+    justify-content: center;
+
+    > .moduloHoja01 {
+        flex: 0 1 680px;
+    }
+}

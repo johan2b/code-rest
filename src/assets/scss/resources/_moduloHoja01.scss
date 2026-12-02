@@ -1,0 +1,161 @@
+@use "config" as c;
+
+// Hoja de menú: papel claro con marco doble, ligeramente girada.
+// Cabecera con días + etiqueta «Hoy» (azulejo) y titular con precio.
+// --derecha gira al otro lado. Sin giro con prefers-reduced-motion.
+// __platos en Fraunces cursiva. __aviso: nota destacada al pie. __platos--enLinea junta los platos de un grupo separados por « · ».
+.moduloHoja01 {
+    --giro: -1.2deg;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 28px 22px;
+    background-color: c.$papelClaro;
+    color: c.$noche;
+    @include c.marcoDoble;
+    transform: rotate(var(--giro));
+
+    @media only screen and (min-width: c.$tablet) {
+        padding: 36px 44px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transform: none;
+    }
+
+    &--derecha {
+        --giro: 1deg;
+    }
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__cabeza {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 12px;
+    }
+
+    &__dias {
+        color: c.$cuerdaTexto;
+    }
+
+    &__hoy {
+        margin: 0;
+        padding: 4px 10px;
+        background-color: c.$color02;
+        color: c.$color00;
+        font: 600 13px/16px c.$fuenteTextos;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__titular {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 16px;
+        padding-bottom: 12px;
+        border-bottom: 3px double c.$noche;
+    }
+
+    &__titulo {
+        margin-top: 4px;
+        color: c.$noche;
+        font-family: c.$fuenteTitulos;
+        font-weight: 700;
+        font-size: 40px;
+        line-height: 42px;
+        text-transform: uppercase;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 56px;
+            line-height: 56px;
+        }
+    }
+
+    &__precio {
+        color: c.$noche;
+        font: 700 36px/40px c.$fuenteTitulos;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 44px;
+            line-height: 44px;
+        }
+    }
+
+    &__grupoTitulo {
+        margin: 18px 0 4px;
+        color: c.$cuerdaTexto;
+    }
+
+    // Platos en Fraunces cursiva, la letra de las entradillas: más legible que
+    // la Saira condensada en líneas de texto corrido.
+    &__platos {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+            padding: 3px 0;
+            color: c.$noche;
+            font-family: c.$fuenteNotas;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 19px;
+            line-height: 27px;
+
+            @media only screen and (min-width: c.$laptop) {
+                font-size: 20px;
+                line-height: 28px;
+            }
+        }
+
+        &--enLinea li {
+            display: inline;
+            padding: 0;
+
+            @media only screen and (min-width: c.$laptop) {
+                font-size: 21px;
+                line-height: 30px;
+            }
+
+            &:not(:last-child)::after {
+                content: " · ";
+            }
+        }
+    }
+
+    // Aviso destacado al pie de la hoja (p. ej. «Bebidas no incluidas»).
+    &__aviso {
+        margin-top: 24px;
+        padding: 8px 12px;
+        border: 1.5px solid c.$noche;
+        color: c.$noche;
+        font: 600 15px/20px c.$fuenteTextos;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-align: center;
+    }
+
+    &__nota {
+        margin-top: 24px;
+        padding-top: 14px;
+        border-top: 1px dashed c.$cuerdaSombra;
+        font-family: c.$fuenteNotas;
+        font-style: italic;
+        font-size: 17px;
+        line-height: 24px;
+        color: c.$cuerdaTexto;
+    }
+}

@@ -22,6 +22,7 @@ export default defineConfig({
                 "menu-del-dia": resolvePath("./src/assets/js/menu-del-dia.js"),
                 historia: resolvePath("./src/assets/js/historia.js"),
                 contacto: resolvePath("./src/assets/js/contacto.js"),
+                legal: resolvePath("./src/assets/js/legal.js"),
                 404: resolvePath("./src/assets/js/404.js"),
                 showroom: resolvePath("./src/assets/js/showroom.js"),
             },

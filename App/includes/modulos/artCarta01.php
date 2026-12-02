@@ -10,7 +10,6 @@ $cartaTextos = [
     "es" => [
         "sub" => "restaurante",
         "rotulo" => "La carta",
-        "pasa" => "Pasa las páginas",
         "ayuda" => "Pulsa la esquina de la hoja o usa las flechas del teclado.",
         "anterior" => "Página anterior",
         "siguiente" => "Página siguiente",
@@ -27,7 +26,6 @@ $cartaTextos = [
     "eu" => [
         "sub" => "jatetxea",
         "rotulo" => "Karta",
-        "pasa" => "Pasa orriak",
         "ayuda" => "Sakatu orriaren izkina edo erabili teklatuko geziak.",
         "anterior" => "Aurreko orria",
         "siguiente" => "Hurrengo orria",
@@ -45,32 +43,32 @@ $cartaTextos = [
 $letrasSub = mb_str_split($cartaTextos["sub"]);
 ?>
 <div class="artCarta01" data-art-carta01>
-    <!-- Libro (escritorio, ≥ 1200 px). Lo construye _artCarta01.js a partir de la lista. -->
-    <div class="artCarta01__libroZona" data-libro-zona hidden>
-        <div class="artCarta01__libroIntro">
-            <p class="rotulo"><?= e($cartaTextos["rotulo"]) ?></p>
-            <p class="artCarta01__libroIntroTitulo"><?= e($cartaTextos["pasa"]) ?></p>
-            <p><?= e($cartaTextos["ayuda"]) ?></p>
-        </div>
-        <div>
-            <div class="artCarta01__escena">
-                <div class="artCarta01__libro" data-libro aria-live="polite"></div>
+    <!-- Libro (escritorio, ≥ 1200 px). Lo construye _artCarta01.js a partir de la lista.
+         Libro e índice siempre en la misma fila; si no caben, la zona se desplaza en horizontal. -->
+    <div class="artCarta01__libroZona fondoEscama" data-libro-zona hidden>
+        <div class="artCarta01__libroFila">
+            <div class="artCarta01__libroCentro">
+                <div class="artCarta01__escena">
+                    <div class="artCarta01__libro" data-libro aria-live="polite"></div>
+                </div>
+                <div class="artCarta01__controles">
+                    <button class="artCarta01__botonRedondo" type="button" data-libro-anterior aria-label="<?= e($cartaTextos["anterior"]) ?>">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+                    </button>
+                    <p class="rotulo artCarta01__estado" data-libro-estado><?= e($cartaTextos["estado"]) ?></p>
+                    <button class="artCarta01__botonRedondo artCarta01__botonRedondo--lleno" type="button" data-libro-siguiente aria-label="<?= e($cartaTextos["siguiente"]) ?>">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    </button>
+                </div>
+                <p class="artCarta01__ayuda"><?= e($cartaTextos["ayuda"]) ?></p>
             </div>
-            <div class="artCarta01__controles">
-                <button class="artCarta01__botonRedondo" type="button" data-libro-anterior aria-label="<?= e($cartaTextos["anterior"]) ?>">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
-                </button>
-                <p class="rotulo" data-libro-estado><?= e($cartaTextos["estado"]) ?></p>
-                <button class="artCarta01__botonRedondo" type="button" data-libro-siguiente aria-label="<?= e($cartaTextos["siguiente"]) ?>">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                </button>
-            </div>
+            <nav class="artCarta01__libroIndice" aria-label="<?= e($cartaTextos["indice_aria"]) ?>">
+                <p class="rotulo artCarta01__indiceRotulo"><?= e($cartaTextos["rotulo"]) ?></p>
+                <h2 class="artCarta01__indiceTitulo"><?= e($cartaTextos["indice"]) ?></h2>
+                <ol data-libro-indice></ol>
+                <p class="artCarta01__indiceNota"><?= e($cartaTextos["nota"]) ?></p>
+            </nav>
         </div>
-        <nav class="artCarta01__libroIndice" aria-label="<?= e($cartaTextos["indice_aria"]) ?>">
-            <h2><?= e($cartaTextos["indice"]) ?></h2>
-            <ol data-libro-indice></ol>
-            <p class="nota"><?= e($cartaTextos["nota"]) ?></p>
-        </nav>
     </div>
 
     <!-- Carta en lista (móvil y tableta; también es la versión sin JavaScript) -->

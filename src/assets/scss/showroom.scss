@@ -50,6 +50,18 @@
 @use "./resources/artCarta01";
 @use "./resources/artLineaTiempo01";
 
+// Recursos Bitácora · carta náutica con pizarra
+@use "./resources/header04";
+@use "./resources/moduloPizarra01";
+@use "./resources/moduloHoja01";
+@use "./resources/moduloMareas01";
+@use "./resources/sect08";
+@use "./resources/artLineaTiempo02";
+
+// Versiones originales para el catálogo (la página usa nav02 y footer02).
+@use "./resources/nav01";
+@use "./resources/footer01";
+
 // Solo para maquetar los ejemplos del catálogo.
 .showroom-bitacora {
     &__ejemplo {
@@ -67,6 +79,34 @@
         > .moduloHorario01 {
             flex: 1 1 280px;
         }
+    }
+
+    &__muestra {
+        flex: 1 1 200px;
+        min-height: 120px;
+        display: grid;
+        place-items: center;
+        background-color: c.$papel;
+    }
+
+    &__mareas {
+        flex: 1 1 420px;
+        min-width: 0;
+        display: grid;
+        gap: 12px;
+    }
+
+    &__noche {
+        padding: 16px;
+    }
+
+    // nav01 dentro del catálogo: sin pegarse arriba de la página.
+    &__original .nav01 {
+        position: relative;
+    }
+
+    &__form {
+        padding-block: 56px;
     }
 
     &__menu,

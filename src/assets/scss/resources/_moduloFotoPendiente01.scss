@@ -17,3 +17,27 @@
         text-transform: uppercase;
     }
 }
+
+// --escama: hueco sobre papel con escama y filete cuerda (carta náutica).
+// --pizarra: el mismo hueco sobre azul noche (se combina con --escama).
+.moduloFotoPendiente01--escama {
+    border: 1px solid c.$cuerdaSombra;
+    @include c.escamaPapel;
+    color: c.$cuerdaTexto;
+
+    &::after {
+        padding: 2px 10px;
+        background-color: c.$papel;
+        font-family: c.$fuenteTextos;
+    }
+}
+
+.moduloFotoPendiente01--pizarra {
+    border: 1px dashed c.$pizarraLinea;
+    background: #132a4f;
+    color: c.$pizarraTexto;
+
+    &::after {
+        background: none;
+    }
+}

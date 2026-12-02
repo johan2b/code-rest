@@ -1,5 +1,10 @@
 <?php
 $bitacora = require app_path("includes/datos/bitacora.php");
+// Horario resumido desde filas_horario y tramos: «Martes a domingo · De 12:30 a 23:45 · Lunes cerrado».
+$filaAbierta = current(array_filter($bitacora["filas_horario"], static fn($fila) => $fila["horas"] !== null));
+$filaCerrada = current(array_filter($bitacora["filas_horario"], static fn($fila) => $fila["horas"] === null));
+[$horarioAbre, $horarioCierra] = $bitacora["tramos"][$filaAbierta["dias"][0]][0];
+$horarioCierra = $horarioCierra === "24:00" ? "00:00" : $horarioCierra;
 $lang = "eu";
 ?>
 <!doctype html>
@@ -18,7 +23,7 @@ $lang = "eu";
             content="Non dago Bitácora Donostian (Juan Zaragüeta kalea, 4), ordutegia eta telefonoa. Erreserbatu mahaia sarean edo idatzi iezaguzu taldeetarako edo ekitaldietarako."
         />
         <meta name="robots" content="index, follow" />
-        <meta name="theme-color" content="#1a4fa3" />
+        <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="eu_ES" />
         <meta property="og:site_name" content="Bitácora" />
@@ -33,82 +38,77 @@ $lang = "eu";
     <body>
         <?php require app_path("includes/eu/nav.php"); ?>
 
-        <header class="header03">
-            <img
-                class="header03__media"
-                src="<?= asset("assets/img/bitacora/portada-pintxos.jpg") ?>"
-                srcset="<?= asset("assets/img/bitacora/portada-pintxos-640.jpg") ?> 640w, <?= asset("assets/img/bitacora/portada-pintxos.jpg") ?> 1000w"
-                sizes="100vw"
-                width="1000"
-                height="566"
-                alt=""
-                fetchpriority="high"
-                decoding="async"
-            />
-            <div class="header03__content">
-                <p class="rotulo header03__eyebrow">Harremanetarako</p>
-                <h1 class="header03__title">Etorri gu ikustera.</h1>
-                <p class="header03__text">Juan Zaragüeta kalea, 4, Donostia.</p>
+        <header class="header04">
+            <div class="header04__inner">
+                <div class="header04__content">
+                    <p class="etiquetaCarta">Harremanetarako · 43°19′ N · 1°59′ W</p>
+                    <h1 class="header04__title">Etorri gu ikustera.</h1>
+                    <p class="entradilla header04__entradilla">Juan Zaragüeta kalea, 4, Donostia.</p>
+                </div>
             </div>
         </header>
 
         <main id="contenido">
-            <section class="sect07" aria-labelledby="contacto-donde-eu">
-                <div class="sect07__content">
-                    <div>
-                        <h2 class="sect07__titulo" id="contacto-donde-eu">Non gaude</h2>
-                        <ul class="sect07__datos" role="list">
-                            <li>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></svg>
-                                <div><strong>Juan Zaragüeta kalea, 4</strong><span><?= e($bitacora["cp_ciudad"]) ?></span></div>
-                            </li>
-                            <li>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
-                                <div>
-                                    <strong><a href="<?= e($bitacora["telefono_href"]) ?>" title="Deitu Bitácorari"><?= e($bitacora["telefono"]) ?></a></strong>
-                                    <span>Erreserbak eta enkarguak</span>
-                                </div>
-                            </li>
-                            <li>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-                                <div><strong>Asteartetik igandera</strong><span>Astelehenetan itxita</span></div>
-                            </li>
-                        </ul>
-                        <div class="sect07__acciones">
-                            <a class="boton" href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Nola iritsi Bitácorara (fitxa berrian irekitzen da)">
-                                Nola iritsi
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                            </a>
-                            <a class="boton boton--secundario" href="<?= e($bitacora["telefono_href"]) ?>" title="Deitu Bitácorari">Deitu</a>
-                        </div>
+            <section class="contacto-donde" aria-labelledby="contacto-donde-eu">
+                <div class="contacto-donde__datos">
+                    <h2 class="contacto-donde__titulo" id="contacto-donde-eu">Non gaude</h2>
+                    <ul class="contacto-donde__lista" role="list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                            <div><strong>Juan Zaragüeta kalea, 4</strong><span><?= e($bitacora["cp_ciudad"]) ?></span></div>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
+                            <div>
+                                <strong><a href="<?= e($bitacora["telefono_href"]) ?>" title="Deitu Bitácorari"><?= e($bitacora["telefono"]) ?></a></strong>
+                                <span>Erreserbak eta enkarguak</span>
+                            </div>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                            <div><strong><?= e($filaAbierta["eu"]) ?></strong><span><?= e($horarioAbre) ?>etatik <?= e($horarioCierra) ?>etara<?php if ($filaCerrada): ?> · <?= e($filaCerrada["eu"]) ?> itxita<?php endif; ?></span></div>
+                        </li>
+                    </ul>
+                    <div class="botonera contacto-donde__acciones">
+                        <a class="boton" href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Nola iritsi Bitácorara (fitxa berrian irekitzen da)">
+                            Nola iritsi
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                        </a>
+                        <a class="boton boton--secundario" href="<?= e($bitacora["telefono_href"]) ?>" title="Deitu Bitácorari">Deitu</a>
                     </div>
-                    <a class="sect07__mapa" href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Ireki Bitácoraren kokapena mapan">
-                        <div>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></svg>
-                            <p>Ireki mapan</p>
-                            <p class="nota">Juan Zaragüeta kalea, 4, <?= e($bitacora["cp_ciudad"]) ?></p>
-                        </div>
-                    </a>
                 </div>
+                <a class="contacto-donde__mapa" href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Ireki Bitácoraren kokapena mapan (fitxa berrian irekitzen da)">
+                    <svg class="contacto-donde__rosa" viewBox="0 0 100 100" aria-hidden="true">
+                        <circle cx="50" cy="50" r="46" fill="none" stroke="#0c1f3d" stroke-width="1.5" />
+                        <circle cx="50" cy="50" r="36" fill="none" stroke="#8a7356" stroke-width="1" />
+                        <path d="M50 6 56 50 50 94 44 50Z" fill="#0c1f3d" />
+                        <path d="M6 50 50 44 94 50 50 56Z" fill="none" stroke="#0c1f3d" stroke-width="1.2" />
+                    </svg>
+                    <span class="rotulo contacto-donde__coordenadas" aria-hidden="true">43°19′ N · 1°59′ W</span>
+                    <span class="contacto-donde__tarjeta">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                        <span class="contacto-donde__tarjetaTitulo">Ireki mapan</span>
+                        <span class="contacto-donde__tarjetaTexto">Juan Zaragüeta kalea, 4</span>
+                    </span>
+                </a>
             </section>
 
-            <div class="contacto-reservas">
-                <div class="contacto-reservas__content">
+            <div class="banda fondoEscama contacto-reservas">
+                <div class="banda__inner contacto-reservas__inner">
                     <?php require app_path("includes/modulos/artReserva01.php"); ?>
-                    <section class="contacto-reservas__horario" aria-labelledby="contacto-horario-eu">
-                        <h2 id="contacto-horario-eu">Ordutegia</h2>
-                        <?php require app_path("includes/modulos/moduloHorario01.php"); ?>
-                        <p class="nota">
-                            Talde handia edo ekitaldia? Deitu
-                            <a href="<?= e($bitacora["telefono_href"]) ?>" title="Deitu Bitácorari"><?= e($bitacora["telefono"]) ?></a>
-                            zenbakira.
+                    <section class="contacto-reservas__mareas" aria-labelledby="contacto-mareas-eu">
+                        <h2 id="contacto-mareas-eu">Marea-taula</h2>
+                        <p class="entradilla">Noiz igotzen den marea barran.</p>
+                        <?php require app_path("includes/modulos/moduloMareas01.php"); ?>
+                        <p class="contacto-reservas__nota">
+                            Talde handia edo ekitaldia? Deitu <a href="<?= e($bitacora["telefono_href"]) ?>" title="Deitu Bitácorari"><?= e($bitacora["telefono"]) ?></a> zenbakira.
                         </p>
                     </section>
                 </div>
             </div>
 
             <section class="contacto-escribenos" id="escribenos" aria-labelledby="contacto-escribenos-eu">
-                <div class="artForm02">
+                <div class="artForm02 artForm02--papel">
                     <h2 id="contacto-escribenos-eu">Idatzi iezaguzu</h2>
                     <div>
                         <div class="contenedor-form">

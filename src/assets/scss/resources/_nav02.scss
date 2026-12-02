@@ -1,0 +1,327 @@
+@use "config" as c;
+
+$anchoContenido: 1200px;
+$alturaMovil: 68px;
+$alturaEscritorio: 84px;
+$tamanoControl: 44px;
+
+// Listado enlaces01 (enlaces.php) dentro de nav02 y footer02. Los estilos se
+// acotan a estos recursos y anulan los de nav01, que lo pinta de otra manera.
+:is(.nav02, .footer02) .enlaces01 {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+
+    .enlaces01__item {
+        margin: 0;
+    }
+
+    .enlaces01__link {
+        min-height: $tamanoControl;
+        display: flex;
+        align-items: center;
+        gap: 0;
+        padding: 0;
+        border-radius: 0;
+        background-color: transparent;
+        color: c.$noche;
+        text-decoration: none;
+        transform: none;
+        transition: color 180ms ease;
+
+        > span {
+            color: inherit;
+            font: inherit;
+        }
+
+        &:hover,
+        &:focus-visible,
+        &.is-active {
+            background-color: transparent;
+            transform: none;
+        }
+
+        &:hover {
+            color: c.$color02;
+        }
+
+        // Página actual: subrayado en cuerda.
+        &[aria-current="page"] > span {
+            text-decoration: underline;
+            text-decoration-color: c.$cuerda;
+            text-decoration-thickness: 3px;
+            text-underline-offset: 6px;
+        }
+    }
+}
+
+// Nav mobile-first sobre papel. En móvil: logotipo + «Reservar» + botón de menú;
+// el menú abierto ocupa la pantalla. En escritorio (≥ $desktop) todo en una fila.
+// El comportamiento está en _nav02.js (clase is-open y aria-expanded).
+.nav02 {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: c.$papel;
+    border-bottom: 1px solid c.$cuerdaSombra;
+
+    &__inner {
+        width: min(100% - var(--margen) * 2, $anchoContenido);
+        height: $alturaMovil;
+        margin-inline: auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        @media only screen and (min-width: c.$desktop) {
+            height: $alturaEscritorio;
+            gap: 28px;
+        }
+    }
+
+    &__brand {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 8px;
+        margin-right: auto;
+
+        @media only screen and (min-width: c.$desktop) {
+            gap: 10px;
+        }
+    }
+
+    &__brandSimbolo {
+        width: 36px;
+        height: auto;
+
+        @media only screen and (min-width: c.$desktop) {
+            width: 46px;
+        }
+    }
+
+    &__brandLetra {
+        width: 96px;
+        height: auto;
+        margin-bottom: 3px;
+
+        @media only screen and (min-width: c.$desktop) {
+            width: 132px;
+            margin-bottom: 4px;
+        }
+    }
+
+    // «Reservar» siempre a mano en móvil, fuera del panel.
+    &__ctaMovil {
+        padding-inline: 14px;
+        font-size: 15px;
+
+        @media only screen and (min-width: c.$desktop) {
+            display: none;
+        }
+    }
+
+    &__toggle {
+        position: relative;
+        flex: none;
+        width: $tamanoControl;
+        height: $tamanoControl;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1.5px solid c.$noche;
+        border-radius: c.$radioControl;
+        background-color: transparent;
+        cursor: pointer;
+
+        @media only screen and (min-width: c.$desktop) {
+            display: none;
+        }
+    }
+
+    &__toggleLine {
+        position: absolute;
+        width: 20px;
+        height: 2px;
+        background-color: c.$noche;
+        transition:
+            transform 180ms ease,
+            opacity 180ms ease;
+
+        &:nth-child(1) {
+            transform: translateY(-6px);
+        }
+
+        &:nth-child(3) {
+            transform: translateY(6px);
+        }
+    }
+
+    // Panel: a pantalla completa en móvil, en línea en escritorio.
+    &__panel {
+        position: fixed;
+        top: $alturaMovil + 1px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background-color: c.$papel;
+        visibility: hidden;
+        opacity: 0;
+        transition:
+            opacity 180ms ease,
+            visibility 0s linear 180ms;
+
+        @media only screen and (min-width: c.$desktop) {
+            position: static;
+            overflow: visible;
+            visibility: visible;
+            opacity: 1;
+            background-color: transparent;
+            transition: none;
+        }
+    }
+
+    &__panelInner {
+        width: min(100% - var(--margen) * 2, $anchoContenido);
+        min-height: 100%;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 32px;
+        padding-block: 16px 32px;
+
+        @media only screen and (min-width: c.$desktop) {
+            width: auto;
+            min-height: 0;
+            flex-direction: row;
+            align-items: center;
+            gap: 28px;
+            padding: 0;
+        }
+    }
+
+    .enlaces01 {
+        @media only screen and (min-width: c.$desktop) {
+            flex-direction: row;
+            align-items: center;
+            gap: 24px;
+        }
+
+        &__item {
+            border-bottom: 1px solid c.$lineaPapel;
+
+            @media only screen and (min-width: c.$desktop) {
+                border-bottom: 0;
+            }
+        }
+
+        &__link {
+            min-height: 64px;
+            font: 600 40px/44px c.$fuenteTitulos;
+
+            @media only screen and (min-width: c.$desktop) {
+                min-height: $tamanoControl;
+                font: 600 16px/24px c.$fuenteTextos;
+            }
+
+            &[aria-current="page"] > span {
+                text-underline-offset: 8px;
+
+                @media only screen and (min-width: c.$desktop) {
+                    text-underline-offset: 6px;
+                }
+            }
+        }
+    }
+
+    &__pie {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        @media only screen and (min-width: c.$desktop) {
+            flex-direction: row;
+            align-items: center;
+            gap: 28px;
+        }
+    }
+
+    &__cta {
+        width: 100%;
+        min-height: 48px;
+
+        @media only screen and (min-width: c.$desktop) {
+            order: 2;
+            width: auto;
+            min-height: 44px;
+        }
+    }
+
+    // «mesa» solo en el panel móvil: en escritorio el botón dice «Reservar».
+    &__ctaMesa {
+        @media only screen and (min-width: c.$desktop) {
+            display: none;
+        }
+    }
+
+    &__langs {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        color: c.$cuerdaTexto;
+
+        @media only screen and (min-width: c.$desktop) {
+            order: 1;
+        }
+    }
+
+    &__lang {
+        min-width: $tamanoControl;
+        min-height: $tamanoControl;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: c.$cuerdaTexto;
+        font: 400 16px/24px c.$fuenteTextos;
+
+        &:hover {
+            color: c.$noche;
+        }
+
+        &.is-active {
+            color: c.$noche;
+            font-weight: 600;
+            text-decoration: underline;
+            text-decoration-color: c.$cuerda;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 5px;
+        }
+    }
+
+    &.is-open {
+        .nav02__panel {
+            visibility: visible;
+            opacity: 1;
+            transition-delay: 0s;
+        }
+
+        .nav02__toggleLine {
+            &:nth-child(1) {
+                transform: rotate(45deg);
+            }
+
+            &:nth-child(2) {
+                opacity: 0;
+            }
+
+            &:nth-child(3) {
+                transform: rotate(-45deg);
+            }
+        }
+    }
+}

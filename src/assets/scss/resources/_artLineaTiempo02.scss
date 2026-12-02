@@ -1,0 +1,363 @@
+@use "config" as c;
+
+// Línea de tiempo con cuerda y nudos.
+// Base (móvil y sin JavaScript): cuerda vertical a la izquierda, tarjetas
+// apiladas, marca HOY antes de los momentos futuros y barquero al final.
+// Escritorio con JS (.is-arrastre, ≥ $laptop): cuerda horizontal en una pista
+// que se arrastra con GSAP; botones Mirar atrás · Hoy · Seguir rumbo.
+.artLineaTiempo02 {
+    --arriba: 96px; // aire sobre la cuerda en escritorio (cabe el barquero)
+    --nudo: 38px;
+    padding-block: 56px;
+    row-gap: 0;
+
+    @media only screen and (min-width: c.$laptop) {
+        padding-block: 72px 84px;
+    }
+
+    &__cabeza {
+        width: min(100% - var(--margen) * 2, #{c.$anchoMax});
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        text-align: center;
+
+        .entradilla {
+            max-width: 24em;
+        }
+    }
+
+    &__titulo {
+        color: c.$noche;
+        font-size: 44px;
+        line-height: 44px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 72px;
+            line-height: 72px;
+        }
+    }
+
+    /* ---------- Base: cuerda vertical ---------- */
+    &__zona {
+        width: min(100% - var(--margen) * 2, 760px);
+        margin-top: 40px;
+    }
+
+    &__pista {
+        position: relative;
+        list-style: none;
+        display: grid;
+        gap: 44px;
+        margin: 0;
+        padding: 0 0 0 52px;
+
+        // La cuerda
+        &::before {
+            content: "";
+            position: absolute;
+            left: 16px;
+            top: 0;
+            bottom: 40px;
+            width: 5px;
+            @include c.cuerda(180deg);
+        }
+    }
+
+    &__item {
+        position: relative;
+    }
+
+    &__nudo {
+        position: absolute;
+        left: -52px;
+        top: -4px;
+        width: var(--nudo);
+        height: var(--nudo);
+        border-radius: 50%;
+        background-color: c.$papel;
+    }
+
+    &__momento {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    &__fecha {
+        color: c.$cuerdaTexto;
+        font: 700 26px/30px c.$fuenteTitulos;
+        font-variant-numeric: tabular-nums;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 30px;
+        }
+    }
+
+    &__momentoTitulo {
+        color: c.$noche;
+        font-size: 26px;
+        line-height: 30px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 28px;
+        }
+    }
+
+    &__texto {
+        color: c.$tintaPapel;
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    &__foto {
+        width: 100%;
+        height: 140px;
+        margin-top: 8px;
+        aspect-ratio: auto;
+        object-fit: cover;
+    }
+
+    // «Por completar»: se ve a propósito para localizar lo pendiente.
+    &__etiqueta {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 0 8px;
+        border: 1.5px dashed c.$cuerdaSombra;
+        color: c.$cuerdaTexto;
+        font: 600 11px/18px c.$fuenteTextos;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        vertical-align: 4px;
+    }
+
+    &__item--pendiente {
+        .artLineaTiempo02__momentoTitulo,
+        .artLineaTiempo02__texto {
+            font-style: italic;
+        }
+
+        .artLineaTiempo02__momentoTitulo {
+            font-weight: 500;
+        }
+    }
+
+    // Momentos futuros: tarjeta de pizarra con «Próximo».
+    &__item--futuro {
+        .artLineaTiempo02__momento {
+            padding: 18px 18px 20px;
+            background-color: c.$noche;
+            border-top: 6px solid c.$cuerda;
+            color: c.$papel;
+        }
+
+        .artLineaTiempo02__fecha,
+        .artLineaTiempo02__proximo {
+            color: c.$cuerda;
+        }
+
+        .artLineaTiempo02__momentoTitulo {
+            color: c.$papel;
+        }
+
+        .artLineaTiempo02__texto {
+            color: c.$pizarraTexto;
+        }
+
+        .artLineaTiempo02__etiqueta {
+            border-color: c.$cuerda;
+            color: c.$cuerda;
+        }
+
+        .artLineaTiempo02__foto {
+            height: 120px;
+        }
+    }
+
+    // Marca HOY (banderola azulejo)
+    &__hoy {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-left: -52px;
+    }
+
+    &__hoyMarca {
+        position: relative;
+        z-index: 1;
+        padding: 8px 12px 6px;
+        background-color: c.$color02;
+        color: c.$color00;
+        font: 700 22px/22px c.$fuenteTitulos;
+        letter-spacing: 0.08em;
+    }
+
+    &__hoyLinea {
+        display: none;
+    }
+
+    &__hoyFecha {
+        color: c.$color02;
+    }
+
+    // Barquero al final de la cuerda
+    &__barquero {
+        margin-left: -48px;
+    }
+
+    &__barqueroImagen {
+        display: block;
+        width: 120px;
+        height: auto;
+    }
+
+    &__navegando {
+        margin-top: 12px;
+        font-family: c.$fuenteNotas;
+        font-style: italic;
+        font-size: 22px;
+        line-height: 30px;
+        color: c.$cuerdaTexto;
+    }
+
+    &__navegar[hidden],
+    &__ayuda[hidden] {
+        display: none;
+    }
+
+    /* ---------- Escritorio con JS: cuerda horizontal arrastrable ---------- */
+    @media only screen and (min-width: c.$laptop) {
+        &.is-arrastre {
+            .artLineaTiempo02__zona {
+                width: 100%;
+                margin-top: 56px;
+                overflow: hidden;
+                cursor: grab;
+                touch-action: pan-y;
+                user-select: none;
+                -webkit-user-select: none;
+
+                &:active {
+                    cursor: grabbing;
+                }
+            }
+
+            .artLineaTiempo02__pista {
+                display: flex;
+                gap: 0;
+                width: max-content;
+                padding: var(--arriba) max(var(--margen), calc((100vw - 1120px) / 2)) 24px;
+                will-change: transform;
+
+                &::before {
+                    left: 0;
+                    right: 0;
+                    top: calc(var(--arriba) + var(--nudo) / 2 - 2.5px);
+                    bottom: auto;
+                    width: auto;
+                    height: 5px;
+                    @include c.cuerda(90deg);
+                }
+            }
+
+            .artLineaTiempo02__item {
+                flex: 0 0 290px;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .artLineaTiempo02__nudo {
+                position: relative;
+                left: auto;
+                top: auto;
+                margin-left: 6px;
+            }
+
+            .artLineaTiempo02__momento {
+                width: 256px;
+                margin-top: 22px;
+                padding-inline: 4px;
+            }
+
+            .artLineaTiempo02__item--futuro .artLineaTiempo02__momento {
+                padding: 18px 18px 20px;
+            }
+
+            .artLineaTiempo02__hoy {
+                flex: 0 0 120px;
+                flex-direction: column;
+                gap: 0;
+                margin: 0;
+            }
+
+            .artLineaTiempo02__hoyMarca {
+                margin-top: -30px;
+                padding: 12px 14px 10px;
+                font-size: 26px;
+                line-height: 26px;
+            }
+
+            .artLineaTiempo02__hoyLinea {
+                display: block;
+                flex: 1 1 auto;
+                width: 3px;
+                min-height: 300px;
+                background: repeating-linear-gradient(180deg, c.$color02 0 8px, transparent 8px 14px);
+            }
+
+            .artLineaTiempo02__hoyFecha {
+                margin-top: 8px;
+            }
+
+            .artLineaTiempo02__barquero {
+                flex: 0 0 260px;
+                margin: 0;
+            }
+
+            .artLineaTiempo02__barqueroImagen {
+                // El casco se apoya sobre la cuerda.
+                margin-top: -78px;
+                pointer-events: none;
+            }
+
+            .artLineaTiempo02__navegando {
+                margin-top: 28px;
+                max-width: 9em;
+                font-size: 24px;
+            }
+
+            .artLineaTiempo02__navegar {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+                margin-top: 24px;
+            }
+
+            .artLineaTiempo02__ayuda {
+                margin-top: 12px;
+                padding-inline: var(--margen);
+                text-align: center;
+                color: c.$cuerdaTexto;
+                font-size: 15px;
+                line-height: 22px;
+            }
+        }
+    }
+
+    // «Hoy» es lo único azulejo de la botonera.
+    &__botonHoy {
+        background-color: c.$color02;
+        border-color: c.$color02;
+        color: c.$color00;
+
+        &:hover {
+            background-color: c.$color02bis;
+            border-color: c.$color02bis;
+            color: c.$color00;
+        }
+    }
+}

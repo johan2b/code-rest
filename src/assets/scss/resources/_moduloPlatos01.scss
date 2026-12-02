@@ -12,13 +12,13 @@
         align-items: baseline;
         gap: 0.75rem;
         padding: 10px 0;
-        border-bottom: 1px solid c.$color01bis;
+        border-bottom: 1px solid c.$lineaPapel;
     }
 
     &__num {
         flex: none;
         width: 1.6em;
-        color: c.$color02;
+        color: c.$cuerdaTexto;
         font-weight: 600;
     }
 
@@ -35,7 +35,7 @@
     }
 
     &--destacados {
-        border-top: 2px solid c.$color01;
+        border-top: 2px solid c.$noche;
 
         .moduloPlatos01__fila {
             padding: 14px 0;
@@ -57,7 +57,7 @@
                 content: "";
                 flex: 1 1 24px;
                 min-width: 24px;
-                border-bottom: 1px dotted c.$lineaControl;
+                border-bottom: 1px dotted c.$cuerdaSombra;
                 transform: translateY(-5px);
             }
         }

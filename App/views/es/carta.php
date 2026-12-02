@@ -15,7 +15,7 @@
             content="La carta de Bitácora en Donostia con precios: pintxos calientes, raciones, tostas, ensaladas, risotto, pescados, carnes, platos combinados y bocadillos."
         />
         <meta name="robots" content="index, follow" />
-        <meta name="theme-color" content="#1a4fa3" />
+        <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />
         <meta property="og:site_name" content="Bitácora" />
@@ -30,8 +30,17 @@
     <body>
         <?php require app_path("includes/es/nav.php"); ?>
 
+        <header class="header04 header04--compacta">
+            <div class="header04__inner">
+                <div class="header04__content">
+                    <p class="etiquetaCarta">La carta · 9 páginas</p>
+                    <h1 class="header04__title">La carta.</h1>
+                </div>
+                <p class="entradilla header04__entradilla">Pintxos, raciones, pescados y carnes. Todo sale de nuestra cocina.</p>
+            </div>
+        </header>
+
         <main id="contenido">
-            <h1 class="solo-lectores">Carta de Bitácora</h1>
             <?php require app_path("includes/modulos/artCarta01.php"); ?>
         </main>
 

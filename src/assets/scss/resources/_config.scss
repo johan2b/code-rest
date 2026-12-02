@@ -16,6 +16,8 @@
 }
 
 // El reseteo quita el outline: se recupera un foco visible para teclado.
+// Azulejo sobre papel; dentro de la pizarra y de las bandas azul noche se usa
+// cuerda (ver .moduloPizarra01, .footer01 y .fondoNoche).
 :focus-visible {
     outline: 2px solid #1a4fa3;
     outline-offset: 3px;
@@ -34,6 +36,19 @@
     font-weight: 600;
     font-display: swap;
     src: url("../../fonts/saira-extra-condensed-600.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Saira Extra Condensed";
+    font-weight: 700;
+    font-display: swap;
+    src: url("../../fonts/saira-extra-condensed-700.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Fraunces";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../../fonts/fraunces-italic-400.woff2") format("woff2");
 }
 @font-face {
     font-family: "Source Sans 3";
@@ -57,6 +72,8 @@
 // Variables del proyecto
 $fuenteTitulos: "Saira Extra Condensed", "Arial Narrow", sans-serif;
 $fuenteTextos: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+// Solo notas y entradillas cortas, siempre en cursiva. Nunca párrafos largos ni botones.
+$fuenteNotas: "Fraunces", Georgia, "Times New Roman", serif;
 
 // Paleta Bitácora sobre los nombres de color que ya usan los recursos del stack.
 $color00: #ffffff; // superficie
@@ -79,8 +96,19 @@ $azulejoTenue: #dde8f7;
 $cielo: #a9c9f0;
 $noche: #0c1f3d;
 $error: #b3261e;
-$cuerda: #c8b28a;
-$cuerdaSombra: #8a7356;
+$cuerda: #c8b28a; // filetes, acentos y precios sobre azul noche (no como texto sobre papel)
+$cuerdaSombra: #8a7356; // marcos dobles, hilos de cuerda, líneas de puntos
+
+// Dirección «carta náutica con pizarra»
+$papel: #f4ecdc; // fondo de página
+$papelClaro: #fbf7ee; // hojas, tarjetas y campos sobre papel
+$papelHundido: #ebe1cc; // fondo de las barras de mareas y bandas hundidas
+$tintaPapel: #3d3528; // texto secundario sobre papel
+$cuerdaTexto: #5e4a2e; // rótulos, fechas y notas sobre papel (AA)
+$lineaPapel: #e2d6bc; // separador entre platos sobre papel
+$lineaCampo: #6f6250; // borde de campos de formulario sobre papel
+$pizarraTexto: #b9c6d8; // texto secundario sobre azul noche
+$pizarraLinea: #5e5444; // separador discontinuo dentro de la pizarra
 $radioControl: 2px;
 $anchoMax: 1200px;
 
@@ -136,15 +164,15 @@ h3 {
 h1 {
     font-size: clamp(2.5rem, 6vw, 6rem);
     line-height: 1;
-    color: $color01;
+    color: $noche;
 }
 h2 {
-    color: $color01;
+    color: $noche;
     font-size: clamp(2rem, 4vw, 2.5rem);
     line-height: 1.1;
 }
 h3 {
-    color: $color01;
+    color: $noche;
     font-size: clamp(1.6rem, 2.5vw, 1.9rem);
     line-height: 1.1;
 }
@@ -162,7 +190,11 @@ label {
 a {
     font-family: $fuenteTextos;
     text-decoration: none;
-    color: $color02;
+    color: $noche;
+
+    &:hover {
+        color: $color02;
+    }
 }
 
 // Textos auxiliares de Bitácora
@@ -177,7 +209,23 @@ a {
 .nota {
     font-size: 14px;
     line-height: 20px;
-    color: $tintaSuave;
+    color: $tintaPapel;
+}
+
+// Nota o entradilla corta en Fraunces cursiva. Color cuerda oscura sobre papel.
+.entradilla {
+    max-width: 20em;
+    font-family: $fuenteNotas;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 30px;
+    color: $cuerdaTexto;
+
+    @media only screen and (min-width: $laptop) {
+        font-size: 24px;
+        line-height: 32px;
+    }
 }
 
 // Oculto a la vista, disponible para lectores de pantalla.
@@ -197,8 +245,8 @@ a {
     top: -60px;
     z-index: 2000;
     padding: 0.5rem 1rem;
-    background: $color02;
-    color: $color00;
+    background: $noche;
+    color: $papel;
     font-weight: 600;
 
     &:focus {
@@ -235,24 +283,27 @@ a {
 }
 
 // Botón del stack con el aspecto de Bitácora y sus variantes.
+// Primario: azul noche con texto papel. --secundario: contorno azul noche.
+// --cuerda: primario dentro de la pizarra. --claro / --contornoClaro: sobre azul noche.
 .boton {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     min-height: 44px;
-    padding: 10px 20px;
-    color: $color00;
-    background-color: $color02;
-    border: 1.5px solid $color02;
+    padding: 10px 24px;
+    color: $papel;
+    background-color: $noche;
+    border: 1.5px solid $noche;
     border-radius: $radioControl;
     font: 600 17px/24px $fuenteTextos;
+    text-align: center;
     cursor: pointer;
     transition:
-        background-color 0.15s,
-        color 0.15s,
-        border-color 0.15s,
-        transform 0.15s;
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
 
     svg {
         width: 18px;
@@ -262,7 +313,7 @@ a {
     &:hover {
         background-color: $color02bis;
         border-color: $color02bis;
-        color: $color00;
+        color: $papel;
     }
     &:active {
         transform: scale(0.97);
@@ -275,30 +326,180 @@ a {
 
     &--secundario {
         background-color: transparent;
-        color: $color02;
+        color: $noche;
         &:hover {
-            background-color: $azulejoTenue;
-            color: $color02bis;
+            background-color: $papelHundido;
+            border-color: $noche;
+            color: $noche;
+        }
+    }
+    &--cuerda {
+        background-color: $cuerda;
+        border-color: $cuerda;
+        color: $noche;
+        &:hover {
+            background-color: $papel;
+            border-color: $papel;
+            color: $noche;
         }
     }
     &--claro {
-        background-color: $color00;
-        border-color: $color00;
-        color: $color02;
+        background-color: $papel;
+        border-color: $papel;
+        color: $noche;
         &:hover {
-            background-color: $azulejoTenue;
-            border-color: $azulejoTenue;
-            color: $color02bis;
+            background-color: $cuerda;
+            border-color: $cuerda;
+            color: $noche;
         }
     }
     &--contornoClaro {
         background-color: transparent;
-        border-color: $color00;
-        color: $color00;
+        border-color: $papel;
+        color: $papel;
         &:hover {
-            background-color: rgba(255, 255, 255, 0.12);
-            border-color: $color00;
+            background-color: rgba($papel, 0.12);
+            border-color: $papel;
+            color: $papel;
         }
+    }
+}
+
+// Grupo de botones: en móvil, apilados a todo el ancho y con 48 px de alto.
+.botonera {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .boton {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    @media only screen and (min-width: $tablet) {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        .boton {
+            width: auto;
+            min-height: 44px;
+        }
+    }
+}
+
+// Enlace de texto con flecha (sobre papel o sobre azul noche, hereda color).
+.enlaceFlecha {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-weight: 600;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+
+    svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        transition: transform 180ms ease;
+    }
+
+    &:hover svg {
+        transform: translateX(3px);
+    }
+}
+
+/* ---------- Motivos gráficos de la carta náutica ---------- */
+
+@mixin cuadriculaCarta {
+    background-image:
+        linear-gradient(#0c1f3d14 1px, transparent 1px),
+        linear-gradient(90deg, #0c1f3d14 1px, transparent 1px);
+    background-size: 80px 80px;
+}
+
+// El SVG está en public/; Vite resuelve la ruta en desarrollo y en el build.
+@mixin escamaPapel {
+    background-color: #efe6d4;
+    background-image: url("/assets/img/bitacora/escama-papel.svg");
+    background-size: 48px 48px;
+}
+
+// Cuerda trenzada (horizontal por defecto; 180deg para la vertical).
+@mixin cuerda($angulo: 90deg) {
+    background: repeating-linear-gradient($angulo, $cuerdaSombra 0 10px, $cuerda 10px 14px);
+}
+
+@mixin marcoDoble {
+    border: 3px double $cuerdaSombra;
+}
+
+// Cuadrícula de carta náutica: portadas de página y menú del día.
+.fondoCarta {
+    @include cuadriculaCarta;
+}
+
+// Escama sobre papel: bandas que contienen una pizarra u hojas de menú.
+.fondoEscama {
+    @include escamaPapel;
+}
+
+.cuerda {
+    display: block;
+    height: 3px;
+    @include cuerda;
+}
+
+.marcoDoble {
+    @include marcoDoble;
+}
+
+// Etiqueta en caja: coordenadas («43°19′ N · 1°59′ O · Donostia») u otros rótulos.
+.etiquetaCarta {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1.5px solid $noche;
+    color: $noche;
+    font: 600 12px/18px $fuenteTextos;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+
+    @media only screen and (min-width: $tablet) {
+        padding: 6px 14px;
+        font-size: 13px;
+        line-height: 20px;
+        letter-spacing: 0.2em;
+    }
+}
+
+// Banda a todo el ancho con el contenido centrado (pizarras, hojas de menú…).
+.banda {
+    display: block;
+    width: 100%;
+    padding: 56px var(--margen);
+
+    @media only screen and (min-width: $laptop) {
+        padding-block: 84px;
+    }
+
+    &__inner {
+        width: 100%;
+        max-width: 1120px;
+        margin-inline: auto;
+    }
+}
+
+// Zona azul noche: el foco pasa a cuerda para mantener el contraste.
+.fondoNoche {
+    background-color: $noche;
+    color: $papel;
+
+    :focus-visible {
+        outline-color: $cuerda;
     }
 }
 
@@ -309,7 +510,7 @@ body {
     align-items: center;
     justify-content: flex-start;
     color: $color01;
-    background-color: $color00;
+    background-color: $papel;
     font-family: $fuenteTextos;
     font-size: 17px;
     line-height: 28px;

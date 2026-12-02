@@ -47,10 +47,11 @@ html:has(.artCarta01) {
 
     &__indice {
         position: sticky;
-        top: 4.5rem; // alto de nav01
+        top: 69px; // alto de nav01 en móvil y tableta
         z-index: 10;
-        background-color: c.$color00;
-        border-bottom: 1px solid c.$color01bis;
+        background-color: c.$papel;
+        border-top: 1px solid c.$cuerda;
+        border-bottom: 1px solid c.$cuerda;
 
         ul {
             display: flex;
@@ -68,13 +69,32 @@ html:has(.artCarta01) {
             @media only screen and (min-width: c.$tablet) {
                 justify-content: safe center;
             }
+
+            // Con ratón, la barra se arrastra (_artCarta01.js).
+            @media (hover: hover) and (pointer: fine) {
+                cursor: grab;
+            }
+
+            &.is-arrastrando {
+                cursor: grabbing;
+                scroll-snap-type: none;
+                user-select: none;
+                -webkit-user-select: none;
+
+                a {
+                    cursor: grabbing;
+                }
+            }
         }
 
         a {
-            display: block;
-            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 6px 14px;
+            border: 1.5px solid c.$noche;
             border-radius: c.$radioControl;
-            color: c.$color01;
+            color: c.$noche;
             font-weight: 600;
             font-size: 15px;
             line-height: 20px;
@@ -82,8 +102,8 @@ html:has(.artCarta01) {
             scroll-snap-align: start;
 
             &.is-active {
-                background-color: c.$color02;
-                color: c.$color00;
+                background-color: c.$noche;
+                color: c.$papel;
             }
         }
     }
@@ -106,8 +126,8 @@ html:has(.artCarta01) {
 
     &__seccionTitulo {
         padding: 4px 12px;
-        background-color: c.$color02;
-        color: c.$color00;
+        background-color: c.$noche;
+        color: c.$papel;
         font: 600 14px/20px c.$fuenteTextos;
         letter-spacing: 0.1em;
         text-transform: uppercase;
@@ -138,21 +158,28 @@ html:has(.artCarta01) {
         flex: none;
         width: 30px;
         height: 30px;
-        border: 1.5px solid c.$color02;
+        border: 1.5px solid c.$noche;
         border-radius: 50%;
-        color: c.$color02;
+        color: c.$noche;
         font-size: 11px;
         font-weight: 600;
     }
 
     &__contra {
-        margin-top: 56px;
+        margin-top: 40px;
         padding: 24px;
-        background-color: c.$color02;
-        color: c.$color00;
+        background-color: c.$noche;
+        color: c.$papel;
+        border-left: 6px solid c.$cuerda;
+
+        p {
+            font-size: 15px;
+            line-height: 22px;
+        }
 
         a {
-            color: inherit;
+            color: c.$cuerda;
+            font-weight: 600;
         }
     }
 
@@ -170,37 +197,32 @@ html:has(.artCarta01) {
             display: none;
         }
 
+        // Zona del libro: escama a todo el ancho. Libro e índice en la misma
+        // fila (índice a la derecha); si no caben, desplazamiento horizontal.
         &__libroZona:not([hidden]) {
-            width: min(100% - var(--margen) * 2, #{c.$anchoMax});
-            margin-inline: auto;
+            display: block;
+            overflow-x: auto;
+            padding: 56px 24px 72px;
+        }
+
+        &__libroFila {
             display: grid;
-            grid-template-columns: 1fr 260px;
-            gap: 48px;
+            grid-template-columns: minmax(700px, 900px) 270px;
+            justify-content: center;
             align-items: start;
-            padding-block: 48px 72px;
+            gap: 28px;
         }
 
-        &__libroIntro {
-            grid-column: 1 / -1;
+        &__libroCentro {
             display: flex;
-            align-items: baseline;
-            gap: 24px;
-
-            p {
-                color: c.$tintaSuave;
-            }
-
-            .rotulo {
-                color: c.$color02;
-            }
-        }
-
-        &__libroIntroTitulo {
-            font: 600 30px/32px c.$fuenteTitulos;
-            color: c.$color01 !important;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            min-width: 0;
         }
 
         &__escena {
+            width: 100%;
             perspective: 2400px;
         }
 
@@ -214,7 +236,7 @@ html:has(.artCarta01) {
             margin-inline: auto;
             transform-style: preserve-3d;
 
-            // Lomo
+            // Lomo (el degradado de siempre)
             &::after {
                 content: "";
                 position: absolute;
@@ -243,11 +265,12 @@ html:has(.artCarta01) {
         &__pagina {
             position: relative;
             overflow: hidden;
-            padding: 40px 44px 48px;
-            background-color: c.$color00;
+            padding: 40px 40px 48px;
+            background-color: c.$papelClaro;
+            color: c.$noche;
             box-shadow:
-                0 1px 0 c.$color01bis,
-                0 12px 30px rgba(18, 58, 125, 0.12);
+                0 1px 0 c.$cuerda,
+                0 12px 30px rgba(12, 31, 61, 0.18);
             font-size: 15px;
             line-height: 20px;
 
@@ -271,6 +294,7 @@ html:has(.artCarta01) {
                 padding: 0.4em 10px;
                 font-size: 1em;
                 line-height: 1.27em;
+                border-bottom-color: c.$lineaPapel;
             }
 
             .artCarta01__alergenos {
@@ -283,21 +307,30 @@ html:has(.artCarta01) {
                 box-shadow: none;
             }
 
+            // Portada azul noche con doble marco interior en cuerda.
             &--portada {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
-                gap: 36px;
-                background-color: c.$color02;
-                color: c.$color00;
+                gap: 28px;
+                background-color: c.$noche;
+                color: c.$papel;
+                border: 1px solid c.$cuerda;
+                outline: 1px solid c.$cuerda;
+                outline-offset: -14px;
+                box-shadow: 0 12px 30px rgba(12, 31, 61, 0.3);
 
                 .artCarta01__logo {
-                    width: 300px;
+                    width: 260px;
+                }
+
+                .artCarta01__logoSub {
+                    color: c.$papel;
                 }
 
                 .rotulo {
-                    color: c.$cielo;
+                    color: c.$cuerda;
                     letter-spacing: 0.4em;
                 }
             }
@@ -314,7 +347,7 @@ html:has(.artCarta01) {
 
                 img {
                     width: 90px;
-                    opacity: 0.14;
+                    opacity: 0.16;
                 }
             }
         }
@@ -330,8 +363,9 @@ html:has(.artCarta01) {
             justify-content: flex-end;
             gap: 6px;
             padding: 40px 28px;
-            background-color: c.$color02;
-            color: c.$color00;
+            background-color: c.$noche;
+            color: c.$papel;
+            border-left: 6px solid c.$cuerda;
             font-size: 15px;
             line-height: 20px;
 
@@ -340,7 +374,8 @@ html:has(.artCarta01) {
             }
 
             a {
-                color: inherit;
+                color: c.$cuerda;
+                font-weight: 600;
             }
         }
 
@@ -350,7 +385,7 @@ html:has(.artCarta01) {
             right: 0;
             bottom: 18px;
             text-align: center;
-            color: c.$tintaSuave;
+            color: c.$cuerdaTexto;
             font-size: 13px;
         }
 
@@ -362,7 +397,8 @@ html:has(.artCarta01) {
             width: 50%;
             height: 100%;
             transform-style: preserve-3d;
-            transition: transform 0.7s cubic-bezier(0.45, 0.05, 0.3, 1);
+            // 0,58 s: un 20 % más rápido que los 0,7 s originales.
+            transition: transform 0.58s cubic-bezier(0.45, 0.05, 0.3, 1);
 
             &--adelante {
                 left: 50%;
@@ -398,28 +434,49 @@ html:has(.artCarta01) {
             align-items: center;
             justify-content: center;
             gap: 24px;
-            margin-top: 28px;
+        }
 
-            .rotulo {
-                min-width: 190px;
-                text-align: center;
-                color: c.$tintaSuave;
-            }
+        &__estado {
+            min-width: 190px;
+            padding: 4px 10px;
+            background-color: c.$papelClaro;
+            color: c.$noche;
+            text-align: center;
+        }
+
+        &__ayuda {
+            padding: 2px 10px;
+            background-color: c.$papel;
+            font-family: c.$fuenteNotas;
+            font-style: italic;
+            font-size: 17px;
+            line-height: 24px;
+            color: c.$cuerdaTexto;
         }
 
         &__botonRedondo {
             display: grid;
             place-items: center;
-            width: 48px;
-            height: 48px;
-            border: 1.5px solid c.$color02;
+            width: 52px;
+            height: 52px;
+            border: 1.5px solid c.$noche;
             border-radius: 50%;
-            background-color: c.$color00;
-            color: c.$color02;
+            background-color: c.$papelClaro;
+            color: c.$noche;
             cursor: pointer;
+            transition: background-color 180ms ease;
 
             &:hover {
-                background-color: c.$azulejoTenue;
+                background-color: c.$papelHundido;
+            }
+
+            &--lleno {
+                background-color: c.$noche;
+                color: c.$papel;
+
+                &:hover {
+                    background-color: c.$color02bis;
+                }
             }
 
             &:disabled {
@@ -433,50 +490,82 @@ html:has(.artCarta01) {
             }
         }
 
+        // Índice: hoja de papel claro con marco doble.
         &__libroIndice {
-            h2 {
-                margin-bottom: 0.75rem;
-                font-size: 30px;
-                line-height: 32px;
-            }
+            padding: 28px 24px;
+            background-color: c.$papelClaro;
+            @include c.marcoDoble;
 
             ol {
                 list-style: none;
-                border-top: 1px solid c.$color01bis;
             }
 
             button {
-                display: grid;
-                grid-template-columns: 104px 1fr;
-                gap: 10px;
+                display: block;
                 width: 100%;
-                padding: 10px 8px;
+                min-height: 44px;
+                padding: 10px 12px;
                 border: 0;
-                border-bottom: 1px solid c.$color01bis;
+                border-left: 4px solid transparent;
+                border-bottom: 1px solid c.$lineaPapel;
                 background: none;
                 text-align: left;
-                font: 400 15px/20px c.$fuenteTextos;
-                color: c.$color01;
+                font: 400 14px/19px c.$fuenteTextos;
+                color: c.$tintaPapel;
                 cursor: pointer;
+                transition: background-color 180ms ease;
 
-                &:hover {
-                    background-color: c.$color00bis;
+                span {
+                    display: block;
                 }
 
-                &[aria-current="true"] {
-                    background-color: c.$azulejoTenue;
+                &:hover {
+                    background-color: c.$papelHundido;
+                }
+
+                &[aria-current="page"] {
+                    background-color: c.$noche;
+                    border-left-color: c.$cuerda;
+                    color: c.$papel;
+
+                    .num {
+                        color: c.$papel;
+                    }
+                }
+
+                &:focus-visible {
+                    outline-offset: -2px;
                 }
             }
 
             .num {
-                color: c.$color02;
-                font-weight: 600;
-                font-size: 13px;
+                color: c.$noche;
+                font: 600 22px/24px c.$fuenteTitulos;
             }
+        }
 
-            .nota {
-                margin-top: 24px;
-            }
+        &__indiceRotulo {
+            color: c.$cuerdaTexto;
+        }
+
+        &__indiceTitulo {
+            margin: 4px 0 12px;
+            padding-bottom: 10px;
+            border-bottom: 3px double c.$noche;
+            color: c.$noche;
+            font-weight: 700;
+            font-size: 44px;
+            line-height: 44px;
+            text-transform: uppercase;
+        }
+
+        &__indiceNota {
+            margin-top: 16px;
+            font-family: c.$fuenteNotas;
+            font-style: italic;
+            font-size: 16px;
+            line-height: 22px;
+            color: c.$cuerdaTexto;
         }
     }
 }

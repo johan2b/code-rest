@@ -1,9 +1,28 @@
 <?php
+require_once app_path("includes/fechas.php");
 $bitacora = require app_path("includes/datos/bitacora.php");
 $carta = require app_path("includes/datos/carta.php");
-// Nabarmendutako pintxo beroak: kartako lehen bostak.
-$pintxosDestacados = array_slice($carta[0]["platos"], 0, 5);
+$menus = require app_path("includes/datos/menu-del-dia.php");
+$historia = require app_path("includes/datos/historia.php");
 $lang = "eu";
+$hoy = bitacora_hoy();
+
+// Pintxo beroak: kartako «pintxos» ataleko lehen seiak.
+$seccionPintxos = current(array_filter($carta, static fn($seccion) => $seccion["id"] === "pintxos"));
+$pintxosDestacados = array_slice($seccionPintxos["platos"], 0, 6);
+
+// Gaurko menua: asteartetik ostiralera «diario», larunbat eta igandean «finde».
+// Astelehenean itxita: asteartekoa erakusten da, «Asteartean itzuliko gara» testuarekin.
+$diaSemana = (int) $hoy->format("w");
+$esLunes = $diaSemana === 1;
+$menuHoy = $menus[$diaSemana === 0 || $diaSemana === 6 ? "finde" : "diario"];
+$cabeceraMenu = $esLunes
+    ? "Asteartean itzuliko gara"
+    : "Gaur · " . bitacora_dias("eu")[$diaSemana] . ", " . bitacora_fecha_corta($hoy, "eu", false);
+[$comidaDesde, $comidaHasta] = bitacora_horas_comida($bitacora["horas_reserva"]);
+
+// Bitakora-koadernoa: historia.php-ko bost uneren aurrerapena.
+$cuaderno = historia_avance($historia, $hoy);
 ?>
 <!doctype html>
 <html lang="eu">
@@ -21,7 +40,7 @@ $lang = "eu";
             content="Bitácora, jatetxea eta taberna Donostian: pintxo beroak, errazioak, eguneko menua eta benetako sukaldaritzako karta. Presarik gabe. Erreserbatu zure mahaia."
         />
         <meta name="robots" content="index, follow" />
-        <meta name="theme-color" content="#1a4fa3" />
+        <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="eu_ES" />
         <meta property="og:site_name" content="Bitácora" />
@@ -36,130 +55,143 @@ $lang = "eu";
     <body>
         <?php require app_path("includes/eu/nav.php"); ?>
 
-        <header class="header03 header03--grande">
-            <img
-                class="header03__media"
-                src="<?= asset("assets/img/bitacora/portada-pintxos.jpg") ?>"
-                srcset="<?= asset("assets/img/bitacora/portada-pintxos-640.jpg") ?> 640w, <?= asset("assets/img/bitacora/portada-pintxos.jpg") ?> 1000w"
-                sizes="100vw"
-                width="1000"
-                height="566"
-                alt="Bitácorako barra, pintxo askotarikoz beteta"
-                title="Bitácorako pintxo-barra"
-                fetchpriority="high"
-                decoding="async"
-            />
-            <div class="header03__content">
-                <p class="rotulo header03__eyebrow">Jatetxea · Taberna Donostian</p>
-                <h1 class="header03__title">Presarik gabe.<br />Itxaron gabe.</h1>
-                <p class="header03__text">Benetako sukaldaritza.</p>
-                <div class="header03__actions">
-                    <a class="boton boton--claro" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia Bitácoran">Erreserbatu mahaia</a>
-                    <a class="boton boton--contornoClaro" href="<?= url("/eu/karta") ?>" title="Ikusi Bitácorako karta">Ikusi karta</a>
+        <header class="header04 header04--portada">
+            <div class="header04__inner">
+                <div class="header04__content">
+                    <p class="etiquetaCarta">43°19′ N · 1°59′ O · Donostia</p>
+                    <h1 class="header04__title">Presarik gabe.<br />Itxaron gabe.</h1>
+                    <p class="entradilla header04__entradilla">Norabide finkoa duen pintxo-taberna, 2008tik.</p>
+                </div>
+                <figure class="header04__figura">
+                    <img
+                        class="header04__foto"
+                        src="<?= asset("assets/img/bitacora/portada-pintxos.jpg") ?>"
+                        srcset="<?= asset("assets/img/bitacora/portada-pintxos-640.jpg") ?> 640w, <?= asset("assets/img/bitacora/portada-pintxos.jpg") ?> 1000w"
+                        sizes="(min-width: 1024px) 460px, 100vw"
+                        width="1000"
+                        height="566"
+                        alt="Bitácorako barra, pintxo ugari erakusgai"
+                        title="Bitácorako pintxo-barra"
+                        fetchpriority="high"
+                        decoding="async"
+                    />
+                    <svg class="header04__rosa" viewBox="0 0 100 100" aria-hidden="true">
+                        <circle cx="50" cy="50" r="46" fill="none" stroke="#0c1f3d" stroke-width="1.5" />
+                        <circle cx="50" cy="50" r="36" fill="none" stroke="#8a7356" stroke-width="1" />
+                        <path d="M50 6 56 50 50 94 44 50Z" fill="#0c1f3d" />
+                        <path d="M6 50 50 44 94 50 50 56Z" fill="none" stroke="#0c1f3d" stroke-width="1.2" />
+                        <text x="50" y="22" text-anchor="middle" font-size="8" font-family="Source Sans 3, sans-serif" font-weight="600" fill="#f4ecdc">N</text>
+                    </svg>
+                    <figcaption class="header04__pie">Barra, oraintxe zerbitzatua.</figcaption>
+                </figure>
+                <div class="header04__acciones botonera">
+                    <a class="boton" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia Bitácoran">Erreserbatu mahaia</a>
+                    <a class="boton boton--secundario" href="<?= url("/eu/karta") ?>" title="Ikusi Bitácorako karta">Ikusi karta</a>
                 </div>
             </div>
         </header>
 
         <main id="contenido">
-            <section class="sect03" aria-labelledby="inicio-descubre-eu">
-                <h2 class="solo-lectores" id="inicio-descubre-eu">Ezagutu Bitácora</h2>
-                <div class="sect03__grid">
-                    <article class="sect03__tarjeta" aria-labelledby="inicio-carta-eu">
-                        <div class="moduloFotoPendiente01" role="img" aria-label="Kartaren argazkia (falta da)" data-texto="Argazkia"></div>
-                        <h3 class="sect03__titulo" id="inicio-carta-eu">Karta</h3>
-                        <p class="sect03__texto">Pintxoak, errazioak, arrainak eta haragiak.</p>
-                        <a class="moduloBoton03" href="<?= url("/eu/karta") ?>" title="Karta osoa prezioekin">
-                            Ikusi karta
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                        </a>
-                    </article>
-                    <article class="sect03__tarjeta" aria-labelledby="inicio-menu-eu">
-                        <div class="moduloFotoPendiente01" role="img" aria-label="Eguneko menuaren argazkia (falta da)" data-texto="Argazkia"></div>
-                        <h3 class="sect03__titulo" id="inicio-menu-eu">Eguneko menua</h3>
-                        <p class="sect03__texto">Lehena, bigarrena eta postrea. Egunero aldatzen da.</p>
-                        <a class="moduloBoton03" href="<?= url("/eu/eguneko-menua") ?>" title="Eguneko menua eta asteburuko menua">
-                            Ikusi gaurko menua
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                        </a>
-                    </article>
-                    <article class="sect03__tarjeta" aria-labelledby="inicio-historia-eu">
-                        <div class="moduloFotoPendiente01" role="img" aria-label="Historiaren argazkia (falta da)" data-texto="Argazkia"></div>
-                        <h3 class="sect03__titulo" id="inicio-historia-eu">Historia eta ekitaldiak</h3>
-                        <p class="sect03__texto">Bizi izan duguna eta datorrena.</p>
-                        <a class="moduloBoton03" href="<?= url("/eu/historia-eta-ekitaldiak") ?>" title="Bitácoraren historia eta hurrengo ekitaldiak">
-                            Ikusi historia
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                        </a>
-                    </article>
-                </div>
-            </section>
-
-            <div class="inicio-destacado">
-                <div class="inicio-destacado__content">
-                    <section class="inicio-destacado__pintxos" aria-labelledby="inicio-pintxos-eu">
-                        <div class="inicio-destacado__cabeza">
-                            <h2 id="inicio-pintxos-eu">Pintxo beroak</h2>
-                            <p class="nota">Barran bertan eginak.</p>
+            <section class="inicio-menu fondoCarta" aria-labelledby="inicio-menu-eu">
+                <div class="inicio-menu__inner">
+                    <div class="inicio-menu__texto">
+                        <p class="etiquetaCarta">Asteartetik ostiralera · eta asteburuan</p>
+                        <h2 class="inicio-menu__titulo" id="inicio-menu-eu">Eguneko<br />menua</h2>
+                        <p class="entradilla inicio-menu__entradilla">Lehena, bigarrena eta postrea. Egunero aldatzen da.</p>
+                        <div class="botonera inicio-menu__acciones">
+                            <a class="boton" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia Bitácoran">Erreserbatu gaurko</a>
+                            <a class="boton boton--secundario" href="<?= url("/eu/eguneko-menua") ?>" title="Eguneko menua eta asteburuko menua">Ikusi gaurko menua</a>
                         </div>
-                        <ul class="moduloPlatos01 moduloPlatos01--destacados" role="list">
-                            <?php foreach ($pintxosDestacados as [, $nombre, $precio]): ?>
-                                <li class="moduloPlatos01__fila">
-                                    <span class="moduloPlatos01__nombre"><?= e($nombre) ?></span>
-                                    <span class="moduloPlatos01__precio"><?= e($precio) ?> €</span>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
-                        <a class="moduloBoton03" href="<?= url("/eu/karta") ?>#pintxos" title="Kartako pintxo bero guztiak">
-                            Ikusi pintxo guztiak
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                        </a>
-                    </section>
-                    <section class="inicio-destacado__horario" aria-labelledby="inicio-horario-eu">
-                        <h2 class="inicio-destacado__cabeza" id="inicio-horario-eu">Ordutegia</h2>
-                        <?php require app_path("includes/modulos/moduloHorario01.php"); ?>
-                        <a class="moduloBoton03" href="<?= url("/eu/harremanetarako") ?>" title="Ordutegi osoa, helbidea eta nola iritsi">
-                            Ikusi ordutegia eta nola iritsi
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                        </a>
-                    </section>
-                </div>
-            </div>
-
-            <section class="sect04" aria-labelledby="inicio-valores-eu">
-                <h2 class="solo-lectores" id="inicio-valores-eu">Nola egiten dugu lan</h2>
-                <div class="sect04__grid">
-                    <article class="sect04__valor" aria-labelledby="valor-autentica-eu">
-                        <p class="rotulo sect04__numero" aria-hidden="true">01</p>
-                        <h3 class="sect04__titulo" id="valor-autentica-eu">Benetako sukaldaritza</h3>
-                        <p class="sect04__texto">Errezeta ezagunak eta produktua bistan, apaingarririk gabe.</p>
-                    </article>
-                    <article class="sect04__valor" aria-labelledby="valor-prisa-eu">
-                        <p class="rotulo sect04__numero" aria-hidden="true">02</p>
-                        <h3 class="sect04__titulo" id="valor-prisa-eu">Presarik gabe</h3>
-                        <p class="sect04__texto">Mahaia zurea da, nahi duzun denbora guztian.</p>
-                    </article>
-                    <article class="sect04__valor" aria-labelledby="valor-espera-eu">
-                        <p class="rotulo sect04__numero" aria-hidden="true">03</p>
-                        <h3 class="sect04__titulo" id="valor-espera-eu">Itxaron gabe</h3>
-                        <p class="sect04__texto">Platera berehala iristen da, eta prezioa beti dago argi.</p>
-                    </article>
+                    </div>
+                    <div class="moduloHoja01 inicio-menu__hoja" role="group" aria-label="Gaurko menua">
+                        <div class="moduloHoja01__titular">
+                            <p class="rotulo moduloHoja01__dias"><?= e($cabeceraMenu) ?></p>
+                            <?php if ($menuHoy["precio"] !== null): ?>
+                                <p class="moduloHoja01__precio"><?= e($menuHoy["precio"]) ?> €</p>
+                            <?php endif; ?>
+                        </div>
+                        <?php foreach ($menuHoy["grupos"] as $grupo): ?>
+                            <p class="rotulo moduloHoja01__grupoTitulo"><?= e($grupo["eu"]) ?></p>
+                            <ul class="moduloHoja01__platos moduloHoja01__platos--enLinea" role="list">
+                                <?php foreach ($grupo["platos"] as [, $plato]): ?>
+                                    <li><?= e($plato) ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php endforeach; ?>
+                        <p class="moduloHoja01__nota">
+                            <?php if ($comidaDesde !== null): ?>Mahaiak <?= e($comidaDesde) ?>etatik <?= e($comidaHasta) ?>etara.<?php endif; ?>
+                            Galdetu edozein alergenori buruz.
+                        </p>
+                    </div>
                 </div>
             </section>
 
-            <section class="sect05" aria-labelledby="inicio-reserva-eu">
-                <div class="sect05__content">
-                    <div>
-                        <h2 class="sect05__titulo" id="inicio-reserva-eu">Mahaia gordeko dizugu?</h2>
-                        <p class="sect05__texto">Abisatu gabe ere etor zaitezke.</p>
+            <section class="banda fondoEscama" aria-labelledby="inicio-pintxos-eu">
+                <div class="banda__inner moduloPizarra01">
+                    <div class="moduloPizarra01__cabeza">
+                        <h2 class="moduloPizarra01__titulo" id="inicio-pintxos-eu">Pintxo<br />beroak</h2>
+                        <div class="moduloPizarra01__notas">
+                            <p class="moduloPizarra01__nota">Sukaldean bertan eginak.</p>
+                            <p class="rotulo moduloPizarra01__rotulo">Sukaldetik zure mahaira</p>
+                        </div>
                     </div>
-                    <div class="sect05__actions">
-                        <a class="boton boton--claro" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia Bitácoran">Erreserbatu mahaia</a>
-                        <a class="boton boton--contornoClaro" href="<?= e($bitacora["telefono_href"]) ?>" title="Deitu Bitácorari">
-                            <?= e($bitacora["telefono"]) ?>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
+                    <ol class="moduloPizarra01__lista" role="list">
+                        <?php foreach ($pintxosDestacados as $n => [$nombre, , $precio]): ?>
+                            <li class="moduloPizarra01__fila">
+                                <span class="moduloPizarra01__num" aria-hidden="true"><?= sprintf("%02d", $n + 1) ?></span>
+                                <span class="moduloPizarra01__nombre"><?= e($nombre) ?></span>
+                                <span class="moduloPizarra01__precio"><?= e($precio) ?><span> €</span></span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ol>
+                    <div class="moduloPizarra01__pie">
+                        <a class="enlaceFlecha" href="<?= url("/eu/karta") ?>" title="Karta osoa prezioekin">
+                            Karta osoa
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                         </a>
+                        <p class="moduloPizarra01__pieNota">Galdetu edozein alergenori buruz.</p>
                     </div>
                 </div>
+            </section>
+
+            <section class="inicio-cuaderno" aria-labelledby="inicio-cuaderno-eu">
+                <div class="inicio-cuaderno__cabeza">
+                    <h2 class="inicio-cuaderno__titulo" id="inicio-cuaderno-eu">Bitakora-koadernoa</h2>
+                    <a class="enlaceFlecha" href="<?= url("/eu/historia-eta-ekitaldiak") ?>" title="Bitácoraren historia eta hurrengo ekitaldiak">
+                        Historia eta ekitaldiak osorik
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    </a>
+                </div>
+                <ol class="inicio-cuaderno__lista" role="list">
+                    <?php foreach ($cuaderno as $i => $momento): ?>
+                        <li class="inicio-cuaderno__momento">
+                            <span class="inicio-cuaderno__nudo" aria-hidden="true"></span>
+                            <p class="rotulo inicio-cuaderno__fecha">
+                                <time datetime="<?= e($momento["fecha"]) ?>"><?= e(historia_fecha_visible($momento["fecha"], "eu")) ?></time>
+                            </p>
+                            <h3 class="inicio-cuaderno__momentoTitulo">
+                                <?= e($momento["eu"]["titulo"]) ?>
+                                <?php if (!empty($momento["pendiente"])): ?>
+                                    <span class="inicio-cuaderno__etiqueta">Osatzeke</span>
+                                <?php endif; ?>
+                            </h3>
+                            <p class="inicio-cuaderno__texto"><?= e($momento["eu"]["texto"]) ?></p>
+                        </li>
+                    <?php endforeach; ?>
+                </ol>
+            </section>
+
+            <section class="inicio-mareas" aria-labelledby="inicio-mareas-eu" data-mareas-zona>
+                <div class="inicio-mareas__texto">
+                    <h2 class="inicio-mareas__titulo" id="inicio-mareas-eu">Marea-taula</h2>
+                    <p class="entradilla">Noiz igotzen den marea barran.</p>
+                    <p class="moduloMareas01__estado inicio-mareas__estado" aria-live="polite"></p>
+                    <p class="inicio-mareas__datos">
+                        Juan Zaragüeta kalea, 4 ·
+                        <a href="<?= e($bitacora["telefono_href"]) ?>" title="Deitu Bitácorari"><?= e($bitacora["telefono"]) ?></a>
+                    </p>
+                </div>
+                <?php require app_path("includes/modulos/moduloMareas01.php"); ?>
             </section>
         </main>
 

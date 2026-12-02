@@ -6,11 +6,22 @@ el stack; aquí solo lo propio de Bitácora.
 
 | Vista | Castellano | Euskera | Recursos principales |
 | --- | --- | --- | --- |
-| `inicio.php` | `/es` | `/eu` | header03, sect03, moduloPlatos01, moduloHorario01, sect04, sect05 |
-| `carta.php` | `/es/carta` | `/eu/karta` | artCarta01 (lista en móvil, libro ≥ 1200 px) |
-| `menu-del-dia.php` | `/es/menu-del-dia` | `/eu/eguneko-menua` | header03, sect06, moduloAviso01 |
-| `historia.php` | `/es/historia-y-eventos` | `/eu/historia-eta-ekitaldiak` | header03, artLineaTiempo01 |
-| `contacto.php` | `/es/contacto` | `/eu/harremanetarako` | sect07, artReserva01, moduloHorario01, artForm02 |
+| `inicio.php` | `/es` | `/eu` | header04--portada, moduloHoja01, moduloPizarra01, moduloMareas01 |
+| `carta.php` | `/es/carta` | `/eu/karta` | header04--compacta, artCarta01 (lista en móvil, libro ≥ 1200 px) |
+| `menu-del-dia.php` | `/es/menu-del-dia` | `/eu/eguneko-menua` | header04, sect08 (moduloHoja01 con el menú del día o el de fin de semana), moduloAviso01 |
+| `historia.php` | `/es/historia-y-eventos` | `/eu/historia-eta-ekitaldiak` | header04, moduloPizarra01, artLineaTiempo02 (GSAP) |
+| `contacto.php` | `/es/contacto` | `/eu/harremanetarako` | header04, artReserva01 en moduloPizarra01, moduloMareas01, artForm02--papel |
+| `aviso-legal.php` | `/es/aviso-legal` | `/eu/lege-oharra` | header04 (noindex; texto legal pendiente) |
+| `politica-privacidad.php` | `/es/politica-privacidad` | `/eu/pribatutasun-politika` | header04 (noindex; texto legal pendiente) |
+
+Todas las vistas usan `nav02` y `footer02` (includes `App/includes/{es,eu}/`). Los recursos
+originales `nav01`, `footer01`, `sect06` y `artLineaTiempo01` siguen en el showroom sin cambios.
+Matriz de intención por URL y metadatos: [docs/matriz-seo.md](docs/matriz-seo.md).
+
+Dirección visual «carta náutica con pizarra»: tokens, fuentes y motivos (`.fondoCarta`,
+`.fondoEscama`, `.cuerda`, `.marcoDoble`, `.etiquetaCarta`, `.banda`, `.botonera`) en
+`_config.scss`. Única dependencia nueva: `gsap` (solo `_artLineaTiempo02.js`, en historia y showroom).
+Fechas compartidas (hoy en Donostia, fechas es/eu, avance de la historia): `App/includes/fechas.php`.
 
 **Dónde se cambia cada cosa** (los dos idiomas leen los mismos datos):
 

@@ -4,7 +4,8 @@
 .moduloAviso01 {
     padding: 1rem;
     border-left: 4px solid c.$color02;
-    background-color: c.$azulejoTenue;
+    background-color: c.$papelClaro;
+    color: c.$color01;
 
     &[hidden] {
         display: none;

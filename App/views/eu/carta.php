@@ -15,7 +15,7 @@
             content="Bitácorako karta Donostian, prezioekin: pintxo beroak, errazioak, tostadak, entsaladak, risottoa, arrainak, haragiak, plater konbinatuak eta ogitartekoak."
         />
         <meta name="robots" content="index, follow" />
-        <meta name="theme-color" content="#1a4fa3" />
+        <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="eu_ES" />
         <meta property="og:site_name" content="Bitácora" />
@@ -30,8 +30,17 @@
     <body>
         <?php require app_path("includes/eu/nav.php"); ?>
 
+        <header class="header04 header04--compacta">
+            <div class="header04__inner">
+                <div class="header04__content">
+                    <p class="etiquetaCarta">Karta · 9 orrialde</p>
+                    <h1 class="header04__title">Karta.</h1>
+                </div>
+                <p class="entradilla header04__entradilla">Pintxoak, errazioak, arrainak eta haragiak. Dena gure sukaldetik ateratzen da.</p>
+            </div>
+        </header>
+
         <main id="contenido">
-            <h1 class="solo-lectores">Bitácorako karta</h1>
             <?php require app_path("includes/modulos/artCarta01.php"); ?>
         </main>
 

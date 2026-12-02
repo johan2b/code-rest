@@ -1,34 +1,116 @@
 @use "./resources/config" as c;
 @use "./resources/global";
 
-@use "./resources/header03";
-@use "./resources/sect06";
+@use "./resources/header04";
+@use "./resources/moduloHoja01";
+@use "./resources/sect08";
 @use "./resources/moduloAviso01";
 
-// Columna central con el menú que toca hoy, el aviso del lunes y los botones.
-.menu-pagina {
-    width: min(100% - var(--margen) * 2, 960px);
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+// Banda con el aviso del lunes y las dos hojas.
+.menu-hojas {
+    .moduloAviso01 {
+        margin-bottom: 32px;
+    }
+}
+
+// «¿Comes hoy con nosotros?»: texto y botones.
+.menu-reserva {
     margin-inline: auto;
+    width: min(100% - var(--margen) * 2, #{c.$anchoMax});
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px 40px;
     padding-block: 56px;
 
     @media only screen and (min-width: c.$laptop) {
-        padding-block: 84px;
+        padding-block: 72px;
     }
 
-    &__acciones {
+    &__texto {
+        flex: 1 1 480px;
+    }
+
+    &__titulo {
+        color: c.$noche;
+        font-size: 44px;
+        line-height: 44px;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 64px;
+            line-height: 64px;
+        }
+    }
+
+    .entradilla {
+        max-width: none;
+        margin-top: 12px;
+    }
+
+    &__nota {
+        margin-top: 12px;
+        color: c.$tintaPapel;
+    }
+
+    .botonera {
+        flex: 1 1 100%;
+
+        @media only screen and (min-width: c.$tablet) {
+            flex: 0 1 auto;
+        }
+    }
+}
+
+// Franja azul noche «¿Prefieres picar?».
+.menu-picar {
+    display: block;
+    padding: 0;
+    border-top: 8px solid c.$cuerda;
+
+    &__inner {
+        width: min(100% - var(--margen) * 2, #{c.$anchoMax});
+        margin-inline: auto;
         display: flex;
         flex-wrap: wrap;
-        gap: 0.75rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 24px;
+        padding-block: 48px;
 
-        .boton {
-            flex: 1 1 220px;
+        @media only screen and (min-width: c.$laptop) {
+            padding-block: 56px;
+        }
+    }
 
-            @media only screen and (min-width: c.$laptop) {
-                flex: none;
-            }
+    &__titulo {
+        color: c.$papel;
+        font-weight: 700;
+        font-size: 44px;
+        line-height: 44px;
+        text-transform: uppercase;
+
+        @media only screen and (min-width: c.$laptop) {
+            font-size: 56px;
+            line-height: 56px;
+        }
+    }
+
+    &__nota {
+        margin-top: 6px;
+        font-family: c.$fuenteNotas;
+        font-style: italic;
+        font-size: 21px;
+        line-height: 28px;
+        color: c.$cuerda;
+    }
+
+    .enlaceFlecha {
+        color: c.$cuerda;
+
+        &:hover {
+            color: c.$papel;
         }
     }
 }
