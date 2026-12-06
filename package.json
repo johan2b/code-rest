@@ -6,7 +6,8 @@
     "scripts": {
         "dev": "node scripts/dev.mjs",
         "build": "node scripts/clean-dist.mjs && vite build",
-        "preview": "npm run build && node scripts/preview.mjs"
+        "preview": "npm run build && node scripts/preview.mjs",
+        "admin:password": "php scripts/admin-password.php"
     },
     "devDependencies": {
         "sass": "^1.100.0",

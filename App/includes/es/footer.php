@@ -57,7 +57,7 @@
 
     <div class="footer02__legal">
         <ul class="footer02__legalLista">
-            <li><a class="footer02__legalLink" href="<?= url("/es/politica-privacidad") ?>#cookies" title="Cookies que usa esta web y cómo gestionarlas">Gestión de cookies</a></li>
+            <li><a class="footer02__legalLink" href="<?= url("/es/cookies") ?>" title="Cookies que usa esta web y cómo gestionarlas">Gestión de cookies</a></li>
             <li><a class="footer02__legalLink" href="<?= url("/es/aviso-legal") ?>" title="Aviso legal de Bitácora">Aviso legal</a></li>
             <li><a class="footer02__legalLink" href="<?= url("/es/politica-privacidad") ?>" title="Política de privacidad de Bitácora">Política de privacidad</a></li>
         </ul>

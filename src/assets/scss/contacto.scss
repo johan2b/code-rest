@@ -220,6 +220,19 @@
         padding-block: 84px;
     }
 
+    // Información básica de protección de datos (primera capa del RGPD).
+    .contacto-privacidad {
+        margin: 4px 0 8px;
+        color: c.$tintaPapel;
+        font-size: 14px;
+        line-height: 20px;
+
+        a {
+            color: c.$noche;
+            text-decoration: underline;
+        }
+    }
+
     .artForm02 > h2 {
         font-size: 44px;
         line-height: 44px;

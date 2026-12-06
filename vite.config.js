@@ -25,6 +25,7 @@ export default defineConfig({
                 legal: resolvePath("./src/assets/js/legal.js"),
                 404: resolvePath("./src/assets/js/404.js"),
                 showroom: resolvePath("./src/assets/js/showroom.js"),
+                admin: resolvePath("./src/assets/js/admin.js"),
             },
             output: {
                 entryFileNames: "assets/[name]-[hash].js",

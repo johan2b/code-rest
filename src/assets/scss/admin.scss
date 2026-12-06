@@ -1,0 +1,420 @@
+// Panel /admin/reservas y /admin/menu: herramienta interna, sin nav ni pie de la web pública.
+// Usa la paleta y los botones del proyecto; prioriza campos grandes en móvil.
+@use "./resources/config" as c;
+
+.adminMenu {
+    min-height: 100vh;
+    background-color: c.$papel;
+    color: c.$noche;
+    font-family: c.$fuenteTextos;
+    font-size: 17px;
+    line-height: 1.5;
+
+    h1,
+    h2 {
+        font-family: c.$fuenteTitulos;
+        line-height: 1.05;
+    }
+
+    code {
+        font-size: 0.9em;
+    }
+
+    &__ancho {
+        width: min(100% - 32px, 960px);
+        margin-inline: auto;
+    }
+
+    &__cabecera {
+        padding-block: 20px;
+        background-color: c.$noche;
+        color: c.$papel;
+
+        .adminMenu__ancho {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        h1 {
+            flex-basis: 100%;
+            font-size: 44px;
+            order: 2;
+        }
+
+        form {
+            order: 1;
+        }
+    }
+
+    // Navegación entre páginas del panel: pestañas sobre la cabecera azul noche.
+    &__nav {
+        order: 3;
+        flex-basis: 100%;
+        display: flex;
+        gap: 4px;
+        margin-bottom: -20px;
+
+        a {
+            padding: 10px 16px;
+            color: c.$papel;
+            font-weight: 600;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+
+            &[aria-current="page"] {
+                background-color: c.$papel;
+                color: c.$noche;
+            }
+        }
+    }
+
+    &__marca {
+        color: c.$cuerda;
+        font-size: 15px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    main {
+        display: grid;
+        gap: 20px;
+        padding-block: 24px 120px;
+    }
+
+    &__mensaje {
+        padding: 12px 16px;
+        border-left: 4px solid c.$cuerdaSombra;
+        background-color: c.$papelClaro;
+
+        &--ok {
+            border-color: #2e7d32;
+        }
+
+        &--error {
+            border-color: c.$error;
+
+            ul {
+                margin: 8px 0 0 1.25rem;
+            }
+        }
+    }
+
+    &__ayuda {
+        color: c.$tintaPapel;
+
+        p + p {
+            margin-top: 8px;
+        }
+
+        a {
+            color: c.$noche;
+            font-weight: 600;
+        }
+    }
+
+    &__tarjeta {
+        padding: 20px 16px;
+        border: 1.5px solid c.$lineaPapel;
+        background-color: c.$papelClaro;
+
+        @media only screen and (min-width: c.$tablet) {
+            padding: 28px 32px;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+    }
+
+    &__acceso form {
+        display: grid;
+        gap: 8px;
+        max-width: 360px;
+    }
+
+    &__form {
+        display: grid;
+        gap: 20px;
+    }
+
+    label,
+    legend {
+        font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+        width: 100%;
+        min-height: 48px;
+        padding: 8px 12px;
+        border: 1.5px solid c.$lineaCampo;
+        border-radius: c.$radioControl;
+        background-color: #fff;
+        color: c.$noche;
+        font: inherit;
+    }
+
+    &__precio {
+        display: grid;
+        gap: 4px;
+        max-width: 220px;
+
+        p {
+            color: c.$cuerdaTexto;
+            font-size: 15px;
+        }
+    }
+
+    &__grupo {
+        margin-top: 24px;
+        border: 0;
+
+        legend {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+    }
+
+    &__platos {
+        display: grid;
+        gap: 10px;
+        list-style: none;
+    }
+
+    // Nombre del plato y «Quitar» en la misma fila.
+    &__plato {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+    }
+
+    &__quitar {
+        min-height: 44px;
+        padding: 0 12px;
+        border: 1.5px solid c.$lineaCampo;
+        border-radius: c.$radioControl;
+        background-color: transparent;
+        color: c.$noche;
+        font: inherit;
+        cursor: pointer;
+
+        &:hover {
+            border-color: c.$error;
+            color: c.$error;
+        }
+    }
+
+    &__anadir {
+        margin-top: 12px;
+    }
+
+    // Botón de guardar siempre a mano al final de la pantalla.
+    &__guardar {
+        position: sticky;
+        bottom: 0;
+        padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+        background-color: c.$papel;
+        border-top: 1px solid c.$lineaPapel;
+
+        .boton {
+            width: 100%;
+            min-height: 52px;
+
+            @media only screen and (min-width: c.$tablet) {
+                width: auto;
+            }
+        }
+    }
+}
+
+// Reservas: una tarjeta por día y una fila por reserva (hora · datos · acciones).
+.adminReservas {
+    &__barra {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    &__vistas {
+        display: flex;
+        border: 1.5px solid c.$noche;
+
+        a {
+            padding: 10px 18px;
+            color: c.$noche;
+            font-weight: 600;
+            text-decoration: none;
+
+            &[aria-current="page"] {
+                background-color: c.$noche;
+                color: c.$papel;
+            }
+        }
+    }
+
+    &__resumen {
+        margin-top: -4px;
+        color: c.$tintaPapel;
+    }
+
+    &__lista {
+        margin-top: 16px;
+        list-style: none;
+        border-top: 1px solid c.$lineaPapel;
+    }
+
+    &__reserva {
+        display: grid;
+        grid-template-columns: 4.5rem 1fr;
+        gap: 8px 16px;
+        padding-block: 16px;
+        border-bottom: 1px solid c.$lineaPapel;
+        border-left: 4px solid c.$cuerdaSombra;
+        padding-left: 12px;
+
+        @media only screen and (min-width: c.$tablet) {
+            grid-template-columns: 4.5rem 1fr auto;
+            align-items: center;
+        }
+
+        &--confirmada {
+            border-left-color: #2e7d32;
+        }
+
+        &--cancelada {
+            border-left-color: c.$lineaPapel;
+            opacity: 0.6;
+
+            .adminReservas__nombre {
+                text-decoration: line-through;
+            }
+        }
+    }
+
+    &__hora {
+        font-family: c.$fuenteTitulos;
+        font-size: 28px;
+        line-height: 1;
+    }
+
+    &__nombre {
+        font-weight: 600;
+    }
+
+    &__personas {
+        font-weight: 400;
+    }
+
+    &__telefono {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: c.$noche;
+        font-weight: 600;
+    }
+
+    &__meta {
+        color: c.$cuerdaTexto;
+        font-size: 15px;
+    }
+
+    &__estado {
+        font-weight: 600;
+    }
+
+    &__acciones {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        @media only screen and (min-width: c.$tablet) {
+            grid-column: 3;
+            justify-content: flex-end;
+        }
+    }
+
+    &__accion {
+        min-height: 44px;
+        padding: 0 16px;
+        border: 1.5px solid c.$noche;
+        border-radius: c.$radioControl;
+        background-color: c.$noche;
+        color: c.$papel;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+
+        &--secundario {
+            background-color: transparent;
+            color: c.$noche;
+        }
+
+        &--peligro {
+            border-color: c.$error;
+            background-color: transparent;
+            color: c.$error;
+        }
+    }
+}
+
+// Portada del panel: una tarjeta por sección, en dos columnas desde tablet.
+.adminInicio {
+    display: grid;
+    gap: 20px;
+
+    @media only screen and (min-width: c.$tablet) {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    &__tarjeta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+
+        h2 {
+            margin-bottom: 0;
+        }
+
+        > .boton,
+        .adminInicio__botones {
+            margin-top: auto;
+        }
+    }
+
+    &__cifra {
+        font-size: 20px;
+        font-weight: 600;
+
+        span {
+            font-weight: 400;
+        }
+    }
+
+    &__estado {
+        color: c.$tintaPapel;
+
+        &--aviso {
+            padding-left: 10px;
+            border-left: 4px solid c.$cuerdaSombra;
+            color: c.$noche;
+            font-weight: 600;
+        }
+    }
+
+    &__botones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}

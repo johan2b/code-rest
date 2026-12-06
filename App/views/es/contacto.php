@@ -138,6 +138,11 @@ $lang = "es";
                                     <input type="checkbox" name="terminos" id="terminosAjax" required />
                                 </div>
 
+                                <p class="contacto-privacidad">
+                                    Responsable: Bitácora. Usamos tus datos solo para responder a tu consulta y no los cedemos a terceros. Puedes acceder a ellos, rectificarlos o suprimirlos.
+                                    Más información en la <a href="<?= url("/es/politica-privacidad") ?>#finalidad" title="Política de privacidad de Bitácora">política de privacidad</a>.
+                                </p>
+
                                 <label for="respuestaajax">Resuelve esta operación *</label>
                                 <div class="horizontal">
                                     <span id="num1ajax"></span>

@@ -1,7 +1,8 @@
 // Formulario de reserva
 // - Validación con mensajes en el idioma de la vista.
-// - No deja elegir días pasados ni días cerrados, y desactiva las horas fuera
-//   del horario (última mesa una hora antes del cierre) o que ya han pasado hoy.
+// - No deja elegir días antes de la antelación mínima (data-antelacion, en días;
+//   1 = desde mañana) ni días cerrados, y desactiva las horas fuera del horario
+//   (última mesa una hora antes del cierre) o que ya han pasado hoy.
 // - Envía con fetch al action (POST /app/reserva) y muestra la respuesta JSON
 //   { mensaje, fallo, param3 }. Si el envío falla, ofrece el teléfono.
 // Los tramos de apertura llegan en data-tramos desde App/includes/datos/bitacora.php.
@@ -15,7 +16,10 @@ const TEXTOS = {
         patternMismatch: "Escribe un teléfono válido (solo números).",
         tooShort: "Es demasiado corto.",
         diaCerrado: "Ese día cerramos. Elige otro, por favor.",
-        diaPasado: "Elige un día a partir de hoy.",
+        diaPasado: (dias) =>
+            dias > 0
+                ? `Las reservas desde la web se hacen con al menos ${dias === 1 ? "un día" : `${dias} días`} de antelación. Para antes, llámanos.`
+                : "Elige un día a partir de hoy.",
         elegirHora: "Elige una hora.",
         enviando: "Enviando…",
         fallo: (tel, href) => `No hemos podido enviar la reserva. Llámanos al <a href="${href}">${tel}</a>.`,
@@ -26,7 +30,10 @@ const TEXTOS = {
         patternMismatch: "Idatzi baliozko telefono bat (zenbakiak bakarrik).",
         tooShort: "Laburregia da.",
         diaCerrado: "Egun horretan itxita gaude. Aukeratu beste bat, mesedez.",
-        diaPasado: "Aukeratu gaurtik aurrerako egun bat.",
+        diaPasado: (dias) =>
+            dias > 0
+                ? `Webgunetik gutxienez ${dias === 1 ? "egun bateko" : `${dias} eguneko`} aurrerapenarekin erreserbatu behar da. Lehenago bada, deitu iezaguzu.`
+                : "Aukeratu gaurtik aurrerako egun bat.",
         elegirHora: "Aukeratu ordu bat.",
         enviando: "Bidaltzen…",
         fallo: (tel, href) => `Ezin izan dugu erreserba bidali. Deitu <a href="${href}">${tel}</a> zenbakira.`,
@@ -46,6 +53,7 @@ export function artReserva01(root = document) {
         form.dataset.artReserva01Ready = "true";
 
         const tramos = leerTramos(form);
+        const antelacion = Math.max(0, Number.parseInt(form.dataset.antelacion ?? "0", 10) || 0);
         const campoDia = form.querySelector('input[name="dia"]');
         const radios = [...form.querySelectorAll('input[name="hora"]')];
         const errorHora = form.querySelector("[data-error-hora]");
@@ -85,11 +93,13 @@ export function artReserva01(root = document) {
         }
 
         if (campoDia) {
-            campoDia.min = aISO(new Date());
+            const primerDia = new Date();
+            primerDia.setDate(primerDia.getDate() + antelacion);
+            campoDia.min = aISO(primerDia);
             campoDia.addEventListener("change", () => {
                 const fecha = campoDia.value ? new Date(`${campoDia.value}T00:00`) : null;
                 if (fecha && campoDia.value < campoDia.min) {
-                    campoDia.setCustomValidity(t.diaPasado);
+                    campoDia.setCustomValidity(t.diaPasado(antelacion));
                 } else if (fecha && (tramos[fecha.getDay()] ?? []).length === 0) {
                     campoDia.setCustomValidity(t.diaCerrado);
                 } else {

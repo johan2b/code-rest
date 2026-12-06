@@ -29,3 +29,8 @@ dist-ssr
 .env
 dist
 
+
+# Menú guardado desde /admin/menu e intentos de acceso: datos del servidor, no del repo.
+App/storage/*
+!App/storage/.gitkeep
+!App/storage/.htaccess

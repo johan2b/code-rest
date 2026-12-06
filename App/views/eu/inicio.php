@@ -113,8 +113,8 @@ $cuaderno = historia_avance($historia, $hoy);
                         <?php foreach ($menuHoy["grupos"] as $grupo): ?>
                             <p class="rotulo moduloHoja01__grupoTitulo"><?= e($grupo["eu"]) ?></p>
                             <ul class="moduloHoja01__platos moduloHoja01__platos--enLinea" role="list">
-                                <?php foreach ($grupo["platos"] as [, $plato]): ?>
-                                    <li><?= e($plato) ?></li>
+                                <?php foreach ($grupo["platos"] as $plato): ?>
+                                    <li lang="es"><?= e($plato) ?></li>
                                 <?php endforeach; ?>
                             </ul>
                         <?php endforeach; ?>

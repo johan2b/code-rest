@@ -1,10 +1,12 @@
 <?php
 
 // Controlador POST /app/reserva (formulario artReserva01).
-// Valida la solicitud de mesa y la envía por correo a Bitácora con PHPMailer,
-// reutilizando la plantilla de artForm02. Devuelve JSON { mensaje, fallo, param3 }.
-// Con MAIL_ENABLED=false responde fallo "envio" y el formulario ofrece el teléfono:
-// no se finge una reserva recibida.
+// Valida la solicitud de mesa, la guarda en App/storage/reservas.json (se ve en
+// /admin/reservas) y avisa por correo a Bitácora con PHPMailer, reutilizando la
+// plantilla de artForm02. Devuelve JSON { mensaje, fallo, param3 }.
+// La reserva cuenta como recibida si se guarda o si sale el correo. Si fallan las
+// dos cosas responde fallo "envio" y el formulario ofrece el teléfono: no se finge
+// una reserva recibida.
 
 $basePath = dirname(__DIR__, 2);
 require_once $basePath . "/vendor/autoload.php";
@@ -17,6 +19,7 @@ $dotenv->safeLoad();
 require_once $basePath . "/App/config/helpers.php";
 
 $bitacora = require $basePath . "/App/includes/datos/bitacora.php";
+require_once $basePath . "/App/includes/reservas.php";
 
 // 1. Recoger los datos enviados.
 $personas = (int) ($_POST["personas"] ?? 0);
@@ -31,7 +34,10 @@ $fecha = date("Y-m-d H:i:s");
 $copys = [
     "es" => [
         "personas" => "Elige entre 1 y %d personas. Para grupos más grandes, llámanos.",
-        "dia" => "Elige un día válido a partir de hoy.",
+        "dia" => "Elige un día válido.",
+        "antelacion" => "Las reservas desde la web se hacen con al menos %s de antelación. Para antes, llámanos.",
+        "antelacion_1" => "un día",
+        "antelacion_n" => "%d días",
         "dia_cerrado" => "Ese día cerramos. Elige otro, por favor.",
         "hora" => "Elige una de las horas disponibles para ese día.",
         "nombre" => "Escribe tu nombre (entre 2 y 40 caracteres).",
@@ -61,7 +67,10 @@ $copys = [
     ],
     "eu" => [
         "personas" => "Aukeratu 1 eta %d pertsona artean. Talde handiagoetarako, deitu iezaguzu.",
-        "dia" => "Aukeratu gaurtik aurrerako egun baliodun bat.",
+        "dia" => "Aukeratu egun baliodun bat.",
+        "antelacion" => "Webgunetik gutxienez %s aurrerapenarekin erreserbatu behar da. Lehenago bada, deitu iezaguzu.",
+        "antelacion_1" => "egun bateko",
+        "antelacion_n" => "%d eguneko",
         "dia_cerrado" => "Egun horretan itxita gaude. Aukeratu beste bat, mesedez.",
         "hora" => "Aukeratu egun horretarako ordu erabilgarrietako bat.",
         "nombre" => "Idatzi zure izena (2 eta 40 karaktere artean).",
@@ -97,11 +106,19 @@ if ($personas < 1 || $personas > $bitacora["personas_max"]) {
     enviarRespuestaAsincrona(sprintf($copy["personas"], $bitacora["personas_max"]), true, "personas");
 }
 
-$fechaReserva = DateTimeImmutable::createFromFormat("!Y-m-d", $dia);
-$hoy = new DateTimeImmutable("today");
+// Fechas en la zona de Donostia, no en la del servidor.
+$fechaReserva = DateTimeImmutable::createFromFormat("!Y-m-d", $dia, bitacora_zona());
+$hoy = bitacora_hoy();
+$antelacion = max(0, (int) ($bitacora["antelacion_dias"] ?? 0));
 
-if ($fechaReserva === false || $fechaReserva->format("Y-m-d") !== $dia || $fechaReserva < $hoy) {
+if ($fechaReserva === false || $fechaReserva->format("Y-m-d") !== $dia) {
     enviarRespuestaAsincrona($copy["dia"], true, "dia");
+}
+
+// Antelación mínima (1 = desde mañana): para antes, el cliente tiene que llamar.
+if ($fechaReserva < $hoy->modify("+{$antelacion} days")) {
+    $plazo = $antelacion === 1 ? $copy["antelacion_1"] : sprintf($copy["antelacion_n"], $antelacion);
+    enviarRespuestaAsincrona(sprintf($copy["antelacion"], $plazo), true, "dia");
 }
 
 $tramosDia = $bitacora["tramos"][(int) $fechaReserva->format("w")] ?? [];
@@ -129,7 +146,8 @@ if ($horaValida) {
     }
 
     if ($horaValida && $fechaReserva == $hoy) {
-        $ahora = (int) date("G") * 60 + (int) date("i");
+        $momento = new DateTimeImmutable("now", bitacora_zona());
+        $ahora = (int) $momento->format("G") * 60 + (int) $momento->format("i");
         $horaValida = $minutosHora > $ahora + 30;
     }
 }
@@ -146,11 +164,30 @@ if (!preg_match('/^[0-9 +]{9,15}$/', $telefono)) {
     enviarRespuestaAsincrona($copy["telefono"], true, "telefono");
 }
 
-// 3. Preparar el correo con la plantilla de artForm02.
+// 3. Guardar la reserva para el panel /admin/reservas.
+$guardada = reserva_anadir([
+    "dia" => $dia,
+    "hora" => $hora,
+    "personas" => $personas,
+    "nombre" => $nombre,
+    "telefono" => $telefono,
+    "lang" => $lang,
+]);
+
+if (!$guardada) {
+    error_log("reserva: no se ha podido guardar en App/storage/reservas.json.");
+}
+
+// 4. Preparar el correo con la plantilla de artForm02.
 $html = file_get_contents($basePath . "/App/app/templates/artForm02.html");
 
 if (!is_string($html)) {
     error_log("reserva: no se ha podido leer la plantilla de correo.");
+
+    if ($guardada) {
+        enviarRespuestaAsincrona(sprintf($copy["ok"], $nombre), false, $nombre);
+    }
+
     enviarRespuestaAsincrona($copy["correo"], true, "envio");
 }
 
@@ -204,8 +241,11 @@ $nombreResponderA = null;
 include $basePath . "/App/app/envioPhpMailer.php";
 
 if (!$envioCorreoOk) {
-    error_log("reserva: no se ha enviado la solicitud. " . ($envioCorreoError ?? "Sin detalle."));
-    enviarRespuestaAsincrona($copy["correo"], true, "envio");
+    error_log("reserva: no se ha enviado el aviso por correo. " . ($envioCorreoError ?? "Sin detalle."));
+
+    if (!$guardada) {
+        enviarRespuestaAsincrona($copy["correo"], true, "envio");
+    }
 }
 
 enviarRespuestaAsincrona(sprintf($copy["ok"], $nombre), false, $nombre);

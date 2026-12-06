@@ -49,8 +49,8 @@ $menuTextos = [
                 <div class="sect06__grupo">
                     <h3 class="rotulo sect06__grupoTitulo"><?= e($grupo[$lang]) ?></h3>
                     <ul class="sect06__platos" role="list">
-                        <?php foreach ($grupo["platos"] as [$platoEs, $platoEu]): ?>
-                            <li><?= e($lang === "eu" ? $platoEu : $platoEs) ?></li>
+                        <?php foreach ($grupo["platos"] as $plato): ?>
+                            <li<?= $lang === "eu" ? ' lang="es"' : "" ?>><?= e($plato) ?></li>
                         <?php endforeach; ?>
                     </ul>
                 </div>

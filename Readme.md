@@ -11,8 +11,9 @@ el stack; aquí solo lo propio de Bitácora.
 | `menu-del-dia.php` | `/es/menu-del-dia` | `/eu/eguneko-menua` | header04, sect08 (moduloHoja01 con el menú del día o el de fin de semana), moduloAviso01 |
 | `historia.php` | `/es/historia-y-eventos` | `/eu/historia-eta-ekitaldiak` | header04, moduloPizarra01, artLineaTiempo02 (GSAP) |
 | `contacto.php` | `/es/contacto` | `/eu/harremanetarako` | header04, artReserva01 en moduloPizarra01, moduloMareas01, artForm02--papel |
-| `aviso-legal.php` | `/es/aviso-legal` | `/eu/lege-oharra` | header04 (noindex; texto legal pendiente) |
-| `politica-privacidad.php` | `/es/politica-privacidad` | `/eu/pribatutasun-politika` | header04 (noindex; texto legal pendiente) |
+| `aviso-legal.php` | `/es/aviso-legal` | `/eu/lege-oharra` | header04 (noindex; datos del titular pendientes) |
+| `politica-privacidad.php` | `/es/politica-privacidad` | `/eu/pribatutasun-politika` | header04 (noindex; datos del responsable pendientes) |
+| `cookies.php` | `/es/cookies` | `/eu/cookieak` | header04, tabla de cookies y botón que reabre CookieLad (noindex) |
 
 Todas las vistas usan `nav02` y `footer02` (includes `App/includes/{es,eu}/`). Los recursos
 originales `nav01`, `footer01`, `sect06` y `artLineaTiempo01` siguen en el showroom sin cambios.
@@ -27,18 +28,42 @@ Fechas compartidas (hoy en Donostia, fechas es/eu, avance de la historia): `App/
 
 | Qué | Dónde |
 | --- | --- |
-| Teléfono, dirección, horario, horas de reserva | `App/includes/datos/bitacora.php` |
+| Teléfono, dirección, horario, horas y antelación de reserva | `App/includes/datos/bitacora.php` |
 | Platos y precios de la carta | `App/includes/datos/carta.php` (qué secciones van en cada página del libro: `PLIEGOS` en `_artCarta01.js`) |
 | Alérgenos | `App/includes/datos/alergenos.php` |
-| Menú del día / fin de semana | `App/includes/datos/menu-del-dia.php` |
+| Menú del día / fin de semana | [Panel `/admin`](#panel-de-administración-reservas-y-menú-del-día) → Menú del día (platos de ejemplo iniciales: `App/includes/datos/menu-del-dia-inicial.php`) |
 | Momentos de la historia y eventos | `App/includes/datos/historia.php` (los `"pendiente" => true` muestran «Por completar») |
 | Colores, fuentes, botones | `src/assets/scss/resources/_config.scss` |
 
 El HTML de los recursos que se alimentan de esos datos está en `App/includes/modulos/`.
 Formularios: «Escríbenos» usa `artForm02` (POST `/app/artForm02`); la reserva usa
 `artReserva01` (POST `/app/reserva`, `App/app/reserva.php`), que valida día, hora y
-personas y avisa por correo a `EMAIL_ADMIN`. Si el correo falla o está desactivado,
-el formulario muestra el teléfono: no se finge una reserva recibida.
+personas (desde la web solo se reserva con `antelacion_dias` de antelación, 1 = desde
+mañana, configurable en `bitacora.php`; para el mismo día hay que llamar), guarda la solicitud en `App/storage/reservas.json` (se ve en `/admin/reservas`)
+y avisa por correo a `EMAIL_ADMIN`. Basta con que funcione una de las dos cosas para dar
+la reserva por recibida; si fallan ambas, el formulario muestra el teléfono: no se finge
+una reserva recibida.
+
+### Panel de administración: reservas y menú del día
+
+**Para el personal del restaurante.** Entrar en `https://<dominio>/admin` (también desde el móvil) con la contraseña del panel. La portada resume el día (mesas y personas de hoy, reservas sin confirmar, qué menú se ve hoy y cuándo se guardó) y lleva a cada sección; las pestañas de arriba cambian entre **Inicio**, **Reservas** y **Menú del día**.
+
+**Reservas.** Cada solicitud del formulario de la web aparece agrupada por día y ordenada por hora, con el número de mesas, de personas y las que faltan por confirmar. Pulsar el teléfono para llamar al cliente y después **Confirmar** o **Cancelar** (una cancelada se puede **Recuperar**). «Pasadas» muestra las de días anteriores. Las reservas se borran solas 30 días después de su fecha, como indica la política de privacidad.
+
+**Menú del día:**
+
+1. Escribir cada plato en castellano. La versión en euskera de la web muestra los mismos nombres (los títulos de los grupos sí se traducen). «Añadir plato» crea una fila nueva; «Quitar» la borra.
+2. Rellenar el precio si se quiere mostrar (`15` o `15,50`); vacío, no aparece.
+3. Pulsar **Guardar menú**. Los cambios se ven en la web al momento, en los dos idiomas.
+
+Hay dos menús: el de martes a viernes (con bebidas) y el de sábado y domingo. La web elige cuál mostrar según el día y cambia la fecha sola; los lunes enseña el del martes. Si falta algo (un grupo vacío, un precio no numérico), el panel avisa y **no guarda nada**, así que la web nunca se queda rota.
+
+**Para quien mantiene la web.**
+
+- Activar: `npm run admin:password` pide la contraseña y imprime la línea `ADMIN_PASSWORD_HASH='…'` para el `.env` del servidor (comillas simples: el hash contiene `$`). Sin esa variable el panel muestra «Panel desactivado».
+- Las reservas se guardan en `App/storage/reservas.json` (con bloqueo de archivo para que dos solicitudes simultáneas no se pisen; limpieza automática según `RESERVAS_CONSERVAR_DIAS` en `App/includes/reservas.php`). Los platos se guardan en `App/storage/menu-del-dia.json`. Si no existe, se usan los de `menu-del-dia-inicial.php`. El usuario de PHP necesita **permiso de escritura en `App/storage/`** (no 777). Ese archivo no está en Git ni en `dist/`: **no borrar ni sobrescribir `App/storage/` al publicar**, o se perderán las reservas y el menú del día.
+- Seguridad: sesión con cookie `bitacora_admin` (HttpOnly, SameSite=Strict, Secure en HTTPS, caduca tras 2 h sin uso), token CSRF en los formularios y bloqueo de 15 minutos tras 5 contraseñas erróneas desde la misma IP (`App/storage/admin-fallos.json`). La ruta lleva `noindex` y no aparece en ningún enlace. Usar siempre HTTPS en producción.
+- Código: vistas `App/views/admin.php` (portada) y `App/views/admin-{reservas,menu}.php` (cabecera y acceso comunes en `App/includes/admin-{cabecera,acceso}.php`), controladores `App/app/admin-{entrar,reserva,menu,salir}.php`, lógica en `App/includes/{admin,reservas,menu}.php`, entrada Vite `admin`.
 
 ---
 
@@ -319,7 +344,7 @@ Ejemplo de hosting cuyo directorio público se llama `www`:
 | Origen local | Destino | Observación |
 | --- | --- | --- |
 | Contenido completo de `dist/` | Carpeta pública del dominio | Incluir ocultos `.htaccess` y `.vite/manifest.json`; no crear un `www/dist/` accidental |
-| `App/` | Padre inmediato de la carpeta pública | Vistas, includes, configuración y controladores PHP |
+| `App/` | Padre inmediato de la carpeta pública | Vistas, includes, configuración y controladores PHP. `App/storage/` debe ser escribible por PHP y conservarse entre publicaciones (reservas y menú) |
 | `vendor/` | Mismo padre privado | Generarlo en servidor o en un entorno compatible con él |
 | `.env` de producción | Mismo padre privado | Crear/configurar en el servidor; no sustituirlo por el local |
 | `composer.json` y `composer.lock` | Carpeta privada si se instala en remoto | Permiten instalar exactamente las dependencias bloqueadas |
@@ -397,6 +422,8 @@ La base conserva `robots.txt` con `Disallow: /` y un sitemap con `example.com`. 
 | Inicio carga pero las rutas internas fallan | Document root y reescritura Apache/Nginx; no es una SPA con fallback a `index.html` |
 | Cambiar idioma lleva a otra página | Mismo orden semántico de rutas en es y eu |
 | Funciona en Windows y falla en Linux | Mayúsculas de carpetas, imports y archivos |
+| El panel no guarda el menú o las reservas no aparecen | Permiso de escritura de PHP en `App/storage/`; el error queda en el registro PHP |
+| «Panel desactivado» | Falta `ADMIN_PASSWORD_HASH` en el `.env` del servidor (`npm run admin:password`) |
 | Formulario devuelve fallo al enviar | Revisar `MAIL_ENABLED`, SMTP, remitente/destinatarios y registro PHP; no imprimir errores en la respuesta JSON |
 | Cambiar el DOM del recurso no actualiza su JS en producción | Recompilar y publicar juntos PHP, bundles y manifest |
 

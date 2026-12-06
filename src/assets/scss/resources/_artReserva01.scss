@@ -23,6 +23,17 @@ $errorClaro: #ffb4a8; // error legible sobre azul noche
         color: c.$pizarraTexto;
         font-size: 15px;
         line-height: 22px;
+
+        a {
+            color: inherit;
+            text-decoration: underline;
+        }
+    }
+
+    // Información básica de protección de datos (primera capa del RGPD).
+    &__privacidad {
+        font-size: 13px;
+        line-height: 19px;
     }
 
     &__form {

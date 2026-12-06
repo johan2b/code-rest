@@ -39,4 +39,8 @@ return [
     // última mesa de la cena (hoy 21:30).
     "horas_reserva" => ["13:00", "13:30", "14:00", "14:30", "15:00", "20:30", "21:00", "21:30"],
     "personas_max" => 8,
+
+    // Días de antelación mínima para reservar desde la web (1 = desde mañana; para
+    // el mismo día hay que llamar). Lo aplican el formulario y App/app/reserva.php.
+    "antelacion_dias" => 1,
 ];

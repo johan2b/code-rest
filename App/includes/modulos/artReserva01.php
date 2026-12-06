@@ -5,6 +5,9 @@
 // Se presenta dentro de una pizarra (moduloPizarra01): campos sobre papel claro
 // y botón cuerda. La validación y el envío no cambian (_artReserva01.js).
 $bitacora = require app_path("includes/datos/bitacora.php");
+require_once app_path("includes/fechas.php");
+// Primer día que se puede reservar desde la web (el JS lo recalcula con la hora del navegador).
+$reservaPrimerDia = bitacora_hoy()->modify("+" . (int) $bitacora["antelacion_dias"] . " days")->format("Y-m-d");
 $reservaTextos = [
     "es" => [
         "titulo" => "Reservar mesa",
@@ -20,6 +23,9 @@ $reservaTextos = [
         "enviar" => "Pedir mesa",
         "nota" => "Te llamaremos para confirmar la reserva.",
         "hoy" => "Para hoy mismo, mejor llámanos al",
+        "privacidad" => "Responsable: Bitácora. Usamos tu nombre y teléfono solo para gestionar la reserva. Más información en la",
+        "privacidad_enlace" => "política de privacidad",
+        "privacidad_url" => "/es/politica-privacidad",
     ],
     "eu" => [
         "titulo" => "Erreserbatu mahaia",
@@ -35,6 +41,9 @@ $reservaTextos = [
         "enviar" => "Eskatu mahaia",
         "nota" => "Deituko dizugu erreserba berresteko.",
         "hoy" => "Gaur bertarako, hobe deitu iezaguzu zenbaki honetara:",
+        "privacidad" => "Arduraduna: Bitácora. Zure izena eta telefonoa erreserba kudeatzeko baino ez ditugu erabiltzen. Informazio gehiago:",
+        "privacidad_enlace" => "pribatutasun-politika",
+        "privacidad_url" => "/eu/pribatutasun-politika",
     ],
 ][$lang];
 ?>
@@ -48,6 +57,7 @@ $reservaTextos = [
         novalidate
         data-art-reserva01
         data-tramos="<?= e(json_encode($bitacora["tramos"])) ?>"
+        data-antelacion="<?= (int) $bitacora["antelacion_dias"] ?>"
         data-telefono="<?= e($bitacora["telefono"]) ?>"
         data-telefono-href="<?= e($bitacora["telefono_href"]) ?>"
     >
@@ -67,6 +77,7 @@ $reservaTextos = [
                 id="reserva-dia-<?= e($lang) ?>"
                 name="dia"
                 type="date"
+                min="<?= e($reservaPrimerDia) ?>"
                 required
                 aria-describedby="reserva-dia-error-<?= e($lang) ?>"
             />
@@ -119,6 +130,10 @@ $reservaTextos = [
                 <?= e($reservaTextos["nota"]) ?>
                 <?= e($reservaTextos["hoy"]) ?>
                 <a href="<?= e($bitacora["telefono_href"]) ?>"><?= e($bitacora["telefono"]) ?></a>.
+            </p>
+            <p class="artReserva01__nota artReserva01__privacidad">
+                <?= e($reservaTextos["privacidad"]) ?>
+                <a href="<?= url($reservaTextos["privacidad_url"]) ?>#finalidad" title="<?= e($reservaTextos["privacidad_enlace"]) ?>"><?= e($reservaTextos["privacidad_enlace"]) ?></a>.
             </p>
         </div>
         <p class="moduloAviso01" role="status" tabindex="-1" hidden></p>

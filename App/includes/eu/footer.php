@@ -57,7 +57,7 @@
 
     <div class="footer02__legal">
         <ul class="footer02__legalLista">
-            <li><a class="footer02__legalLink" href="<?= url("/eu/pribatutasun-politika") ?>#cookies" title="Webgune honek erabiltzen dituen cookieak eta nola kudeatu">Cookieen kudeaketa</a></li>
+            <li><a class="footer02__legalLink" href="<?= url("/eu/cookieak") ?>" title="Webgune honek erabiltzen dituen cookieak eta nola kudeatu">Cookieen kudeaketa</a></li>
             <li><a class="footer02__legalLink" href="<?= url("/eu/lege-oharra") ?>" title="Bitácorako lege-oharra">Lege-oharra</a></li>
             <li><a class="footer02__legalLink" href="<?= url("/eu/pribatutasun-politika") ?>" title="Bitácorako pribatutasun-politika">Pribatutasun-politika</a></li>
         </ul>

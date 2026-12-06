@@ -22,8 +22,9 @@ barrios, provincias ni otros municipios.
 
 | URL es / eu | Finalidad | Notas |
 | --- | --- | --- |
-| `/es/aviso-legal` · `/eu/lege-oharra` | Información legal del titular | Estructura con H2; texto pendiente del cliente |
-| `/es/politica-privacidad` · `/eu/pribatutasun-politika` | Tratamiento de datos y cookies (`#cookies`) | Estructura con H2; texto pendiente. «Gestión de cookies» del pie enlaza a `#cookies` |
+| `/es/aviso-legal` · `/eu/lege-oharra` | Información legal del titular (LSSI-CE) | Texto redactado; datos del titular marcados como pendientes |
+| `/es/politica-privacidad` · `/eu/pribatutasun-politika` | Tratamiento de datos (RGPD y LOPDGDD) | Texto redactado; datos del responsable marcados como pendientes. Enlaza a la política de cookies |
+| `/es/cookies` · `/eu/cookieak` | Cookies usadas y gestión del consentimiento | «Gestión de cookies» del pie enlaza aquí |
 | `/es/404` · `/eu/404`, `/showroom` | Técnicas | No se evalúan como copy de publicación |
 
 ## Comprobación de metadatos (HTML servido)
@@ -37,7 +38,8 @@ barrios, provincias ni otros municipios.
 | `/es/historia-y-eventos` · `/eu/historia-eta-ekitaldiak` | 55 · 55 | 150 · 146 | Cada mesa tiene una historia. · Mahai bakoitzak bere historia du. |
 | `/es/contacto` · `/eu/harremanetarako` | 56 · 60 | 150 · 159 | Ven a vernos. · Etorri gu ikustera. |
 | `/es/aviso-legal` · `/eu/lege-oharra` | 54 · 54 | 151 · 143 | Aviso legal · Lege-oharra |
-| `/es/politica-privacidad` · `/eu/pribatutasun-politika` | 59 · 52 | 158 · 143 | Política de privacidad · Pribatutasun-politika |
+| `/es/politica-privacidad` · `/eu/pribatutasun-politika` | 59 · 52 | 158 · 157 | Política de privacidad · Pribatutasun-politika |
+| `/es/cookies` · `/eu/cookieak` | 56 · 46 | 149 · 154 | Política de cookies · Cookie-politika |
 
 Excepción justificada: el title de `/eu` («Bitácora · Pintxo jatetxea eta taberna Donostian»,
 48 caracteres) ya contiene marca, producto y localidad; alargarlo hasta 50 obligaría a

@@ -138,6 +138,11 @@ $lang = "eu";
                                     <input type="checkbox" name="terminos" id="terminosAjax" required />
                                 </div>
 
+                                <p class="contacto-privacidad">
+                                    Arduraduna: Bitácora. Zure datuak zure kontsultari erantzuteko baino ez ditugu erabiltzen, eta ez dizkiegu hirugarrenei lagatzen. Datuak eskuratu, zuzendu edo ezabatu ditzakezu.
+                                    Informazio gehiago <a href="<?= url("/eu/pribatutasun-politika") ?>#finalidad" title="Bitácorako pribatutasun-politika">pribatutasun-politikan</a>.
+                                </p>
+
                                 <label for="respuestaajax">Ebatzi eragiketa hau *</label>
                                 <div class="horizontal">
                                     <span id="num1ajax"></span>

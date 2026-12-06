@@ -31,6 +31,118 @@
         color: c.$tintaPapel;
     }
 
+    article {
+        padding-top: 24px;
+    }
+
+    ul {
+        margin-top: 12px;
+        padding-left: 1.25rem;
+        color: c.$tintaPapel;
+        list-style: disc;
+
+        li + li {
+            margin-top: 8px;
+        }
+    }
+
+    a {
+        color: c.$noche;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    &__intro {
+        font-size: 1.1em;
+    }
+
+    // Ficha de datos del titular: etiqueta y valor en dos columnas desde tablet.
+    &__datos {
+        margin-top: 16px;
+        display: grid;
+        gap: 4px 24px;
+        color: c.$tintaPapel;
+
+        dt {
+            font-weight: 600;
+            color: c.$noche;
+        }
+
+        dd {
+            margin: 0 0 10px;
+        }
+
+        @media only screen and (min-width: c.$tablet) {
+            grid-template-columns: max-content 1fr;
+
+            dd {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    // Dato legal que debe confirmar el cliente antes de publicar.
+    &__falta {
+        padding: 0 4px;
+        background-color: c.$papelClaro;
+        outline: 1.5px dashed c.$cuerdaSombra;
+        color: c.$cuerdaTexto;
+        font-style: italic;
+    }
+
+    h3 {
+        color: c.$noche;
+        font-size: 22px;
+        line-height: 28px;
+    }
+
+    code {
+        font-size: 0.9em;
+        overflow-wrap: anywhere;
+    }
+
+    // La tabla de cookies se desplaza en horizontal en móvil sin ensanchar la página.
+    &__tabla {
+        margin-top: 16px;
+        overflow-x: auto;
+
+        table {
+            width: 100%;
+            min-width: 520px;
+            border-collapse: collapse;
+            color: c.$tintaPapel;
+        }
+
+        caption {
+            padding-bottom: 8px;
+            text-align: left;
+            font-weight: 600;
+            color: c.$noche;
+        }
+
+        th,
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid c.$cuerdaSombra;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        thead th {
+            background-color: c.$papelClaro;
+            color: c.$noche;
+        }
+
+        tbody th {
+            font-weight: 400;
+            white-space: nowrap;
+        }
+    }
+
+    &__accion {
+        margin-top: 16px;
+    }
+
     &__pendiente {
         padding: 12px 16px;
         border: 1.5px dashed c.$cuerdaSombra;
