@@ -59,7 +59,7 @@ function ruta_interna($ruta, string $fallback = "/showroom"): string
 {
     $path = parse_url((string) $ruta, PHP_URL_PATH);
 
-    if (!is_string($path) || $path === "" || $path[0] !== "/" || str_starts_with($path, "//")) {
+    if (!is_string($path) || $path === "" || $path[0] !== "/" || strpos($path, "//") === 0) {
         return $fallback;
     }
 
@@ -84,7 +84,7 @@ function app_request_path(?string $requestUri): string
     $path = is_string($path) && $path !== "" ? "/" . ltrim($path, "/") : "/";
     $basePath = app_base_path();
 
-    if ($basePath !== "" && ($path === $basePath || str_starts_with($path, $basePath . "/"))) {
+    if ($basePath !== "" && ($path === $basePath || strpos($path, $basePath . "/") === 0)) {
         $path = substr($path, strlen($basePath));
     }
 

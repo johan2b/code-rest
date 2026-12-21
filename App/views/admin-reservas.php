@@ -38,12 +38,10 @@ function admin_reservas_titulo_dia(string $dia, DateTimeImmutable $hoy): string
     $texto = ucfirst(bitacora_dias("es")[(int) $fecha->format("w")]) . " " . bitacora_fecha_corta($fecha, "es", $fecha->format("Y") !== $hoy->format("Y"));
     $diferencia = (int) $hoy->diff($fecha)->format("%r%a");
 
-    return match ($diferencia) {
-        0 => "Hoy · " . $texto,
-        1 => "Mañana · " . $texto,
-        -1 => "Ayer · " . $texto,
-        default => $texto,
-    };
+    // Array en lugar de match: el servidor de pruebas usa PHP 7.4.
+    $prefijos = [0 => "Hoy · ", 1 => "Mañana · ", -1 => "Ayer · "];
+
+    return ($prefijos[$diferencia] ?? "") . $texto;
 }
 ?>
 <!doctype html>

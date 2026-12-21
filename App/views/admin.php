@@ -33,11 +33,14 @@ if ($autenticado) {
     }
 
     // Menú: el que se ve hoy en la web (lunes cerrado: se anuncia el del martes).
-    $menuHoy = match (true) {
-        $diaSemana === 1 => "Hoy cerramos: la web anuncia el menú del martes.",
-        $diaSemana === 0 || $diaSemana === 6 => "Hoy se muestra el menú de fin de semana.",
-        default => "Hoy se muestra el menú del día (martes a viernes).",
-    };
+    // if/else en lugar de match: el servidor de pruebas usa PHP 7.4.
+    if ($diaSemana === 1) {
+        $menuHoy = "Hoy cerramos: la web anuncia el menú del martes.";
+    } elseif ($diaSemana === 0 || $diaSemana === 6) {
+        $menuHoy = "Hoy se muestra el menú de fin de semana.";
+    } else {
+        $menuHoy = "Hoy se muestra el menú del día (martes a viernes).";
+    }
     $menuGuardado = menu_leer();
     $menuActualizado = isset($menuGuardado["actualizado"])
         ? (new DateTimeImmutable($menuGuardado["actualizado"]))->setTimezone(bitacora_zona())
