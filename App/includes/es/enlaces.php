@@ -3,10 +3,10 @@
 // Cada href coincide con una ruta definida en App/config/config.php.
 // El enlace de la página actual recibe is-active y aria-current="page".
 $enlaces = [
-    ["/es", "Inicio", "Bitácora, restaurante y bar en Donostia"],
-    ["/es/carta", "Carta", "Carta de Bitácora: pintxos, raciones, pescados y carnes"],
+    ["/es", "Inicio", "[Nombre], bar en Donostia"],
+    ["/es/carta", "Carta", "Carta de [Nombre]: pintxos, raciones, pescados y carnes"],
     ["/es/menu-del-dia", "Menú del día", "Menú del día y menú de fin de semana"],
-    ["/es/historia-y-eventos", "Historia y eventos", "Historia de Bitácora y próximos eventos"],
+    ["/es/historia-y-eventos", "Historia y eventos", "Historia de [Nombre] y próximos eventos"],
     ["/es/contacto", "Contacto", "Dirección, horario y reservas"],
 ];
 ?>

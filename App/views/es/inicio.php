@@ -34,20 +34,20 @@ $cuaderno = historia_avance($historia, $hoy);
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu")) ?>" />
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es")) ?>" />
-        <title>Bitácora · Restaurante y bar de pintxos en Donostia</title>
+        <title>[Nombre] · Bar de pintxos en Donostia</title>
         <meta
             name="description"
-            content="Bitácora, restaurante y bar en Donostia: pintxos calientes, raciones, menú del día y una carta de cocina auténtica. Sin prisa y sin espera. Reserva tu mesa."
+            content="[Nombre], bar en Donostia: pintxos calientes, raciones, menú del día y una carta de cocina auténtica. Sin prisa y sin espera. Reserva tu mesa."
         />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />
-        <meta property="og:site_name" content="Bitácora" />
-        <meta property="og:title" content="Bitácora · Restaurante y bar de pintxos en Donostia" />
+        <meta property="og:site_name" content="[Nombre]" />
+        <meta property="og:title" content="[Nombre] · Bar de pintxos en Donostia" />
         <meta property="og:description" content="Pintxos calientes, raciones, menú del día y carta. Sin prisa. Sin espera." />
         <meta property="og:url" content="<?= e(app_url("/es")) ?>" />
-        <meta property="og:image" content="<?= e(app_url("assets/img/bitacora/portada-pintxos.jpg")) ?>" />
+        <meta property="og:image" content="<?= e(app_url("assets/img/bitacora/placeholder-camaron.png")) ?>" />
         <meta name="twitter:card" content="summary_large_image" />
         <?= vite_tags($route["resources"] ?? null) ?>
         <?php require app_path("includes/cookielad.php"); ?>
@@ -60,18 +60,16 @@ $cuaderno = historia_avance($historia, $hoy);
                 <div class="header04__content">
                     <p class="etiquetaCarta">43°19′ N · 1°59′ O · Donostia</p>
                     <h1 class="header04__title">Sin prisa.<br />Sin espera.</h1>
-                    <p class="entradilla header04__entradilla">Un bar de pintxos con rumbo fijo desde 2008.</p>
+                    <p class="entradilla header04__entradilla">Un bar de pintxos con rumbo fijo desde 2003.</p>
                 </div>
                 <figure class="header04__figura">
                     <img
                         class="header04__foto"
-                        src="<?= asset("assets/img/bitacora/portada-pintxos.jpg") ?>"
-                        srcset="<?= asset("assets/img/bitacora/portada-pintxos-640.jpg") ?> 640w, <?= asset("assets/img/bitacora/portada-pintxos.jpg") ?> 1000w"
-                        sizes="(min-width: 1024px) 460px, 100vw"
+                        src="<?= asset("assets/img/bitacora/placeholder-camaron.svg") ?>"
                         width="1000"
                         height="566"
-                        alt="Barra de Bitácora con pintxos variados expuestos"
-                        title="La barra de pintxos de Bitácora"
+                        alt="Ilustración provisional de un camarón"
+                        title="Imagen provisional"
                         fetchpriority="high"
                         decoding="async"
                     />
@@ -85,8 +83,8 @@ $cuaderno = historia_avance($historia, $hoy);
                     <figcaption class="header04__pie">La barra, recién servida.</figcaption>
                 </figure>
                 <div class="header04__acciones botonera">
-                    <a class="boton" href="<?= url("/es/contacto") ?>#reservar" title="Reservar mesa en Bitácora">Reservar mesa</a>
-                    <a class="boton boton--secundario" href="<?= url("/es/carta") ?>" title="Ver la carta de Bitácora">Ver la carta</a>
+                    <a class="boton" href="<?= url("/es/contacto") ?>#reservar" title="Reservar mesa en [Nombre]">Reservar mesa</a>
+                    <a class="boton boton--secundario" href="<?= url("/es/carta") ?>" title="Ver la carta de [Nombre]">Ver la carta</a>
                 </div>
             </div>
         </header>
@@ -99,7 +97,7 @@ $cuaderno = historia_avance($historia, $hoy);
                         <h2 class="inicio-menu__titulo" id="inicio-menu-es">Menú<br />del día</h2>
                         <p class="entradilla inicio-menu__entradilla">Primero, segundo y postre. Cambia cada día.</p>
                         <div class="botonera inicio-menu__acciones">
-                            <a class="boton" href="<?= url("/es/contacto") ?>#reservar" title="Reservar mesa en Bitácora">Reservar para hoy</a>
+                            <a class="boton" href="<?= url("/es/contacto") ?>#reservar" title="Reservar mesa en [Nombre]">Reservar para hoy</a>
                             <a class="boton boton--secundario" href="<?= url("/es/menu-del-dia") ?>" title="Menú del día y de fin de semana">Ver el menú de hoy</a>
                         </div>
                     </div>
@@ -157,7 +155,7 @@ $cuaderno = historia_avance($historia, $hoy);
             <section class="inicio-cuaderno" aria-labelledby="inicio-cuaderno-es">
                 <div class="inicio-cuaderno__cabeza">
                     <h2 class="inicio-cuaderno__titulo" id="inicio-cuaderno-es">Cuaderno de bitácora</h2>
-                    <a class="enlaceFlecha" href="<?= url("/es/historia-y-eventos") ?>" title="Historia de Bitácora y próximos eventos">
+                    <a class="enlaceFlecha" href="<?= url("/es/historia-y-eventos") ?>" title="Historia de [Nombre] y próximos eventos">
                         Historia y eventos completa
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                     </a>
@@ -188,7 +186,7 @@ $cuaderno = historia_avance($historia, $hoy);
                     <p class="moduloMareas01__estado inicio-mareas__estado" aria-live="polite"></p>
                     <p class="inicio-mareas__datos">
                         <?= e($bitacora["calle"]) ?> ·
-                        <a href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a Bitácora"><?= e($bitacora["telefono"]) ?></a>
+                        <a href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a [Nombre]"><?= e($bitacora["telefono"]) ?></a>
                     </p>
                 </div>
                 <?php require app_path("includes/modulos/moduloMareas01.php"); ?>

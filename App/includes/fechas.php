@@ -1,5 +1,5 @@
 <?php
-// Funciones de fecha y hora compartidas por las vistas y módulos de Bitácora.
+// Funciones de fecha y hora compartidas por las vistas y módulos de [Nombre].
 // Se cargan con require_once: inicio, menú, historia, contacto y showroom.
 // Todas usan la hora de Donostia, aunque el servidor esté en otra zona.
 

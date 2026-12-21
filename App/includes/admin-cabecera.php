@@ -4,7 +4,7 @@
 ?>
 <header class="adminMenu__cabecera">
     <div class="adminMenu__ancho">
-        <p class="adminMenu__marca">Bitácora · administración</p>
+        <p class="adminMenu__marca">[Nombre] · administración</p>
         <h1><?= e($adminTitulo ?? ADMIN_PAGINAS[$adminPagina]) ?></h1>
         <?php if ($autenticado): ?>
             <nav class="adminMenu__nav" aria-label="Secciones del panel">

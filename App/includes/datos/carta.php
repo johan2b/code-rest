@@ -1,5 +1,5 @@
 <?php
-// Carta de Bitácora: fuente única de platos y precios para /es/carta y /eu/karta.
+// Carta de [Nombre]: fuente única de platos y precios para /es/carta y /eu/karta.
 // Cada sección conserva el mismo id en los dos idiomas: lo usan los anclajes
 // (#pintxos) y el libro de escritorio (src/assets/js/resources/_artCarta01.js).
 // Cada plato: [nombre es, nombre eu, precio]. "numerada" muestra 1., 2., 3.…
@@ -31,11 +31,11 @@ return [
         "platos" => [
             ["Aceitunas", "Olibak", "2,50"],
             ["Ensaladilla rusa", "Errusiar entsalada", "8,50"],
-            ["Bravas Bitácora", "Bitácora patata brabak", "8,00"],
+            ["Bravas de la casa", "Etxeko patata brabak", "8,00"],
             ["Patatas fritas", "Patata frijituak", "5,00"],
             ["Patatas fritas con salsa de hongos", "Patata frijituak onddo-saltsarekin", "5,50"],
             ["Croqueta de jamón (5 unidades)", "Urdaiazpiko-kroketak (5 ale)", "13,90"],
-            ["Calamares Bitácora", "Bitácora kalamarrak", "10,00"],
+            ["Calamares de la casa", "Etxeko kalamarrak", "10,00"],
             ["Tiras de pollo crujiente con salsa de hongos", "Oilasko kurruskari zerrendak onddo-saltsarekin", "8,50"],
             [
                 "Chupa Chups: langostino en tempura con salsa de parmesano",
@@ -104,7 +104,7 @@ return [
             ],
             ["Templada de txipis y langostinos", "Txipiroi eta otarrainxka entsalada epela", "17,00"],
             ["Tomate y bonito", "Tomatea eta hegaluzea", "11,50"],
-            ["Mixta Bitácora", "Bitácora entsalada mistoa", "11,00"],
+            ["Mixta de la casa", "Etxeko entsalada mistoa", "11,00"],
             [
                 "Arroz, lechuga, jamón york, queso, maíz, cebolla y atún",
                 "Arroza, letxuga, york urdaiazpikoa, gazta, artoa, tipula eta atuna",
@@ -221,10 +221,10 @@ return [
         "es" => "Entre pan",
         "eu" => "Ogi artean",
         "platos" => [
-            ["Hamburguesa Big Bitácora", "Big Bitácora hanburgesa", "13,00"],
+            ["Hamburguesa grande de la casa", "Etxeko hanburgesa handia", "13,00"],
             [
-                "Bocadillo Bitácora: setas, bacon, pechuga de pollo a la plancha y huevo frito",
-                "Bitácora ogitartekoa: perretxikoak, hirugiharra, oilasko-bularra plantxan eta arrautza frijitua",
+                "Bocadillo de la casa: setas, bacon, pechuga de pollo a la plancha y huevo frito",
+                "Etxeko ogitartekoa: perretxikoak, hirugiharra, oilasko-bularra plantxan eta arrautza frijitua",
                 "10,00",
             ],
             [

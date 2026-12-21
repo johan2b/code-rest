@@ -425,7 +425,7 @@ $tamanoControl: 2.75rem;
     }
 }
 
-// Ampliación Bitácora: marca con imágenes (símbolo + letra) y botón de reserva.
+// Ampliación [Nombre]: marca con imágenes (símbolo + letra) y botón de reserva.
 // Se añade sin cambiar el comportamiento de nav01.
 .nav01 {
     &__brandSimbolo {
@@ -455,7 +455,7 @@ $tamanoControl: 2.75rem;
         }
     }
 
-    // Página actual: subrayado en escritorio, como en el diseño de Bitácora.
+    // Página actual: subrayado en escritorio, como en el diseño de [Nombre].
     .enlaces01__link[aria-current="page"] > span {
         text-decoration: underline;
         text-underline-offset: 4px;

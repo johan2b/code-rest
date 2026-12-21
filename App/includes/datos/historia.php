@@ -13,12 +13,12 @@ $pendienteEu = ["titulo" => "Ekitaldiaren izenburua", "texto" => "Zer gertatu ze
 
 return [
     [
-        "fecha" => "2008-10-08",
-        "es" => ["titulo" => "El punto de origen", "texto" => "Abrimos las puertas del Bitácora."],
-        "eu" => ["titulo" => "Abiapuntua", "texto" => "Bitácoraren ateak ireki genituen."],
+        "fecha" => "2003-10-08",
+        "es" => ["titulo" => "El punto de origen", "texto" => "Abrimos las puertas de [Nombre]."],
+        "eu" => ["titulo" => "Abiapuntua", "texto" => "[Nombre]-ren ateak ireki genituen."],
     ],
     [
-        "fecha" => "2009-10-08",
+        "fecha" => "2004-10-08",
         "es" => ["titulo" => "Primer cumpleaños", "texto" => "Celebramos nuestro primer año."],
         "eu" => ["titulo" => "Lehen urtebetetzea", "texto" => "Gure lehen urtea ospatu genuen."],
     ],
@@ -30,14 +30,14 @@ return [
     [
         "fecha" => "2026-10-08",
         "es" => [
-            "titulo" => "Cumpleaños 18",
+            "titulo" => "Cumpleaños 23",
             "texto" =>
-                "Con Radio Rebelde cantando en vivo y pintxos creados para la ocasión, celebramos el cumpleaños número 18 del restaurante.",
+                "Con Radio Rebelde cantando en vivo y pintxos creados para la ocasión, celebramos el cumpleaños número 23 del local.",
         ],
         "eu" => [
-            "titulo" => "18. urtebetetzea",
+            "titulo" => "23. urtebetetzea",
             "texto" =>
-                "Radio Rebelde zuzenean abesten eta egunerako sortutako pintxoekin, jatetxearen 18. urtebetetzea ospatu genuen.",
+                "Radio Rebelde zuzenean abesten eta egunerako sortutako pintxoekin, lokalaren 23. urtebetetzea ospatu genuen.",
         ],
     ],
     [

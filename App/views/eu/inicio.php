@@ -34,20 +34,20 @@ $cuaderno = historia_avance($historia, $hoy);
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu")) ?>" />
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es")) ?>" />
-        <title>Bitácora · Pintxo jatetxea eta taberna Donostian</title>
+        <title>[Nombre] · Pintxo-taberna Donostian</title>
         <meta
             name="description"
-            content="Bitácora, jatetxea eta taberna Donostian: pintxo beroak, errazioak, eguneko menua eta benetako sukaldaritzako karta. Presarik gabe. Erreserbatu zure mahaia."
+            content="[Nombre], taberna Donostian: pintxo beroak, errazioak, eguneko menua eta benetako sukaldaritzako karta. Presarik gabe. Erreserbatu zure mahaia."
         />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="eu_ES" />
-        <meta property="og:site_name" content="Bitácora" />
-        <meta property="og:title" content="Bitácora · Pintxo jatetxea eta taberna Donostian" />
+        <meta property="og:site_name" content="[Nombre]" />
+        <meta property="og:title" content="[Nombre] · Pintxo-taberna Donostian" />
         <meta property="og:description" content="Pintxo beroak, errazioak, eguneko menua eta karta. Presarik gabe. Itxaron gabe." />
         <meta property="og:url" content="<?= e(app_url("/eu")) ?>" />
-        <meta property="og:image" content="<?= e(app_url("assets/img/bitacora/portada-pintxos.jpg")) ?>" />
+        <meta property="og:image" content="<?= e(app_url("assets/img/bitacora/placeholder-camaron.png")) ?>" />
         <meta name="twitter:card" content="summary_large_image" />
         <?= vite_tags($route["resources"] ?? null) ?>
         <?php require app_path("includes/cookielad.php"); ?>
@@ -60,18 +60,16 @@ $cuaderno = historia_avance($historia, $hoy);
                 <div class="header04__content">
                     <p class="etiquetaCarta">43°19′ N · 1°59′ O · Donostia</p>
                     <h1 class="header04__title">Presarik gabe.<br />Itxaron gabe.</h1>
-                    <p class="entradilla header04__entradilla">Norabide finkoa duen pintxo-taberna, 2008tik.</p>
+                    <p class="entradilla header04__entradilla">Norabide finkoa duen pintxo-taberna, 2003tik.</p>
                 </div>
                 <figure class="header04__figura">
                     <img
                         class="header04__foto"
-                        src="<?= asset("assets/img/bitacora/portada-pintxos.jpg") ?>"
-                        srcset="<?= asset("assets/img/bitacora/portada-pintxos-640.jpg") ?> 640w, <?= asset("assets/img/bitacora/portada-pintxos.jpg") ?> 1000w"
-                        sizes="(min-width: 1024px) 460px, 100vw"
+                        src="<?= asset("assets/img/bitacora/placeholder-camaron.svg") ?>"
                         width="1000"
                         height="566"
-                        alt="Bitácorako barra, pintxo ugari erakusgai"
-                        title="Bitácorako pintxo-barra"
+                        alt="Ganba baten behin-behineko ilustrazioa"
+                        title="Behin-behineko irudia"
                         fetchpriority="high"
                         decoding="async"
                     />
@@ -85,8 +83,8 @@ $cuaderno = historia_avance($historia, $hoy);
                     <figcaption class="header04__pie">Barra, oraintxe zerbitzatua.</figcaption>
                 </figure>
                 <div class="header04__acciones botonera">
-                    <a class="boton" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia Bitácoran">Erreserbatu mahaia</a>
-                    <a class="boton boton--secundario" href="<?= url("/eu/karta") ?>" title="Ikusi Bitácorako karta">Ikusi karta</a>
+                    <a class="boton" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia [Nombre]-n">Erreserbatu mahaia</a>
+                    <a class="boton boton--secundario" href="<?= url("/eu/karta") ?>" title="Ikusi [Nombre]-ko karta">Ikusi karta</a>
                 </div>
             </div>
         </header>
@@ -99,7 +97,7 @@ $cuaderno = historia_avance($historia, $hoy);
                         <h2 class="inicio-menu__titulo" id="inicio-menu-eu">Eguneko<br />menua</h2>
                         <p class="entradilla inicio-menu__entradilla">Lehena, bigarrena eta postrea. Egunero aldatzen da.</p>
                         <div class="botonera inicio-menu__acciones">
-                            <a class="boton" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia Bitácoran">Erreserbatu gaurko</a>
+                            <a class="boton" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia [Nombre]-n">Erreserbatu gaurko</a>
                             <a class="boton boton--secundario" href="<?= url("/eu/eguneko-menua") ?>" title="Eguneko menua eta asteburuko menua">Ikusi gaurko menua</a>
                         </div>
                     </div>
@@ -157,7 +155,7 @@ $cuaderno = historia_avance($historia, $hoy);
             <section class="inicio-cuaderno" aria-labelledby="inicio-cuaderno-eu">
                 <div class="inicio-cuaderno__cabeza">
                     <h2 class="inicio-cuaderno__titulo" id="inicio-cuaderno-eu">Bitakora-koadernoa</h2>
-                    <a class="enlaceFlecha" href="<?= url("/eu/historia-eta-ekitaldiak") ?>" title="Bitácoraren historia eta hurrengo ekitaldiak">
+                    <a class="enlaceFlecha" href="<?= url("/eu/historia-eta-ekitaldiak") ?>" title="[Nombre]-ren historia eta hurrengo ekitaldiak">
                         Historia eta ekitaldiak osorik
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                     </a>
@@ -187,8 +185,8 @@ $cuaderno = historia_avance($historia, $hoy);
                     <p class="entradilla">Noiz igotzen den marea barran.</p>
                     <p class="moduloMareas01__estado inicio-mareas__estado" aria-live="polite"></p>
                     <p class="inicio-mareas__datos">
-                        Juan Zaragüeta kalea, 4 ·
-                        <a href="<?= e($bitacora["telefono_href"]) ?>" title="Deitu Bitácorari"><?= e($bitacora["telefono"]) ?></a>
+                        [Kalea eta zenbakia] ·
+                        <a href="<?= e($bitacora["telefono_href"]) ?>" title="Deitu [Nombre]-ri"><?= e($bitacora["telefono"]) ?></a>
                     </p>
                 </div>
                 <?php require app_path("includes/modulos/moduloMareas01.php"); ?>

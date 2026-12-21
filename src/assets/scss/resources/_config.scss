@@ -23,7 +23,7 @@
     outline-offset: 3px;
 }
 
-// Configuración de fuentes (Bitácora). Archivos woff2 alojados en local,
+// Configuración de fuentes ([Nombre]). Archivos woff2 alojados en local,
 // subconjunto latino de Google Fonts (licencia SIL Open Font License).
 @font-face {
     font-family: "Saira Extra Condensed";
@@ -75,7 +75,7 @@ $fuenteTextos: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
 // Solo notas y entradillas cortas, siempre en cursiva. Nunca párrafos largos ni botones.
 $fuenteNotas: "Fraunces", Georgia, "Times New Roman", serif;
 
-// Paleta Bitácora sobre los nombres de color que ya usan los recursos del stack.
+// Paleta [Nombre] sobre los nombres de color que ya usan los recursos del stack.
 $color00: #ffffff; // superficie
 $color00svg: invert(100%) sepia(100%) saturate(0%) hue-rotate(159deg) brightness(104%) contrast(104%);
 $color00bis: #f3f7fc; // superficie elevada
@@ -88,7 +88,7 @@ $color02svg: invert(22%) sepia(72%) saturate(2140%) hue-rotate(208deg) brightnes
 $color03: #123a7d; // acento: azulejo hondo
 $color03svg: invert(17%) sepia(53%) saturate(2700%) hue-rotate(209deg) brightness(92%) contrast(95%);
 
-// Tokens propios de Bitácora
+// Tokens propios de [Nombre]
 $superficieHundida: #e4ecf7;
 $tintaSuave: #465163;
 $lineaControl: #6f7f97;
@@ -119,7 +119,7 @@ $desktop: 1200px;
 $padMin: 1.5rem;
 $padMax: 3rem;
 
-// Margen lateral de los contenidos, compartido por los recursos de Bitácora.
+// Margen lateral de los contenidos, compartido por los recursos de [Nombre].
 :root {
     --margen: 20px;
     @media only screen and (min-width: $tablet) {
@@ -197,7 +197,7 @@ a {
     }
 }
 
-// Textos auxiliares de Bitácora
+// Textos auxiliares de [Nombre]
 .rotulo {
     font-family: $fuenteTextos;
     font-size: 13px;
@@ -282,7 +282,7 @@ a {
     }
 }
 
-// Botón del stack con el aspecto de Bitácora y sus variantes.
+// Botón del stack con el aspecto de [Nombre] y sus variantes.
 // Primario: azul noche con texto papel. --secundario: contorno azul noche.
 // --cuerda: primario dentro de la pizarra. --claro / --contornoClaro: sobre azul noche.
 .boton {

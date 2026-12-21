@@ -11,7 +11,7 @@ header("X-Robots-Tag: noindex, nofollow");
 header("Cache-Control: no-store");
 
 $adminPagina = "/admin";
-$adminTitulo = "Panel de Bitácora";
+$adminTitulo = "Panel de [Nombre]";
 $autenticado = admin_configurado() && admin_autenticado();
 $errores = admin_flash_leer("error") ?? [];
 $erroresTitulo = null;
@@ -51,7 +51,7 @@ if ($autenticado) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="robots" content="noindex, nofollow" />
         <link rel="icon" type="image/svg+xml" href="<?= asset("favicon.svg") ?>" />
-        <title>Panel · Administración de Bitácora</title>
+        <title>Panel · Administración de [Nombre]</title>
         <?= vite_tags($route["resources"] ?? null) ?>
     </head>
     <body class="adminMenu">

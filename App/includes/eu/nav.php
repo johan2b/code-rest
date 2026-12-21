@@ -1,12 +1,12 @@
 <a class="saltar" href="#contenido">Joan edukira</a>
 <nav class="nav02" aria-label="Nabigazio nagusia" data-nav02>
     <div class="nav02__inner">
-        <a class="nav02__brand" href="<?= url("/eu") ?>" aria-label="Bitácora, joan hasierara" title="Bitácora, joan hasierara">
+        <a class="nav02__brand" href="<?= url("/eu") ?>" aria-label="[Nombre], joan hasierara" title="[Nombre], joan hasierara">
             <img class="nav02__brandSimbolo" src="<?= asset("assets/img/bitacora/bitacora-simbolo-tinta.svg") ?>" alt="" width="48" height="40" />
             <img class="nav02__brandLetra" src="<?= asset("assets/img/bitacora/bitacora-letra-tinta.svg") ?>" alt="" width="171" height="26" />
         </a>
 
-        <a class="boton nav02__ctaMovil" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia Bitácoran">Erreserbatu</a>
+        <a class="boton nav02__ctaMovil" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia [Nombre]-n">Erreserbatu</a>
 
         <button
             class="nav02__toggle"
@@ -28,7 +28,7 @@
                 <?php require app_path("includes/eu/enlaces.php"); ?>
 
                 <div class="nav02__pie">
-                    <a class="boton nav02__cta" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia Bitácoran">Erreserbatu<span class="nav02__ctaMesa">&nbsp;mahaia</span></a>
+                    <a class="boton nav02__cta" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia [Nombre]-n">Erreserbatu<span class="nav02__ctaMesa">&nbsp;mahaia</span></a>
 
                     <div class="nav02__langs" role="group" aria-label="Hizkuntzak">
                         <a

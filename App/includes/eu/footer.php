@@ -6,8 +6,8 @@
             <p class="footer02__ctaNota">Abisatu gabe ere etor zaitezke.</p>
         </div>
         <div class="botonera">
-            <a class="boton boton--claro" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia Bitácoran">Erreserbatu mahaia</a>
-            <a class="boton boton--contornoClaro" href="<?= e($bitacora["telefono_href"]) ?>" title="Deitu Bitácorari"><?= e($bitacora["telefono"]) ?></a>
+            <a class="boton boton--claro" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia [Nombre]-n">Erreserbatu mahaia</a>
+            <a class="boton boton--contornoClaro" href="<?= e($bitacora["telefono_href"]) ?>" title="Deitu [Nombre]-ri"><?= e($bitacora["telefono"]) ?></a>
         </div>
     </div>
 
@@ -18,7 +18,7 @@
             <img
                 class="footer02__marca"
                 src="<?= asset("assets/img/bitacora/bitacora-letra-blanco.svg") ?>"
-                alt="Bitácora"
+                alt="[Nombre]"
                 width="171"
                 height="26"
                 loading="lazy"
@@ -30,7 +30,7 @@
         <nav class="footer02__column" aria-labelledby="footer-navegacion-eu">
             <h2 class="footer02__title" id="footer-navegacion-eu">Nabigazioa</h2>
             <?php require app_path("includes/eu/enlaces.php"); ?>
-            <a class="footer02__link" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia Bitácoran">Erreserbatu mahaia</a>
+            <a class="footer02__link" href="<?= url("/eu/harremanetarako") ?>#reservar" title="Erreserbatu mahaia [Nombre]-n">Erreserbatu mahaia</a>
             <p class="footer02__langs">
                 <a class="footer02__lang" href="<?= url(ruta_homologa($url ?? null, "es")) ?>" lang="es" hreflang="es" title="Castellano">ES</a>
                 <span aria-hidden="true">·</span>
@@ -41,9 +41,9 @@
         <section class="footer02__column" aria-labelledby="footer-contacto-eu">
             <h2 class="footer02__title" id="footer-contacto-eu">Harremanetarako</h2>
             <address class="footer02__address">
-                <span>Juan Zaragüeta kalea, 4<br /><?= e($bitacora["cp_ciudad"]) ?></span>
-                <a class="footer02__link" href="<?= e($bitacora["telefono_href"]) ?>" title="Deitu Bitácorari"><?= e($bitacora["telefono"]) ?></a>
-                <a class="footer02__link footer02__link--subrayado" href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Nola iritsi Bitácorara (fitxa berri batean irekitzen da)">Nola iritsi</a>
+                <span>[Kalea eta zenbakia]<br /><?= e($bitacora["cp_ciudad"]) ?></span>
+                <a class="footer02__link" href="<?= e($bitacora["telefono_href"]) ?>" title="Deitu [Nombre]-ri"><?= e($bitacora["telefono"]) ?></a>
+                <a class="footer02__link footer02__link--subrayado" href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Nola iritsi [Nombre]-ra (fitxa berri batean irekitzen da)">Nola iritsi</a>
             </address>
         </section>
 
@@ -58,9 +58,9 @@
     <div class="footer02__legal">
         <ul class="footer02__legalLista">
             <li><a class="footer02__legalLink" href="<?= url("/eu/cookieak") ?>" title="Webgune honek erabiltzen dituen cookieak eta nola kudeatu">Cookieen kudeaketa</a></li>
-            <li><a class="footer02__legalLink" href="<?= url("/eu/lege-oharra") ?>" title="Bitácorako lege-oharra">Lege-oharra</a></li>
-            <li><a class="footer02__legalLink" href="<?= url("/eu/pribatutasun-politika") ?>" title="Bitácorako pribatutasun-politika">Pribatutasun-politika</a></li>
+            <li><a class="footer02__legalLink" href="<?= url("/eu/lege-oharra") ?>" title="[Nombre]-ko lege-oharra">Lege-oharra</a></li>
+            <li><a class="footer02__legalLink" href="<?= url("/eu/pribatutasun-politika") ?>" title="[Nombre]-ko pribatutasun-politika">Pribatutasun-politika</a></li>
         </ul>
-        <p>&copy; <?= date("Y") ?> Bitácora · Jatetxea · Taberna</p>
+        <p>&copy; <?= date("Y") ?> [Nombre] · Taberna</p>
     </div>
 </footer>

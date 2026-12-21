@@ -14,17 +14,17 @@ $lang = "es";
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es/aviso-legal")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu/lege-oharra")) ?>" />
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es/aviso-legal")) ?>" />
-        <title>Aviso legal de Bitácora, restaurante y bar en Donostia</title>
+        <title>Aviso legal de [Nombre], bar en Donostia</title>
         <meta
             name="description"
-            content="Aviso legal de la web de Bitácora, restaurante y bar en Donostia: datos del titular, condiciones de uso, propiedad intelectual y legislación aplicable."
+            content="Aviso legal de la web de [Nombre], bar en Donostia: datos del titular, condiciones de uso, propiedad intelectual y legislación aplicable."
         />
         <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />
-        <meta property="og:site_name" content="Bitácora" />
-        <meta property="og:title" content="Aviso legal de Bitácora, restaurante y bar en Donostia" />
+        <meta property="og:site_name" content="[Nombre]" />
+        <meta property="og:title" content="Aviso legal de [Nombre], bar en Donostia" />
         <meta property="og:url" content="<?= e(app_url("/es/aviso-legal")) ?>" />
         <?= vite_tags($route["resources"] ?? null) ?>
         <?php require app_path("includes/cookielad.php"); ?>
@@ -49,14 +49,14 @@ $lang = "es";
                 </p>
                 <section id="datos" aria-labelledby="legal-datos-es">
                     <h2 id="legal-datos-es">Datos identificativos</h2>
-                    <p>El titular de esta web y del restaurante Bitácora es:</p>
+                    <p>El titular de esta web y del local [Nombre] es:</p>
                     <dl class="legal__datos">
                         <dt>Titular</dt>
                         <dd><mark class="legal__falta">[Pendiente: nombre y apellidos o razón social]</mark></dd>
                         <dt>NIF</dt>
                         <dd><mark class="legal__falta">[Pendiente: NIF o CIF]</mark></dd>
                         <dt>Domicilio</dt>
-                        <dd><mark class="legal__falta">[Pendiente: domicilio social, si no es el del restaurante]</mark></dd>
+                        <dd><mark class="legal__falta">[Pendiente: domicilio social, si no es el del local]</mark></dd>
                         <dt>Establecimiento</dt>
                         <dd><?= e($bitacora["calle"]) ?>, <?= e($bitacora["cp_ciudad"]) ?> (Gipuzkoa)</dd>
                         <dt>Teléfono</dt>
@@ -107,9 +107,9 @@ $lang = "es";
                     <h2 id="legal-privacidad-es">Privacidad y cookies</h2>
                     <p>
                         Cómo tratamos los datos que nos envías se explica en la
-                        <a href="<?= url("/es/politica-privacidad") ?>" title="Política de privacidad de Bitácora">política de privacidad</a>,
+                        <a href="<?= url("/es/politica-privacidad") ?>" title="Política de privacidad de [Nombre]">política de privacidad</a>,
                         y qué cookies usa esta web, en la
-                        <a href="<?= url("/es/cookies") ?>" title="Política de cookies de Bitácora">política de cookies</a>.
+                        <a href="<?= url("/es/cookies") ?>" title="Política de cookies de [Nombre]">política de cookies</a>.
                     </p>
                 </section>
                 <section id="legislacion" aria-labelledby="legal-legislacion-es">

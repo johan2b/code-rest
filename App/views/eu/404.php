@@ -5,8 +5,8 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/svg+xml" href="<?= asset("favicon.svg") ?>" />
-        <title>Ez da orria aurkitu | Bitácora</title>
-        <meta name="description" content="Bilatzen duzun orria ez dago edo helbidez aldatu da. Itzuli Bitácorako hasierara edo kontsultatu karta." />
+        <title>Ez da orria aurkitu | [Nombre]</title>
+        <meta name="description" content="Bilatzen duzun orria ez dago edo helbidez aldatu da. Itzuli [Nombre]-ko hasierara edo kontsultatu karta." />
         <meta name="robots" content="noindex, nofollow" />
         <?= vite_tags($route["resources"] ?? null) ?>
         <?php require app_path("includes/cookielad.php"); ?>
@@ -21,8 +21,8 @@
                     <h1 class="header04__title">Mahai hau ez dago.</h1>
                     <p class="entradilla header04__entradilla">Baliteke esteka aldatu izana edo helbidea ondo idatzita ez egotea.</p>
                     <div class="header04__acciones botonera">
-                        <a class="boton" href="<?= url("/eu") ?>" title="Itzuli Bitácorako hasierara">Itzuli hasierara</a>
-                        <a class="boton boton--secundario" href="<?= url("/eu/karta") ?>" title="Ikusi Bitácorako karta">Ikusi karta</a>
+                        <a class="boton" href="<?= url("/eu") ?>" title="Itzuli [Nombre]-ko hasierara">Itzuli hasierara</a>
+                        <a class="boton boton--secundario" href="<?= url("/eu/karta") ?>" title="Ikusi [Nombre]-ko karta">Ikusi karta</a>
                     </div>
                 </div>
             </div>

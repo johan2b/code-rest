@@ -2,7 +2,7 @@
 
 // Controlador POST /app/reserva (formulario artReserva01).
 // Valida la solicitud de mesa, la guarda en App/storage/reservas.json (se ve en
-// /admin/reservas) y avisa por correo a Bitácora con PHPMailer, reutilizando la
+// /admin/reservas) y avisa por correo a [Nombre] con PHPMailer, reutilizando la
 // plantilla de artForm02. Devuelve JSON { mensaje, fallo, param3 }.
 // La reserva cuenta como recibida si se guarda o si sale el correo. Si fallan las
 // dos cosas responde fallo "envio" y el formulario ofrece el teléfono: no se finge

@@ -1,5 +1,5 @@
 <?php
-// artLineaTiempo02: la historia de Bitácora sobre una cuerda con nudos.
+// artLineaTiempo02: la historia de [Nombre] sobre una cuerda con nudos.
 // Requiere $lang ("es" | "eu"). Momentos: App/includes/datos/historia.php.
 // Orden de la pista: momentos pasados → marca HOY → momentos futuros
 // («Próximo», estilo pizarra) → barquero. Lo decide PHP con la fecha de
@@ -11,7 +11,7 @@ $historia = require app_path("includes/datos/historia.php");
 $historiaHoy = bitacora_hoy();
 $historiaTextos = [
     "es" => [
-        "titulo" => "La historia del Bitácora",
+        "titulo" => "La historia de [Nombre]",
         "subtitulo" => "Una cuerda que une cada momento de nuestra historia.",
         "foto" => "Foto",
         "foto_pendiente" => "Foto pendiente: %s",
@@ -27,7 +27,7 @@ $historiaTextos = [
         "navegando" => "Seguimos navegando.",
     ],
     "eu" => [
-        "titulo" => "Bitácoraren historia",
+        "titulo" => "[Nombre]-ren historia",
         "subtitulo" => "Gure historiako une bakoitza lotzen duen soka.",
         "foto" => "Argazkia",
         "foto_pendiente" => "Argazkia falta da: %s",

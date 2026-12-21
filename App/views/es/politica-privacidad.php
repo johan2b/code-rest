@@ -14,17 +14,17 @@ $lang = "es";
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es/politica-privacidad")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu/pribatutasun-politika")) ?>" />
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es/politica-privacidad")) ?>" />
-        <title>Política de privacidad de Bitácora, restaurante en Donostia</title>
+        <title>Política de privacidad de [Nombre] en Donostia</title>
         <meta
             name="description"
-            content="Política de privacidad de Bitácora: quién trata tus datos, para qué, durante cuánto tiempo y cómo ejercer tus derechos en esta web de restaurante en Donostia."
+            content="Política de privacidad de [Nombre]: quién trata tus datos, para qué, durante cuánto tiempo y cómo ejercer tus derechos en esta web."
         />
         <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />
-        <meta property="og:site_name" content="Bitácora" />
-        <meta property="og:title" content="Política de privacidad de Bitácora, restaurante en Donostia" />
+        <meta property="og:site_name" content="[Nombre]" />
+        <meta property="og:title" content="Política de privacidad de [Nombre] en Donostia" />
         <meta property="og:url" content="<?= e(app_url("/es/politica-privacidad")) ?>" />
         <?= vite_tags($route["resources"] ?? null) ?>
         <?php require app_path("includes/cookielad.php"); ?>
@@ -62,7 +62,7 @@ $lang = "es";
                         <dt>Correo para privacidad</dt>
                         <dd><mark class="legal__falta">[Pendiente: correo de contacto]</mark></dd>
                     </dl>
-                    <p>Bitácora no está obligada a nombrar un delegado de protección de datos.</p>
+                    <p>[Nombre] no está obligada a nombrar un delegado de protección de datos.</p>
                 </section>
                 <section id="finalidad" aria-labelledby="legal-finalidad-es">
                     <h2 id="legal-finalidad-es">Qué datos tratamos y para qué</h2>
@@ -138,7 +138,7 @@ $lang = "es";
                     <p>
                         Puedes pedirnos acceder a tus datos, rectificarlos, suprimirlos, oponerte a su tratamiento, limitarlo o recibirlos
                         en un formato portable, y retirar tu consentimiento. Escríbenos a
-                        <mark class="legal__falta">[Pendiente: correo de contacto]</mark> o pídelo en el restaurante. Si no podemos
+                        <mark class="legal__falta">[Pendiente: correo de contacto]</mark> o pídelo en el local. Si no podemos
                         comprobar quién eres, te pediremos que acredites tu identidad. Te responderemos en el plazo de un mes.
                     </p>
                     <p>
@@ -150,7 +150,7 @@ $lang = "es";
                     <h2 id="legal-cookies-es">Cookies</h2>
                     <p>
                         Qué cookies usa esta web, para qué sirven y cómo cambiar tu consentimiento se explica en la
-                        <a href="<?= url("/es/cookies") ?>" title="Política de cookies de Bitácora">política de cookies</a>.
+                        <a href="<?= url("/es/cookies") ?>" title="Política de cookies de [Nombre]">política de cookies</a>.
                     </p>
                 </section>
             </div>

@@ -14,17 +14,17 @@ $lang = "eu";
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es/aviso-legal")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu/lege-oharra")) ?>" />
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es/aviso-legal")) ?>" />
-        <title>Bitácorako lege-oharra, jatetxea eta taberna Donostian</title>
+        <title>[Nombre]-ko lege-oharra, taberna Donostian</title>
         <meta
             name="description"
-            content="Bitácora jatetxe eta tabernaren webguneko lege-oharra: titularraren datuak, erabilera-baldintzak, jabetza intelektuala eta legedi aplikagarria."
+            content="[Nombre] tabernaren webguneko lege-oharra: titularraren datuak, erabilera-baldintzak, jabetza intelektuala eta legedi aplikagarria."
         />
         <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="eu_ES" />
-        <meta property="og:site_name" content="Bitácora" />
-        <meta property="og:title" content="Bitácorako lege-oharra, jatetxea eta taberna Donostian" />
+        <meta property="og:site_name" content="[Nombre]" />
+        <meta property="og:title" content="[Nombre]-ko lege-oharra, taberna Donostian" />
         <meta property="og:url" content="<?= e(app_url("/eu/lege-oharra")) ?>" />
         <?= vite_tags($route["resources"] ?? null) ?>
         <?php require app_path("includes/cookielad.php"); ?>
@@ -49,14 +49,14 @@ $lang = "eu";
                 </p>
                 <section id="datos" aria-labelledby="legal-datos-eu">
                     <h2 id="legal-datos-eu">Datu identifikagarriak</h2>
-                    <p>Webgune honen eta Bitácora jatetxearen titularra hau da:</p>
+                    <p>Webgune honen eta [Nombre] tabernaren titularra hau da:</p>
                     <dl class="legal__datos">
                         <dt>Titularra</dt>
                         <dd><mark class="legal__falta">[Zain: izen-abizenak edo sozietatearen izena]</mark></dd>
                         <dt>IFZ</dt>
                         <dd><mark class="legal__falta">[Zain: IFZ edo IFK]</mark></dd>
                         <dt>Helbidea</dt>
-                        <dd><mark class="legal__falta">[Zain: helbide soziala, jatetxearena ez bada]</mark></dd>
+                        <dd><mark class="legal__falta">[Zain: helbide soziala, lokalarena ez bada]</mark></dd>
                         <dt>Establezimendua</dt>
                         <dd><?= e($bitacora["calle"]) ?>, <?= e($bitacora["cp_ciudad"]) ?> (Gipuzkoa)</dd>
                         <dt>Telefonoa</dt>
@@ -107,9 +107,9 @@ $lang = "eu";
                     <h2 id="legal-privacidad-eu">Pribatutasuna eta cookieak</h2>
                     <p>
                         Bidaltzen dizkiguzun datuak nola tratatzen ditugun
-                        <a href="<?= url("/eu/pribatutasun-politika") ?>" title="Bitácorako pribatutasun-politika">pribatutasun-politikan</a>
+                        <a href="<?= url("/eu/pribatutasun-politika") ?>" title="[Nombre]-ko pribatutasun-politika">pribatutasun-politikan</a>
                         azaltzen da, eta webgune honek zer cookie erabiltzen dituen,
-                        <a href="<?= url("/eu/cookieak") ?>" title="Bitácorako cookie-politika">cookie-politikan</a>.
+                        <a href="<?= url("/eu/cookieak") ?>" title="[Nombre]-ko cookie-politika">cookie-politikan</a>.
                     </p>
                 </section>
                 <section id="legislacion" aria-labelledby="legal-legislacion-eu">

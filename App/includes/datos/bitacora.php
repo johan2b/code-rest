@@ -1,15 +1,15 @@
 <?php
-// Datos de contacto y horario de Bitácora, compartidos por las vistas es/eu,
+// Datos de contacto y horario de [Nombre], compartidos por las vistas es/eu,
 // el pie, el formulario de reserva y su controlador (App/app/reserva.php).
 
-$direccionMapa = "https://www.google.com/maps/search/?api=1&query=Calle+Juan+Zarag%C3%BCeta+4+20014+Donostia";
+$direccionMapa = "https://www.google.com/maps/search/?api=1&query=Donostia";
 
 return [
-    "nombre" => "Bitácora",
-    "telefono" => "943 45 51 03",
-    "telefono_href" => "tel:+34943455103",
-    "calle" => "Calle Juan Zaragüeta, 4",
-    "cp_ciudad" => "20014 Donostia",
+    "nombre" => "[Nombre]",
+    "telefono" => "000 00 00 00",
+    "telefono_href" => "tel:+34000000000",
+    "calle" => "[Calle y número]",
+    "cp_ciudad" => "[CP] Donostia",
     "mapa" => $direccionMapa,
 
     // Tramos de apertura por día de la semana (0 = domingo … 6 = sábado).

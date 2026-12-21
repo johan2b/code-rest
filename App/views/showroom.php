@@ -39,9 +39,9 @@
             </div>
         </header>
 
-        <!-- Recurso Bitácora: header03 (variante --grande). En el catálogo el título es un p para no crear otro H1. -->
+        <!-- Recurso [Nombre]: header03 (variante --grande). En el catálogo el título es un p para no crear otro H1. -->
         <header class="header03 header03--grande">
-            <img class="header03__media" src="<?= asset("assets/img/bitacora/portada-pintxos.jpg") ?>" width="1000" height="566" alt="" />
+            <img class="header03__media" src="<?= asset("assets/img/bitacora/placeholder-camaron.svg") ?>" width="1000" height="566" alt="" />
             <div class="header03__content">
                 <p class="rotulo header03__eyebrow">Header 03 · grande</p>
                 <p class="header03__title">Sin prisa.<br />Sin espera.</p>
@@ -53,7 +53,7 @@
             </div>
         </header>
 
-        <!-- Recurso Bitácora: header04 (portada, interior y compacta). En el catálogo el título es un p para no crear otro H1. -->
+        <!-- Recurso [Nombre]: header04 (portada, interior y compacta). En el catálogo el título es un p para no crear otro H1. -->
         <header class="header04 header04--portada">
             <div class="header04__inner">
                 <div class="header04__content">
@@ -62,7 +62,7 @@
                     <p class="entradilla header04__entradilla">Entradilla corta en Fraunces cursiva.</p>
                 </div>
                 <figure class="header04__figura">
-                    <img class="header04__foto" src="<?= asset("assets/img/bitacora/portada-pintxos.jpg") ?>" width="1000" height="566" alt="Barra de pintxos" />
+                    <img class="header04__foto" src="<?= asset("assets/img/bitacora/placeholder-camaron.svg") ?>" width="1000" height="566" alt="Ilustración provisional de un camarón" />
                     <svg class="header04__rosa" viewBox="0 0 100 100" aria-hidden="true">
                     <circle cx="50" cy="50" r="46" fill="none" stroke="#0c1f3d" stroke-width="1.5" />
                     <circle cx="50" cy="50" r="36" fill="none" stroke="#8a7356" stroke-width="1" />
@@ -1081,9 +1081,9 @@
                     </div>
                 </div>
             </section>
-            <!-- ===================== Recursos Bitácora ===================== -->
+            <!-- ===================== Recursos [Nombre] ===================== -->
             <section id="showroom-bitacora" aria-labelledby="showroom-bitacora-title">
-                <h2 id="showroom-bitacora-title">Recursos Bitácora · módulos</h2>
+                <h2 id="showroom-bitacora-title">Recursos [Nombre] · módulos</h2>
 
                 <article aria-labelledby="showroom-botones-title" class="showroom-bitacora__ejemplo">
                     <h3 id="showroom-botones-title">.boton y variantes · moduloBoton03</h3>
@@ -1147,7 +1147,7 @@
                         <a class="moduloBoton03" href="#showroom-bitacora">Enlace <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
                     </article>
                     <article class="sect03__tarjeta" aria-labelledby="showroom-sect03-b">
-                        <img src="<?= asset("assets/img/bitacora/portada-pintxos-640.jpg") ?>" width="640" height="362" alt="Barra de pintxos" loading="lazy" />
+                        <img src="<?= asset("assets/img/bitacora/placeholder-camaron.svg") ?>" width="640" height="362" alt="Ilustración provisional de un camarón" loading="lazy" />
                         <h3 class="sect03__titulo" id="showroom-sect03-b">Tarjeta 02 · con foto</h3>
                         <p class="sect03__texto">La foto real sustituye al hueco pendiente.</p>
                         <a class="moduloBoton03" href="#showroom-bitacora">Enlace <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
@@ -1200,7 +1200,7 @@
                 <p class="moduloAviso01" data-sect06-aviso role="status" hidden></p>
             </div>
 
-            <!-- Recurso Bitácora: sect08, menú del día y fin de semana en dos hojas moduloHoja01. -->
+            <!-- Recurso [Nombre]: sect08, menú del día y fin de semana en dos hojas moduloHoja01. -->
             <div class="banda fondoEscama" data-sect08-menus>
                 <div class="banda__inner">
                     <p class="moduloAviso01" data-sect08-aviso role="status" hidden></p>
@@ -1235,9 +1235,9 @@
             </div>
 
 
-            <!-- ===================== Recursos Bitácora · carta náutica con pizarra ===================== -->
+            <!-- ===================== Recursos [Nombre] · carta náutica con pizarra ===================== -->
             <section id="showroom-cb" aria-labelledby="showroom-cb-title">
-                <h2 id="showroom-cb-title">Recursos Bitácora · carta náutica con pizarra</h2>
+                <h2 id="showroom-cb-title">Recursos [Nombre] · carta náutica con pizarra</h2>
 
                 <article aria-labelledby="showroom-nav-title" class="showroom-bitacora__ejemplo">
                     <h3 id="showroom-nav-title">nav02 y footer02 · cabecera y pie de esta página</h3>
@@ -1248,7 +1248,7 @@
                     <h3 id="showroom-nav01-title">nav01 y footer01 · versión original</h3>
                     <nav class="nav01" aria-label="Ejemplo de nav01" data-nav01>
                         <div class="nav01__inner">
-                            <a class="nav01__brand" href="<?= url("/es") ?>" aria-label="Bitácora, ir al inicio" title="Bitácora, ir al inicio">
+                            <a class="nav01__brand" href="<?= url("/es") ?>" aria-label="[Nombre], ir al inicio" title="[Nombre], ir al inicio">
                                 <img class="nav01__brandSimbolo" src="<?= asset("assets/img/bitacora/bitacora-simbolo-tinta.svg") ?>" alt="" width="48" height="40" />
                                 <img class="nav01__brandLetra" src="<?= asset("assets/img/bitacora/bitacora-letra-tinta.svg") ?>" alt="" width="171" height="26" />
                             </a>
@@ -1292,7 +1292,7 @@
                                         >
                                     </div>
 
-                                    <a class="boton nav01__cta" href="<?= url("/es/contacto") ?>#reservar" title="Reservar mesa en Bitácora">Reservar</a>
+                                    <a class="boton nav01__cta" href="<?= url("/es/contacto") ?>#reservar" title="Reservar mesa en [Nombre]">Reservar</a>
                                 </div>
                             </div>
                         </div>
@@ -1305,17 +1305,17 @@
                                     <img
                                         class="footer01__marca"
                                         src="<?= asset("assets/img/bitacora/bitacora-letra-blanco.svg") ?>"
-                                        alt="Bitácora"
+                                        alt="[Nombre]"
                                         width="171"
                                         height="26"
                                         loading="lazy"
                                     />
                                 </h4>
                                 <address class="footer01__address">
-                                    <a class="footer01__link" href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Ver Bitácora en el mapa">
+                                    <a class="footer01__link" href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Ver [Nombre] en el mapa">
                                         <span><?= e($bitacora["calle"]) ?>, <?= e($bitacora["cp_ciudad"]) ?></span>
                                     </a>
-                                    <a class="footer01__link" href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a Bitácora">
+                                    <a class="footer01__link" href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a [Nombre]">
                                         <span><?= e($bitacora["telefono"]) ?></span>
                                     </a>
                                 </address>
@@ -1332,7 +1332,7 @@
                             </section>
                         </div>
                         <div class="footer01__bottom">
-                            <p>Bitácora · Restaurante · Bar &copy; <?= date("Y") ?></p>
+                            <p>[Nombre] · Bar &copy; <?= date("Y") ?></p>
                         </div>
                     </footer>
                 </article>
@@ -1476,7 +1476,7 @@
 
             <?php require app_path("includes/modulos/artLineaTiempo01.php"); ?>
 
-            <!-- Recurso Bitácora: artLineaTiempo02, cuerda arrastrable con GSAP en escritorio. -->
+            <!-- Recurso [Nombre]: artLineaTiempo02, cuerda arrastrable con GSAP en escritorio. -->
             <?php require app_path("includes/modulos/artLineaTiempo02.php"); ?>
 
             <?php require app_path("includes/modulos/artCarta01.php"); ?>

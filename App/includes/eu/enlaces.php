@@ -3,10 +3,10 @@
 // href bakoitza App/config/config.php fitxategiko ibilbide batekin bat dator.
 // Uneko orriaren estekak is-active eta aria-current="page" jasotzen ditu.
 $enlaces = [
-    ["/eu", "Hasiera", "Bitácora, jatetxea eta taberna Donostian"],
-    ["/eu/karta", "Karta", "Bitácorako karta: pintxoak, errazioak, arrainak eta haragiak"],
+    ["/eu", "Hasiera", "[Nombre], taberna Donostian"],
+    ["/eu/karta", "Karta", "[Nombre]-ko karta: pintxoak, errazioak, arrainak eta haragiak"],
     ["/eu/eguneko-menua", "Eguneko menua", "Eguneko menua eta asteburuko menua"],
-    ["/eu/historia-eta-ekitaldiak", "Historia eta ekitaldiak", "Bitácoraren historia eta hurrengo ekitaldiak"],
+    ["/eu/historia-eta-ekitaldiak", "Historia eta ekitaldiak", "[Nombre]-ren historia eta hurrengo ekitaldiak"],
     ["/eu/harremanetarako", "Harremanetarako", "Helbidea, ordutegia eta erreserbak"],
 ];
 ?>

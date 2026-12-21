@@ -53,7 +53,7 @@ function admin_reservas_titulo_dia(string $dia, DateTimeImmutable $hoy): string
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="robots" content="noindex, nofollow" />
         <link rel="icon" type="image/svg+xml" href="<?= asset("favicon.svg") ?>" />
-        <title>Reservas · Administración de Bitácora</title>
+        <title>Reservas · Administración de [Nombre]</title>
         <?= vite_tags($route["resources"] ?? null) ?>
     </head>
     <body class="adminMenu">

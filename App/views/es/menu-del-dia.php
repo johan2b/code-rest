@@ -14,20 +14,20 @@ $lang = "es";
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es/menu-del-dia")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu/eguneko-menua")) ?>" />
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es/menu-del-dia")) ?>" />
-        <title>Menú del día y menú de fin de semana en Donostia | Bitácora</title>
+        <title>Menú del día y menú de fin de semana en Donostia | [Nombre]</title>
         <meta
             name="description"
-            content="Menú del día de Bitácora en Donostia, de martes a viernes, y menú de fin de semana los sábados y domingos: primero, segundo y postre, cambian cada día."
+            content="Menú del día de [Nombre] en Donostia, de martes a viernes, y menú de fin de semana los sábados y domingos: primero, segundo y postre, cambian cada día."
         />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />
-        <meta property="og:site_name" content="Bitácora" />
-        <meta property="og:title" content="Menú del día y menú de fin de semana en Donostia | Bitácora" />
+        <meta property="og:site_name" content="[Nombre]" />
+        <meta property="og:title" content="Menú del día y menú de fin de semana en Donostia | [Nombre]" />
         <meta property="og:description" content="Primero, segundo y postre. Cambia cada día." />
         <meta property="og:url" content="<?= e(app_url("/es/menu-del-dia")) ?>" />
-        <meta property="og:image" content="<?= e(app_url("assets/img/bitacora/portada-pintxos.jpg")) ?>" />
+        <meta property="og:image" content="<?= e(app_url("assets/img/bitacora/placeholder-camaron.png")) ?>" />
         <meta name="twitter:card" content="summary_large_image" />
         <?= vite_tags($route["resources"] ?? null) ?>
         <?php require app_path("includes/cookielad.php"); ?>
@@ -61,8 +61,8 @@ $lang = "es";
                         <p class="menu-reserva__nota">Pregúntanos por cualquier alérgeno.</p>
                     </div>
                     <div class="botonera">
-                        <a class="boton" href="<?= url("/es/contacto") ?>#reservar" data-sect08-reservar title="Reservar mesa en Bitácora">Reservar para hoy</a>
-                        <a class="boton boton--secundario" href="<?= url("/es/carta") ?>" title="Carta completa de Bitácora">Ver la carta completa</a>
+                        <a class="boton" href="<?= url("/es/contacto") ?>#reservar" data-sect08-reservar title="Reservar mesa en [Nombre]">Reservar para hoy</a>
+                        <a class="boton boton--secundario" href="<?= url("/es/carta") ?>" title="Carta completa de [Nombre]">Ver la carta completa</a>
                     </div>
                 </section>
             </div>

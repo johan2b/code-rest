@@ -14,17 +14,17 @@ $lang = "eu";
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es/politica-privacidad")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu/pribatutasun-politika")) ?>" />
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es/politica-privacidad")) ?>" />
-        <title>Bitácorako pribatutasun-politika, jatetxea Donostian</title>
+        <title>[Nombre]-ko pribatutasun-politika Donostian</title>
         <meta
             name="description"
-            content="Bitácorako pribatutasun-politika: nork tratatzen dituen zure datuak, zertarako, zenbat denboraz eta eskubideak nola erabili Donostiako jatetxearen webgunean."
+            content="[Nombre]-ko pribatutasun-politika: nork tratatzen dituen zure datuak, zertarako, zenbat denboraz eta eskubideak nola erabili webgune honetan."
         />
         <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="eu_ES" />
-        <meta property="og:site_name" content="Bitácora" />
-        <meta property="og:title" content="Bitácorako pribatutasun-politika, jatetxea Donostian" />
+        <meta property="og:site_name" content="[Nombre]" />
+        <meta property="og:title" content="[Nombre]-ko pribatutasun-politika Donostian" />
         <meta property="og:url" content="<?= e(app_url("/eu/pribatutasun-politika")) ?>" />
         <?= vite_tags($route["resources"] ?? null) ?>
         <?php require app_path("includes/cookielad.php"); ?>
@@ -62,7 +62,7 @@ $lang = "eu";
                         <dt>Pribatutasunerako helbide elektronikoa</dt>
                         <dd><mark class="legal__falta">[Zain: harremanetarako helbide elektronikoa]</mark></dd>
                     </dl>
-                    <p>Bitácorak ez du datuak babesteko ordezkaririk izendatu beharrik.</p>
+                    <p>[Nombre]-k ez du datuak babesteko ordezkaririk izendatu beharrik.</p>
                 </section>
                 <section id="finalidad" aria-labelledby="legal-finalidad-eu">
                     <h2 id="legal-finalidad-eu">Zer datu tratatzen ditugun eta zertarako</h2>
@@ -143,7 +143,7 @@ $lang = "eu";
                     <p>
                         Zure datuak eskuratzeko, zuzentzeko, ezabatzeko, haien tratamenduaren aurka egiteko, hura mugatzeko edo formatu
                         eramangarrian jasotzeko eska diezaguke, baita zure baimena kentzeko ere. Idatzi helbide honetara:
-                        <mark class="legal__falta">[Zain: harremanetarako helbide elektronikoa]</mark>, edo eskatu jatetxean. Nor zaren
+                        <mark class="legal__falta">[Zain: harremanetarako helbide elektronikoa]</mark>, edo eskatu lokalean. Nor zaren
                         egiaztatu ezin badugu, nortasuna egiaztatzeko eskatuko dizugu. Hilabeteko epean erantzungo dizugu.
                     </p>
                     <p>
@@ -156,7 +156,7 @@ $lang = "eu";
                     <h2 id="legal-cookies-eu">Cookieak</h2>
                     <p>
                         Webgune honek zer cookie erabiltzen dituen, zertarako diren eta zure baimena nola aldatu
-                        <a href="<?= url("/eu/cookieak") ?>" title="Bitácorako cookie-politika">cookie-politikan</a> azaltzen da.
+                        <a href="<?= url("/eu/cookieak") ?>" title="[Nombre]-ko cookie-politika">cookie-politikan</a> azaltzen da.
                     </p>
                 </section>
             </div>

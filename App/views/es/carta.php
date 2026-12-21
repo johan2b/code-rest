@@ -9,20 +9,20 @@
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es/carta")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu/karta")) ?>" />
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es/carta")) ?>" />
-        <title>Carta de Bitácora: pintxos, raciones, pescados y carnes</title>
+        <title>Carta de [Nombre]: pintxos, raciones, pescados y carnes</title>
         <meta
             name="description"
-            content="La carta de Bitácora en Donostia con precios: pintxos calientes, raciones, tostas, ensaladas, risotto, pescados, carnes, platos combinados y bocadillos."
+            content="La carta de [Nombre] en Donostia con precios: pintxos calientes, raciones, tostas, ensaladas, risotto, pescados, carnes, platos combinados y bocadillos."
         />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />
-        <meta property="og:site_name" content="Bitácora" />
-        <meta property="og:title" content="Carta de Bitácora: pintxos, raciones, pescados y carnes" />
+        <meta property="og:site_name" content="[Nombre]" />
+        <meta property="og:title" content="Carta de [Nombre]: pintxos, raciones, pescados y carnes" />
         <meta property="og:description" content="Pintxos calientes, raciones, tostas, pescados, carnes y bocadillos, con precios." />
         <meta property="og:url" content="<?= e(app_url("/es/carta")) ?>" />
-        <meta property="og:image" content="<?= e(app_url("assets/img/bitacora/portada-pintxos.jpg")) ?>" />
+        <meta property="og:image" content="<?= e(app_url("assets/img/bitacora/placeholder-camaron.png")) ?>" />
         <meta name="twitter:card" content="summary_large_image" />
         <?= vite_tags($route["resources"] ?? null) ?>
         <?php require app_path("includes/cookielad.php"); ?>

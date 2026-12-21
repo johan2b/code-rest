@@ -15,20 +15,20 @@ $lang = "es";
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es/historia-y-eventos")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu/historia-eta-ekitaldiak")) ?>" />
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es/historia-y-eventos")) ?>" />
-        <title>Historia y eventos de Bitácora, restaurante en Donostia</title>
+        <title>Historia y eventos de [Nombre] en Donostia</title>
         <meta
             name="description"
-            content="Desde 2008 en Donostia: recorre la historia de Bitácora sobre una cuerda con nudos, los momentos que nos han traído hasta aquí y los próximos eventos."
+            content="Desde 2003 en Donostia: recorre la historia de [Nombre] sobre una cuerda con nudos, los momentos que nos han traído hasta aquí y los próximos eventos."
         />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />
-        <meta property="og:site_name" content="Bitácora" />
-        <meta property="og:title" content="Historia y eventos de Bitácora, restaurante en Donostia" />
+        <meta property="og:site_name" content="[Nombre]" />
+        <meta property="og:title" content="Historia y eventos de [Nombre] en Donostia" />
         <meta property="og:description" content="Un recorrido por los momentos que nos han traído hasta aquí." />
         <meta property="og:url" content="<?= e(app_url("/es/historia-y-eventos")) ?>" />
-        <meta property="og:image" content="<?= e(app_url("assets/img/bitacora/portada-pintxos.jpg")) ?>" />
+        <meta property="og:image" content="<?= e(app_url("assets/img/bitacora/placeholder-camaron.png")) ?>" />
         <meta name="twitter:card" content="summary_large_image" />
         <?= vite_tags($route["resources"] ?? null) ?>
         <?php require app_path("includes/cookielad.php"); ?>
@@ -39,7 +39,7 @@ $lang = "es";
         <header class="header04">
             <div class="header04__inner">
                 <div class="header04__content">
-                    <p class="etiquetaCarta">Historia y eventos · desde 2008</p>
+                    <p class="etiquetaCarta">Historia y eventos · desde 2003</p>
                     <h1 class="header04__title">Cada mesa tiene una historia.</h1>
                     <p class="entradilla header04__entradilla">Un recorrido por los momentos que nos han traído hasta aquí.</p>
                 </div>

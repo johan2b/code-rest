@@ -1,11 +1,11 @@
 <?php
-// artLineaTiempo01: la historia de Bitácora sobre una cuerda con nudos.
+// artLineaTiempo01: la historia de [Nombre] sobre una cuerda con nudos.
 // Requiere $lang ("es" | "eu"). Momentos: App/includes/datos/historia.php.
 // _artLineaTiempo01.js separa pasado y futuro y monta los tramos de escritorio.
 $historia = require app_path("includes/datos/historia.php");
 $historiaTextos = [
     "es" => [
-        "titulo" => "La historia del Bitácora",
+        "titulo" => "La historia de [Nombre]",
         "subtitulo" => "Una cuerda que une cada momento de nuestra historia",
         "foto" => "Foto",
         "foto_pendiente" => "Foto pendiente: %s",
@@ -18,11 +18,11 @@ $historiaTextos = [
         "atras" => "Mirar atrás",
         "rumbo" => "Seguir rumbo",
         "nav" => "Recorrer la historia",
-        "barquero" => "Barquero de Bitácora: seguimos navegando",
+        "barquero" => "Barquero de [Nombre]: seguimos navegando",
         "meses" => ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"],
     ],
     "eu" => [
-        "titulo" => "Bitácoraren historia",
+        "titulo" => "[Nombre]-ren historia",
         "subtitulo" => "Gure historiako une bakoitza lotzen duen soka",
         "foto" => "Argazkia",
         "foto_pendiente" => "Argazkia falta da: %s",
@@ -35,7 +35,7 @@ $historiaTextos = [
         "atras" => "Begiratu atzera",
         "rumbo" => "Jarraitu norabidea",
         "nav" => "Historian zehar ibili",
-        "barquero" => "Bitácorako txalupazaina: nabigatzen jarraitzen dugu",
+        "barquero" => "[Nombre]-ko txalupazaina: nabigatzen jarraitzen dugu",
         "meses" => ["urt.", "ots.", "mar.", "api.", "mai.", "eka.", "uzt.", "abu.", "ira.", "urr.", "aza.", "abe."],
     ],
 ][$lang];

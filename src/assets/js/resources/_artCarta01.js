@@ -22,7 +22,7 @@ const ESPECIALES = ["portada", "contra", "guarda"];
 const TEXTOS = {
     es: {
         portada: "Portada",
-        portadaDetalle: "Bitácora · restaurante",
+        portadaDetalle: "[Nombre] · bar",
         contra: "Contraportada",
         contraDetalle: "Dirección y teléfono",
         pliego: (n) => (n.length === 2 ? `Págs. ${n[0]}–${n[1]}` : `Pág. ${n[0]}`),
@@ -31,7 +31,7 @@ const TEXTOS = {
     },
     eu: {
         portada: "Azala",
-        portadaDetalle: "Bitácora · jatetxea",
+        portadaDetalle: "[Nombre] · taberna",
         contra: "Kontrazala",
         contraDetalle: "Helbidea eta telefonoa",
         pliego: (n) => (n.length === 2 ? `${n[0]}–${n[1]} or.` : `${n[0]}. or.`),

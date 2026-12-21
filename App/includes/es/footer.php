@@ -6,8 +6,8 @@
             <p class="footer02__ctaNota">También puedes pasar sin avisar.</p>
         </div>
         <div class="botonera">
-            <a class="boton boton--claro" href="<?= url("/es/contacto") ?>#reservar" title="Reservar mesa en Bitácora">Reservar mesa</a>
-            <a class="boton boton--contornoClaro" href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a Bitácora"><?= e($bitacora["telefono"]) ?></a>
+            <a class="boton boton--claro" href="<?= url("/es/contacto") ?>#reservar" title="Reservar mesa en [Nombre]">Reservar mesa</a>
+            <a class="boton boton--contornoClaro" href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a [Nombre]"><?= e($bitacora["telefono"]) ?></a>
         </div>
     </div>
 
@@ -18,7 +18,7 @@
             <img
                 class="footer02__marca"
                 src="<?= asset("assets/img/bitacora/bitacora-letra-blanco.svg") ?>"
-                alt="Bitácora"
+                alt="[Nombre]"
                 width="171"
                 height="26"
                 loading="lazy"
@@ -30,7 +30,7 @@
         <nav class="footer02__column" aria-labelledby="footer-navegacion-es">
             <h2 class="footer02__title" id="footer-navegacion-es">Navegación</h2>
             <?php require app_path("includes/es/enlaces.php"); ?>
-            <a class="footer02__link" href="<?= url("/es/contacto") ?>#reservar" title="Reservar mesa en Bitácora">Reservar mesa</a>
+            <a class="footer02__link" href="<?= url("/es/contacto") ?>#reservar" title="Reservar mesa en [Nombre]">Reservar mesa</a>
             <p class="footer02__langs">
                 <a class="footer02__lang is-active" href="<?= url(ruta_homologa($url ?? null, "es")) ?>" lang="es" hreflang="es" aria-current="true" title="Castellano">ES</a>
                 <span aria-hidden="true">·</span>
@@ -42,8 +42,8 @@
             <h2 class="footer02__title" id="footer-contacto-es">Contacto</h2>
             <address class="footer02__address">
                 <span><?= e($bitacora["calle"]) ?><br /><?= e($bitacora["cp_ciudad"]) ?></span>
-                <a class="footer02__link" href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a Bitácora"><?= e($bitacora["telefono"]) ?></a>
-                <a class="footer02__link footer02__link--subrayado" href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Cómo llegar a Bitácora (se abre en una pestaña nueva)">Cómo llegar</a>
+                <a class="footer02__link" href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a [Nombre]"><?= e($bitacora["telefono"]) ?></a>
+                <a class="footer02__link footer02__link--subrayado" href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Cómo llegar a [Nombre] (se abre en una pestaña nueva)">Cómo llegar</a>
             </address>
         </section>
 
@@ -58,9 +58,9 @@
     <div class="footer02__legal">
         <ul class="footer02__legalLista">
             <li><a class="footer02__legalLink" href="<?= url("/es/cookies") ?>" title="Cookies que usa esta web y cómo gestionarlas">Gestión de cookies</a></li>
-            <li><a class="footer02__legalLink" href="<?= url("/es/aviso-legal") ?>" title="Aviso legal de Bitácora">Aviso legal</a></li>
-            <li><a class="footer02__legalLink" href="<?= url("/es/politica-privacidad") ?>" title="Política de privacidad de Bitácora">Política de privacidad</a></li>
+            <li><a class="footer02__legalLink" href="<?= url("/es/aviso-legal") ?>" title="Aviso legal de [Nombre]">Aviso legal</a></li>
+            <li><a class="footer02__legalLink" href="<?= url("/es/politica-privacidad") ?>" title="Política de privacidad de [Nombre]">Política de privacidad</a></li>
         </ul>
-        <p>&copy; <?= date("Y") ?> Bitácora · Restaurante · Bar</p>
+        <p>&copy; <?= date("Y") ?> [Nombre] · Bar</p>
     </div>
 </footer>

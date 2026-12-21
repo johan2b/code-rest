@@ -8,7 +8,7 @@ $carta = require app_path("includes/datos/carta.php");
 $alergenos = require app_path("includes/datos/alergenos.php");
 $cartaTextos = [
     "es" => [
-        "sub" => "restaurante",
+        "sub" => "bar",
         "rotulo" => "La carta",
         "ayuda" => "Pulsa la esquina de la hoja o usa las flechas del teclado.",
         "anterior" => "Página anterior",
@@ -24,7 +24,7 @@ $cartaTextos = [
         "portada" => "Carta",
     ],
     "eu" => [
-        "sub" => "jatetxea",
+        "sub" => "taberna",
         "rotulo" => "Karta",
         "ayuda" => "Sakatu orriaren izkina edo erabili teklatuko geziak.",
         "anterior" => "Aurreko orria",
@@ -36,7 +36,7 @@ $cartaTextos = [
         "alergenos" => "Alergenoak",
         "alergenos_nota" => "Galdetu edozein alergenori buruz. Hauek dira derrigor adierazi beharreko 14ak:",
         "nota" => "Galdetu edozein alergenori buruz.",
-        "calle" => "Juan Zaragüeta kalea, 4",
+        "calle" => "[Kalea eta zenbakia]",
         "portada" => "Karta",
     ],
 ][$lang];
@@ -78,7 +78,7 @@ $letrasSub = mb_str_split($cartaTextos["sub"]);
                 <img
                     class="artCarta01__logoLetra"
                     src="<?= asset("assets/img/bitacora/bitacora-letra-tinta.svg") ?>"
-                    alt="Bitácora"
+                    alt="[Nombre]"
                     width="474"
                     height="72"
                 />
@@ -134,7 +134,7 @@ $letrasSub = mb_str_split($cartaTextos["sub"]);
             </section>
 
             <div class="artCarta01__contra">
-                <p class="artCarta01__contraTitulo">Bitácora</p>
+                <p class="artCarta01__contraTitulo">[Nombre]</p>
                 <p>
                     <?= e($cartaTextos["calle"]) ?>, <?= e($bitacora["cp_ciudad"]) ?><br />
                     <a href="<?= e($bitacora["telefono_href"]) ?>"><?= e($bitacora["telefono"]) ?></a>
@@ -155,7 +155,7 @@ $letrasSub = mb_str_split($cartaTextos["sub"]);
             <img
                 class="artCarta01__logoLetra"
                 src="<?= asset("assets/img/bitacora/bitacora-letra-blanco.svg") ?>"
-                alt="Bitácora"
+                alt="[Nombre]"
                 width="474"
                 height="72"
             />
@@ -170,7 +170,7 @@ $letrasSub = mb_str_split($cartaTextos["sub"]);
     </template>
     <template data-libro-contra>
         <div class="artCarta01__franja">
-            <strong>Bitácora</strong>
+            <strong>[Nombre]</strong>
             <span><?= e($cartaTextos["calle"]) ?></span>
             <span><?= e($bitacora["cp_ciudad"]) ?></span>
             <a href="<?= e($bitacora["telefono_href"]) ?>"><?= e($bitacora["telefono"]) ?></a>

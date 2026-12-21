@@ -15,20 +15,20 @@ $lang = "eu";
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es/historia-y-eventos")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu/historia-eta-ekitaldiak")) ?>" />
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es/historia-y-eventos")) ?>" />
-        <title>Bitácoraren historia eta ekitaldiak, jatetxea Donostian</title>
+        <title>[Nombre]-ren historia eta ekitaldiak Donostian</title>
         <meta
             name="description"
-            content="2008tik Donostian: ezagutu Bitácoraren historia korapiloz betetako soka batean, hona ekarri gaituzten une guztiak eta datozen hurrengo ekitaldiak."
+            content="2003tik Donostian: ezagutu [Nombre]-ren historia korapiloz betetako soka batean, hona ekarri gaituzten une guztiak eta datozen hurrengo ekitaldiak."
         />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="eu_ES" />
-        <meta property="og:site_name" content="Bitácora" />
-        <meta property="og:title" content="Bitácoraren historia eta ekitaldiak, jatetxea Donostian" />
+        <meta property="og:site_name" content="[Nombre]" />
+        <meta property="og:title" content="[Nombre]-ren historia eta ekitaldiak Donostian" />
         <meta property="og:description" content="Hona ekarri gaituzten uneetan zeharreko ibilbidea." />
         <meta property="og:url" content="<?= e(app_url("/eu/historia-eta-ekitaldiak")) ?>" />
-        <meta property="og:image" content="<?= e(app_url("assets/img/bitacora/portada-pintxos.jpg")) ?>" />
+        <meta property="og:image" content="<?= e(app_url("assets/img/bitacora/placeholder-camaron.png")) ?>" />
         <meta name="twitter:card" content="summary_large_image" />
         <?= vite_tags($route["resources"] ?? null) ?>
         <?php require app_path("includes/cookielad.php"); ?>
@@ -39,7 +39,7 @@ $lang = "eu";
         <header class="header04">
             <div class="header04__inner">
                 <div class="header04__content">
-                    <p class="etiquetaCarta">Historia eta ekitaldiak · 2008tik</p>
+                    <p class="etiquetaCarta">Historia eta ekitaldiak · 2003tik</p>
                     <h1 class="header04__title">Mahai bakoitzak bere historia du.</h1>
                     <p class="entradilla header04__entradilla">Hona ekarri gaituzten uneetan zeharreko ibilbidea.</p>
                 </div>

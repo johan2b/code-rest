@@ -13,17 +13,17 @@ $lang = "eu";
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es/cookies")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu/cookieak")) ?>" />
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es/cookies")) ?>" />
-        <title>Bitácorako cookie-politika, jatetxea Donostian</title>
+        <title>[Nombre]-ko cookie-politika Donostian</title>
         <meta
             name="description"
-            content="Bitácorako cookie-politika: Donostiako jatetxe honen webguneak zer cookie erabiltzen dituen, zertarako, zenbat irauten duten eta nola aldatu zure baimena."
+            content="[Nombre]-ko cookie-politika: webgune honek zer cookie erabiltzen dituen, zertarako, zenbat irauten duten eta nola aldatu zure baimena."
         />
         <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="eu_ES" />
-        <meta property="og:site_name" content="Bitácora" />
-        <meta property="og:title" content="Bitácorako cookie-politika, jatetxea Donostian" />
+        <meta property="og:site_name" content="[Nombre]" />
+        <meta property="og:title" content="[Nombre]-ko cookie-politika Donostian" />
         <meta property="og:url" content="<?= e(app_url("/eu/cookieak")) ?>" />
         <?= vite_tags($route["resources"] ?? null) ?>
         <?php require app_path("includes/cookielad.php"); ?>

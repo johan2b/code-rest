@@ -1,12 +1,12 @@
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <nav class="nav02" aria-label="Navegación principal" data-nav02>
     <div class="nav02__inner">
-        <a class="nav02__brand" href="<?= url("/es") ?>" aria-label="Bitácora, ir al inicio" title="Bitácora, ir al inicio">
+        <a class="nav02__brand" href="<?= url("/es") ?>" aria-label="[Nombre], ir al inicio" title="[Nombre], ir al inicio">
             <img class="nav02__brandSimbolo" src="<?= asset("assets/img/bitacora/bitacora-simbolo-tinta.svg") ?>" alt="" width="48" height="40" />
             <img class="nav02__brandLetra" src="<?= asset("assets/img/bitacora/bitacora-letra-tinta.svg") ?>" alt="" width="171" height="26" />
         </a>
 
-        <a class="boton nav02__ctaMovil" href="<?= url("/es/contacto") ?>#reservar" title="Reservar mesa en Bitácora">Reservar</a>
+        <a class="boton nav02__ctaMovil" href="<?= url("/es/contacto") ?>#reservar" title="Reservar mesa en [Nombre]">Reservar</a>
 
         <button
             class="nav02__toggle"
@@ -28,7 +28,7 @@
                 <?php require app_path("includes/es/enlaces.php"); ?>
 
                 <div class="nav02__pie">
-                    <a class="boton nav02__cta" href="<?= url("/es/contacto") ?>#reservar" title="Reservar mesa en Bitácora">Reservar<span class="nav02__ctaMesa">&nbsp;mesa</span></a>
+                    <a class="boton nav02__cta" href="<?= url("/es/contacto") ?>#reservar" title="Reservar mesa en [Nombre]">Reservar<span class="nav02__ctaMesa">&nbsp;mesa</span></a>
 
                     <div class="nav02__langs" role="group" aria-label="Idiomas">
                         <a

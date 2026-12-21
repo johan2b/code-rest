@@ -13,17 +13,17 @@ $lang = "es";
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es/cookies")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu/cookieak")) ?>" />
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es/cookies")) ?>" />
-        <title>Política de cookies de Bitácora, restaurante en Donostia</title>
+        <title>Política de cookies de [Nombre] en Donostia</title>
         <meta
             name="description"
-            content="Política de cookies de Bitácora: qué cookies usa esta web de restaurante en Donostia, para qué sirven, cuánto duran y cómo cambiar tu consentimiento."
+            content="Política de cookies de [Nombre]: qué cookies usa esta web, para qué sirven, cuánto duran y cómo cambiar tu consentimiento."
         />
         <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />
-        <meta property="og:site_name" content="Bitácora" />
-        <meta property="og:title" content="Política de cookies de Bitácora, restaurante en Donostia" />
+        <meta property="og:site_name" content="[Nombre]" />
+        <meta property="og:title" content="Política de cookies de [Nombre] en Donostia" />
         <meta property="og:url" content="<?= e(app_url("/es/cookies")) ?>" />
         <?= vite_tags($route["resources"] ?? null) ?>
         <?php require app_path("includes/cookielad.php"); ?>

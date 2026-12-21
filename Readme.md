@@ -1,8 +1,8 @@
-# Bitácora · Restaurante · Bar (sobre el stack de formación)
+# [Nombre] · Bar (sobre el stack de formación)
 
-Esta copia del stack recrea la web estática `bitacora-web` con vistas PHP es/eu,
+Esta copia del stack recrea la web de un bar con vistas PHP es/eu,
 recursos del catálogo y una entrada Vite por vista. El resto de esta guía describe
-el stack; aquí solo lo propio de Bitácora.
+el stack; aquí solo lo propio de [Nombre].
 
 | Vista | Castellano | Euskera | Recursos principales |
 | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ una reserva recibida.
 
 ### Panel de administración: reservas y menú del día
 
-**Para el personal del restaurante.** Entrar en `https://<dominio>/admin` (también desde el móvil) con la contraseña del panel. La portada resume el día (mesas y personas de hoy, reservas sin confirmar, qué menú se ve hoy y cuándo se guardó) y lleva a cada sección; las pestañas de arriba cambian entre **Inicio**, **Reservas** y **Menú del día**.
+**Para el personal del local.** Entrar en `https://<dominio>/admin` (también desde el móvil) con la contraseña del panel. La portada resume el día (mesas y personas de hoy, reservas sin confirmar, qué menú se ve hoy y cuándo se guardó) y lleva a cada sección; las pestañas de arriba cambian entre **Inicio**, **Reservas** y **Menú del día**.
 
 **Reservas.** Cada solicitud del formulario de la web aparece agrupada por día y ordenada por hora, con el número de mesas, de personas y las que faltan por confirmar. Pulsar el teléfono para llamar al cliente y después **Confirmar** o **Cancelar** (una cancelada se puede **Recuperar**). «Pasadas» muestra las de días anteriores. Las reservas se borran solas 30 días después de su fecha, como indica la política de privacidad.
 

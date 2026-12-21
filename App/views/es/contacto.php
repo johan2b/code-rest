@@ -17,20 +17,20 @@ $lang = "es";
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es/contacto")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu/harremanetarako")) ?>" />
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es/contacto")) ?>" />
-        <title>Contacto y reservas de Bitácora, restaurante en Donostia</title>
+        <title>Contacto y reservas de [Nombre] en Donostia</title>
         <meta
             name="description"
-            content="Dónde está Bitácora en Donostia (Calle Juan Zaragüeta, 4), horario y teléfono. Reserva tu mesa en línea o escríbenos para grupos, eventos y consultas."
+            content="Dónde está [Nombre] en Donostia ([Calle y número]), horario y teléfono. Reserva tu mesa en línea o escríbenos para grupos, eventos y consultas."
         />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />
-        <meta property="og:site_name" content="Bitácora" />
-        <meta property="og:title" content="Contacto y reservas de Bitácora, restaurante en Donostia" />
-        <meta property="og:description" content="Calle Juan Zaragüeta, 4, Donostia. Horario, teléfono y reservas." />
+        <meta property="og:site_name" content="[Nombre]" />
+        <meta property="og:title" content="Contacto y reservas de [Nombre] en Donostia" />
+        <meta property="og:description" content="[Calle y número], Donostia. Horario, teléfono y reservas." />
         <meta property="og:url" content="<?= e(app_url("/es/contacto")) ?>" />
-        <meta property="og:image" content="<?= e(app_url("assets/img/bitacora/portada-pintxos.jpg")) ?>" />
+        <meta property="og:image" content="<?= e(app_url("assets/img/bitacora/placeholder-camaron.png")) ?>" />
         <meta name="twitter:card" content="summary_large_image" />
         <?= vite_tags($route["resources"] ?? null) ?>
         <?php require app_path("includes/cookielad.php"); ?>
@@ -60,7 +60,7 @@ $lang = "es";
                         <li>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
                             <div>
-                                <strong><a href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a Bitácora"><?= e($bitacora["telefono"]) ?></a></strong>
+                                <strong><a href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a [Nombre]"><?= e($bitacora["telefono"]) ?></a></strong>
                                 <span>Reservas y encargos</span>
                             </div>
                         </li>
@@ -70,14 +70,14 @@ $lang = "es";
                         </li>
                     </ul>
                     <div class="botonera contacto-donde__acciones">
-                        <a class="boton" href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Cómo llegar a Bitácora (se abre en una pestaña nueva)">
+                        <a class="boton" href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Cómo llegar a [Nombre] (se abre en una pestaña nueva)">
                             Cómo llegar
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                         </a>
-                        <a class="boton boton--secundario" href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a Bitácora">Llamar</a>
+                        <a class="boton boton--secundario" href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a [Nombre]">Llamar</a>
                     </div>
                 </div>
-                <a class="contacto-donde__mapa" href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Abrir la ubicación de Bitácora en el mapa (se abre en una pestaña nueva)">
+                <a class="contacto-donde__mapa" href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Abrir la ubicación de [Nombre] en el mapa (se abre en una pestaña nueva)">
                     <svg class="contacto-donde__rosa" viewBox="0 0 100 100" aria-hidden="true">
                         <circle cx="50" cy="50" r="46" fill="none" stroke="#0c1f3d" stroke-width="1.5" />
                         <circle cx="50" cy="50" r="36" fill="none" stroke="#8a7356" stroke-width="1" />
@@ -101,7 +101,7 @@ $lang = "es";
                         <p class="entradilla">Cuándo sube la marea en la barra.</p>
                         <?php require app_path("includes/modulos/moduloMareas01.php"); ?>
                         <p class="contacto-reservas__nota">
-                            ¿Grupo grande o evento? Llámanos al <a href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a Bitácora"><?= e($bitacora["telefono"]) ?></a>.
+                            ¿Grupo grande o evento? Llámanos al <a href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a [Nombre]"><?= e($bitacora["telefono"]) ?></a>.
                         </p>
                     </section>
                 </div>
@@ -134,13 +134,13 @@ $lang = "es";
                                 <textarea name="mensaje" id="mensajeAjax" placeholder="Cuéntanos qué necesitas" minlength="4" maxlength="200" required></textarea>
 
                                 <div class="horizontal">
-                                    <label for="terminosAjax" id="consentimiento">Acepto que Bitácora use estos datos para responder a mi consulta *</label>
+                                    <label for="terminosAjax" id="consentimiento">Acepto que [Nombre] use estos datos para responder a mi consulta *</label>
                                     <input type="checkbox" name="terminos" id="terminosAjax" required />
                                 </div>
 
                                 <p class="contacto-privacidad">
-                                    Responsable: Bitácora. Usamos tus datos solo para responder a tu consulta y no los cedemos a terceros. Puedes acceder a ellos, rectificarlos o suprimirlos.
-                                    Más información en la <a href="<?= url("/es/politica-privacidad") ?>#finalidad" title="Política de privacidad de Bitácora">política de privacidad</a>.
+                                    Responsable: [Nombre]. Usamos tus datos solo para responder a tu consulta y no los cedemos a terceros. Puedes acceder a ellos, rectificarlos o suprimirlos.
+                                    Más información en la <a href="<?= url("/es/politica-privacidad") ?>#finalidad" title="Política de privacidad de [Nombre]">política de privacidad</a>.
                                 </p>
 
                                 <label for="respuestaajax">Resuelve esta operación *</label>
@@ -174,13 +174,13 @@ $lang = "es";
                             </p>
                             <ul>
                                 <li>
-                                    <a href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a Bitácora">
+                                    <a href="<?= e($bitacora["telefono_href"]) ?>" title="Llamar a [Nombre]">
                                         <img src="<?= asset("assets/img/icons/call.svg") ?>" alt="" aria-hidden="true" />
                                         <span><?= e($bitacora["telefono"]) ?></span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Ver Bitácora en el mapa">
+                                    <a href="<?= e($bitacora["mapa"]) ?>" target="_blank" rel="noopener" title="Ver [Nombre] en el mapa">
                                         <img src="<?= asset("assets/img/icons/location.svg") ?>" alt="" aria-hidden="true" />
                                         <span><?= e($bitacora["calle"]) ?>, Donostia</span>
                                     </a>
