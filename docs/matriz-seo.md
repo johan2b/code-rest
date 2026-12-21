@@ -10,6 +10,9 @@ barrios, provincias ni otros municipios.
 
 ## Páginas indexables
 
+De momento todas llevan `<meta name="robots" content="noindex, follow" />`, porque la web está en pruebas y su
+contenido es de ejemplo. Al publicarla, volver a `index, follow` en las diez vistas de esta tabla.
+
 | URL es / eu | Finalidad | Intención | Terminología principal (es / eu) | Vectores | Alcance: desarrolla · delega | Relacionadas y posible solapamiento |
 | --- | --- | --- | --- | --- | --- | --- |
 | `/es` · `/eu` | Presentar el bar y llevar a reservar, a la carta o al menú | Marca y local | bar de pintxos en Donostia / pintxo-taberna Donostian | Producto: pintxos calientes, menú del día. Atributo: «sin prisa, sin espera», desde 2003. Localidad: Donostia | Resumen de pintxos (6), menú de hoy, avance de la historia, horario · Delega carta completa, menú, historia y reservas | Comparte «pintxos» con la carta y «menú del día» con su página: aquí solo hay avance y enlace |

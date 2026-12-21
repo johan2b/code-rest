@@ -39,7 +39,7 @@ $cuaderno = historia_avance($historia, $hoy);
             name="description"
             content="[Nombre], bar en Donostia: pintxos calientes, raciones, menú del día y una carta de cocina auténtica. Sin prisa y sin espera. Reserva tu mesa."
         />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />

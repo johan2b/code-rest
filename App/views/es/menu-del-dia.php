@@ -19,7 +19,7 @@ $lang = "es";
             name="description"
             content="Menú del día de [Nombre] en Donostia, de martes a viernes, y menú de fin de semana los sábados y domingos: primero, segundo y postre, cambian cada día."
         />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />

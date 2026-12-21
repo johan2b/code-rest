@@ -22,7 +22,7 @@ $lang = "eu";
             name="description"
             content="Non dago [Nombre] Donostian ([Kalea eta zenbakia]), ordutegia eta telefonoa. Erreserbatu mahaia sarean edo idatzi iezaguzu taldeetarako edo ekitaldietarako."
         />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="eu_ES" />

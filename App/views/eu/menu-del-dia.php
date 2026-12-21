@@ -19,7 +19,7 @@ $lang = "eu";
             name="description"
             content="[Nombre]-ko eguneko menua Donostian, asteartetik ostiralera, eta asteburuko menua larunbat eta igandeetan: lehena, bigarrena eta postrea, egunero aldatzen dira."
         />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="eu_ES" />

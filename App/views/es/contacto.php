@@ -22,7 +22,7 @@ $lang = "es";
             name="description"
             content="Dónde está [Nombre] en Donostia ([Calle y número]), horario y teléfono. Reserva tu mesa en línea o escríbenos para grupos, eventos y consultas."
         />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />

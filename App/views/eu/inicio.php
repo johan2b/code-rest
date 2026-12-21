@@ -39,7 +39,7 @@ $cuaderno = historia_avance($historia, $hoy);
             name="description"
             content="[Nombre], taberna Donostian: pintxo beroak, errazioak, eguneko menua eta benetako sukaldaritzako karta. Presarik gabe. Erreserbatu zure mahaia."
         />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="eu_ES" />

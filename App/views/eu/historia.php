@@ -20,7 +20,7 @@ $lang = "eu";
             name="description"
             content="2003tik Donostian: ezagutu [Nombre]-ren historia korapiloz betetako soka batean, hona ekarri gaituzten une guztiak eta datozen hurrengo ekitaldiak."
         />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="eu_ES" />

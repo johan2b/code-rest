@@ -14,7 +14,7 @@
             name="description"
             content="[Nombre]-ko karta Donostian, prezioekin: pintxo beroak, errazioak, tostadak, entsaladak, risottoa, arrainak, haragiak, plater konbinatuak eta ogitartekoak."
         />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="eu_ES" />

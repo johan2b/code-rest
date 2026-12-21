@@ -14,7 +14,7 @@
             name="description"
             content="La carta de [Nombre] en Donostia con precios: pintxos calientes, raciones, tostas, ensaladas, risotto, pescados, carnes, platos combinados y bocadillos."
         />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />

@@ -20,7 +20,7 @@ $lang = "es";
             name="description"
             content="Desde 2003 en Donostia: recorre la historia de [Nombre] sobre una cuerda con nudos, los momentos que nos han traído hasta aquí y los próximos eventos."
         />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#0c1f3d" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />
